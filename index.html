@@ -516,6 +516,52 @@ canvas.field{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-
   .ev-lab{animation:none;opacity:1}
   .js .avail .av-bar,.js .avail .av-now{transform:none;opacity:1;transition:none}
 }
+
+/* ---------- v3: curve read-off, story rail, status tracks ---------- */
+.ro-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.ro-svg line{stroke:var(--glacier);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.ro-svg line.h{stroke-dasharray:4 4}
+.ro-svg circle{fill:#fff;stroke:var(--glacier);stroke-width:2;vector-effect:non-scaling-stroke}
+.ro-tip{position:absolute;z-index:3;pointer-events:none;background:var(--ink);color:#fff;font:500 13px/1.45 var(--sans);padding:8px 11px;border-radius:6px;white-space:nowrap;box-shadow:0 2px 10px rgba(16,27,45,.18)}
+.ro-tip b{font-weight:700;font-variant-numeric:tabular-nums}
+.ro-tip .ro-note{display:block;color:#f2c9b6;font-size:12px}
+.ro-tip .ro-ser{display:block;font-size:12.5px;color:#d7e2ee}
+.insp-read[aria-pressed=true]{background:var(--glacier);border-color:var(--glacier);color:#fff}
+
+.rail{position:relative;margin:0 0 12px;font-family:var(--sans)}
+.story-on .story-stage.has-rail .stage-frame{max-height:calc(100vh - 262px)}
+.rail-h{display:block;font-size:12px;font-weight:600;color:var(--slate);margin:0 0 6px}
+.rail-track{position:relative;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;padding:6px 4px}
+.rail-track::-webkit-scrollbar{display:none}
+.rail-line{position:absolute;left:12px;right:12px;top:50%;height:1px;background:var(--rule);z-index:0}
+.rail-fill{position:absolute;left:12px;top:50%;height:2px;margin-top:-.5px;background:var(--glacier);z-index:0;transform-origin:0 50%;width:0;transition:width var(--dur-draw) var(--ease-out)}
+.rail-pill{position:absolute;top:6px;bottom:6px;border-radius:999px;background:var(--ink);z-index:1;transition:left var(--dur-morph) var(--ease-in-out),width var(--dur-morph) var(--ease-in-out),opacity var(--dur-quick)}
+.rail-node{position:relative;z-index:2;flex:1 0 auto;background:none;border:0;padding:6px 11px;font:600 13px/1.2 var(--sans);color:var(--slate);cursor:pointer;border-radius:999px;white-space:nowrap;transition:color var(--dur-morph) var(--ease-in-out)}
+.rail-node span{background:#fff;padding:0 4px;border-radius:4px;transition:background var(--dur-morph)}
+.rail-node.on{color:#fff}
+.rail-node.on span{background:transparent}
+.rail-node:hover:not(.on){color:var(--ink)}
+.story:not(.story-on) > .rail{position:sticky;top:var(--barh,56px);z-index:4;background:#fff;padding:8px 0;margin:0 0 18px;border-bottom:1px solid var(--rule)}
+
+.st-track{display:flex;align-items:center;gap:8px;margin:6px 0 0;font:600 12.5px/1 var(--sans);color:var(--slate)}
+.st-dots{position:relative;display:flex;gap:12px;align-items:center}
+.st-dots::before{content:"";position:absolute;left:4px;right:4px;top:50%;height:1px;background:var(--rule)}
+.st-dots i{position:relative;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--slate);background:#fff;box-sizing:border-box}
+.st-dots i.done{background:var(--ink);border-color:var(--ink)}
+.st-dots i.now{border-color:var(--rust);background:#fff;box-shadow:0 0 0 3px rgba(138,43,12,.15)}
+.st-dots i.now::after{content:"";position:absolute;inset:1.5px;border-radius:50%;background:var(--rust)}
+.st-lab{color:var(--ink)}
+.st-lab.pub{color:var(--slate)}
+.js .st-dots i{opacity:0;transform:scale(.4);transition:opacity var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out);transition-delay:calc(var(--i) * 40ms)}
+.js .st-track.in .st-dots i{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .js .st-dots i{opacity:1;transform:none;transition:none}
+  .rail-pill,.rail-fill,.rail-node{transition:none}
+}
+@media (max-width:720px){
+  .ro-tip{font-size:12px;padding:6px 9px}
+  .rail-node{padding:6px 9px;font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -839,25 +885,25 @@ canvas.field{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-
     <div class="cols2"><div>
     <h3 class="subh">Journal articles</h3>
     <ul class="refs">
-      <li><span class="t">Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks</span><span class="me">Jha, S. K.</span>, Gupta, V., Sharma, P. J., Mishra, A., &amp; Joshi, S. (2025). <span class="v"><em>Frontiers in Climate</em>, 7, 1572428.</span> <a href="https://doi.org/10.3389/fclim.2025.1572428">doi:10.3389/fclim.2025.1572428</a></li>
+      <li data-stage="published"><span class="t">Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks</span><span class="me">Jha, S. K.</span>, Gupta, V., Sharma, P. J., Mishra, A., &amp; Joshi, S. (2025). <span class="v"><em>Frontiers in Climate</em>, 7, 1572428.</span> <a href="https://doi.org/10.3389/fclim.2025.1572428">doi:10.3389/fclim.2025.1572428</a></li>
     </ul>
 
     <h3 class="subh">Book chapters</h3>
     <ul class="refs">
-      <li><span class="t">Study of internal waves near eastern coast of Andhra Pradesh</span><span class="me">Jha, S. K.</span>, Dash, M. K., &amp; Gupta, V. (2025). <span class="v">In <em>Water and Environment, Volume 2</em>, Proceedings of ICWROEE 2024, Lecture Notes in Civil Engineering 414, pp. 187-199. Springer, Singapore.</span> <a href="https://doi.org/10.1007/978-981-97-7502-6_17">doi:10.1007/978-981-97-7502-6_17</a></li>
+      <li data-stage="published"><span class="t">Study of internal waves near eastern coast of Andhra Pradesh</span><span class="me">Jha, S. K.</span>, Dash, M. K., &amp; Gupta, V. (2025). <span class="v">In <em>Water and Environment, Volume 2</em>, Proceedings of ICWROEE 2024, Lecture Notes in Civil Engineering 414, pp. 187-199. Springer, Singapore.</span> <a href="https://doi.org/10.1007/978-981-97-7502-6_17">doi:10.1007/978-981-97-7502-6_17</a></li>
     </ul>
 
     <h3 class="subh">Under review</h3>
     <ul class="refs">
-      <li><span class="t">Diffusion-based probabilistic downscaling of daily CMIP6 temperature projections over India</span><span class="me">Jha, S. K.</span>, Sharma, P. J., Mishra, A., Joshi, S., &amp; Gupta, V.</li>
-      <li><span class="t">Diffusion and flow matching for precipitation downscaling over India: a benchmark against statistical and deterministic methods</span><span class="me">Jha, S. K.</span>, Sharma, P. J., Mishra, A., Joshi, S., &amp; Gupta, V.</li>
+      <li data-stage="review"><span class="t">Diffusion-based probabilistic downscaling of daily CMIP6 temperature projections over India</span><span class="me">Jha, S. K.</span>, Sharma, P. J., Mishra, A., Joshi, S., &amp; Gupta, V.</li>
+      <li data-stage="review"><span class="t">Diffusion and flow matching for precipitation downscaling over India: a benchmark against statistical and deterministic methods</span><span class="me">Jha, S. K.</span>, Sharma, P. J., Mishra, A., Joshi, S., &amp; Gupta, V.</li>
     </ul>
 
     </div><div>
     <h3 class="subh">In preparation</h3>
     <ul class="refs">
-      <li><span class="t">Where spatial resolution matters for cooling demand</span><span class="me">Jha, S. K.</span>, &amp; Gupta, V.</li>
-      <li><span class="t">Density-based diagnostics for a flow-matching precipitation downscaler</span><span class="me">Jha, S. K.</span>, &amp; Gupta, V.</li>
+      <li data-stage="draft"><span class="t">Where spatial resolution matters for cooling demand</span><span class="me">Jha, S. K.</span>, &amp; Gupta, V.</li>
+      <li data-stage="draft"><span class="t">Density-based diagnostics for a flow-matching precipitation downscaler</span><span class="me">Jha, S. K.</span>, &amp; Gupta, V.</li>
     </ul>
 
     <h3 class="subh">Datasets</h3>
@@ -1205,16 +1251,15 @@ canvas.field{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-
     var host=cv.parentElement,W=0,H=0,dpr=1,visible=true,raf=0,last=0,t=0;
     var px=null,py=null,tx=0,ty=0,inside=false;
     var C=44,F=8,R=lens?150:110,A=soft?.10:.15,AL=soft?.26:.34;
-    function size(){dpr=Math.min(w.devicePixelRatio||1,1.5);W=host.clientWidth;H=host.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
-    size();w.addEventListener('resize',size);
+    function size(){dpr=Math.min(w.devicePixelRatio||1,1.5);var r=cv.getBoundingClientRect();W=Math.round(r.width);H=Math.round(r.height);cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+    size();if('ResizeObserver' in w)new ResizeObserver(size).observe(host);else w.addEventListener('resize',size);
     if(finePtr){
-      host.addEventListener('pointermove',function(e){var r=host.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;inside=true;if(px===null){px=tx;py=ty}});
+      host.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;inside=true;if(px===null){px=tx;py=ty}});
       host.addEventListener('pointerleave',function(){inside=false});
     }
     function draw(now){
       raf=requestAnimationFrame(draw);
-      if(now-last<33)return; /* about 30 frames per second is plenty for a slow field */
-      t+=(now-last)/1000*(last?1:0);last=now;
+      t+=last?Math.min(now-last,100)/1000:0;last=now;
       ctx.clearRect(0,0,W,H);
       var x,y;
       ctx.globalAlpha=A;
@@ -1222,7 +1267,7 @@ canvas.field{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-
       /* lens target: the pointer, or a slow wander when there is none */
       var gx=inside?tx:W*(.5+.38*Math.sin(t*.23)),gy=inside?ty:H*(.5+.3*Math.sin(t*.31+1));
       if(px===null){px=gx;py=gy}
-      px+=(gx-px)*.12;py+=(gy-py)*.12;
+      if(inside){px=gx;py=gy}else{px+=(gx-px)*.08;py+=(gy-py)*.08}
       if(!lens&&!inside)return;
       ctx.save();ctx.beginPath();ctx.arc(px,py,R,0,Math.PI*2);ctx.clip();
       ctx.clearRect(px-R,py-R,2*R,2*R);
@@ -1335,7 +1380,7 @@ canvas.field{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-
     S.W=it.w*k;S.H=it.h*k;S.X=(vw-S.W)/2;S.Y=(vh-S.H)/2;
     world.style.width=S.W+'px';world.style.height=S.H+'px';world.style.left=S.X+'px';world.style.top=S.Y+'px';
   }
-  function apply(anim){world.classList.toggle('anim',!!anim&&!still);world.style.transform='translate('+S.tx+'px,'+S.ty+'px) scale('+S.s+')'}
+  function apply(anim){world.classList.toggle('anim',!!anim&&!still);world.style.transform='translate('+S.tx+'px,'+S.ty+'px) scale('+S.s+')';if(w.inspMoved)w.inspMoved()}
   function clamp(){
     var vw=view.clientWidth,vh=view.clientHeight,m=.35;
     var minX=vw*m-S.X-S.W*S.s,maxX=vw*(1-m)-S.X,minY=vh*m-S.Y-S.H*S.s,maxY=vh*(1-m)-S.Y;
@@ -1405,6 +1450,7 @@ canvas.field{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-
       chips.hidden=!P;
       var doi=citeFor(it.src);citeB.hidden=!(doi&&drawers[doi]);citeB.dataset.doi=doi||'';
       layout();fit(false);img.style.opacity=1;
+      if(w.inspHook)w.inspHook(it,S);
     };
     if(fade&&!still){img.style.opacity=0;setTimeout(put,160)}else put();
   }
@@ -1458,8 +1504,10 @@ canvas.field{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-
     S.returnEl=null;dlg.close();
     dr.li.scrollIntoView({block:'center',behavior:still?'auto':'smooth'});dr.open();
   });
+  w.insp={dlg:dlg,view:view,world:world,img:img,bar:$('.insp-bar',dlg),S:S};
   dlg.addEventListener('keydown',function(e){
     if(e.target.closest('.insp-hold'))return;
+    if(w.inspKey&&w.inspKey(e))return;
     var k=e.key;
     if(k==='ArrowRight'&&S.s===1){e.preventDefault();nextB.click()}
     else if(k==='ArrowLeft'&&S.s===1){e.preventDefault();prevB.click()}
@@ -1522,7 +1570,7 @@ canvas.field{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-
       settle(function(){
         var t2=target;
         if(step){var story=step.closest('.story');t2=story.classList.contains('story-on')?$('.stage-frame',story):$('.step-fig a',step)}
-        if(t2)setTimeout(function(){drawFrame(t2,ev.label)},still?0:120);
+        if(t2)setTimeout(function(){drawFrame(t2,ev.label)},t2.classList.contains('stage-frame')?360:(still?0:120));
       });
     });
   });
@@ -1555,6 +1603,198 @@ canvas.field{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-
     if(still||!('IntersectionObserver' in w))fig.classList.add('in');
     else{var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){fig.classList.add('in');io.disconnect()}},{threshold:.4});io.observe(fig)}
   }
+})();
+</script>
+<script>
+/* v3: curve read-off in the figure inspector, story rails, manuscript status tracks. */
+(function(){
+  var d=document,w=window;
+  var still=w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(s,r){return (r||d).querySelector(s)}
+  function $$(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s))}
+  function el(t,c,h){var e=d.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+  function file(src){return (src||'').split('/').pop().split('?')[0]}
+
+  /* ---------- curve read-off ----------
+     Axis scales were fitted to the tick marks of each figure (image pixels to data values).
+     log axes: value = 10^(a + b*pixel); linear axes: value = a + b*pixel. */
+  function ax(a,b,log,name,unit,fmt){return {a:a,b:b,log:log,name:name,unit:unit,fmt:fmt}}
+  var RET_X=ax(0.016258,0.00190255,true,'Return period','years','1'),
+      PS_X=ax(3.840111,-0.0022986,true,'Wavelength','km','w'),
+      TL_X=ax(4.253287,-0.00397203,true,'Wavelength','km','w'),
+      TR_X=ax(5.223415,-0.00263317,true,'Wavelength','km','w');
+  var READ={
+    'p-return.webp':{W:1100,H:1268,panels:[
+      {r:[105,11,1088,799],g:0,x:RET_X,y:ax(300.709401,-0.37341279,false,'Return level','mm/day','0'),id:'level'},
+      {r:[105,831,1088,1189],g:0,x:RET_X,y:ax(3.012163,-0.00236266,false,'Ratio to MSWX','','2'),id:'ratio'}],
+      note:function(x){return x>14?'Beyond the 14-year record: extrapolated':''}},
+    'p-spectra.webp':{W:1100,H:1171,panels:[
+      {r:[110,90,1088,755],g:0,x:PS_X,y:ax(11.219982,-0.0134922,true,'Power spectral density','','e'),id:'psd'},
+      {r:[110,798,1088,1087],g:0,x:PS_X,y:ax(4.892752,-0.00450446,false,'Power ratio to observed','','2'),id:'ratio'}]},
+    't-spectra.webp':{W:1500,H:1330,panels:[
+      {r:[148,57,761,591],g:0,x:TL_X,y:ax(6.768204,-0.01393339,true,'Power spectral density','','e'),id:'india-psd',t:'India'},
+      {r:[148,640,761,1174],g:0,x:TL_X,y:ax(2.530551,-0.00215632,false,'Power ratio to reference','','2'),id:'india-ratio',t:'India'},
+      {r:[883,57,1496,591],g:1,x:TR_X,y:ax(5.051929,-0.00935888,true,'Power spectral density','','e'),id:'foothills-psd',t:'Himalayan foothills'},
+      {r:[883,640,1496,1174],g:1,x:TR_X,y:ax(2.530551,-0.00215632,false,'Power ratio to reference','','2'),id:'foothills-ratio',t:'Himalayan foothills'}]}
+  };
+  var SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+  function val(A,p){var v=A.a+A.b*p;return A.log?Math.pow(10,v):v}
+  function pix(A,v){return ((A.log?Math.log10(v):v)-A.a)/A.b}
+  function fmt(A,v){
+    if(A.fmt==='e'){var e=Math.floor(Math.log10(v)),m=v/Math.pow(10,e);if(+m.toFixed(1)>=10){m/=10;e+=1}return m.toFixed(1)+' × 10'+String(e).split('').map(function(c){return SUP[c]}).join('')}
+    if(A.fmt==='w')return v>=100?String(Math.round(v)):v.toFixed(1);
+    if(Math.abs(v)<Math.pow(10,-(+A.fmt))/2)v=0;
+    return v.toFixed(+A.fmt);
+  }
+  var I=w.insp;
+  if(I){
+    var view=I.view,world=I.world,S=I.S,cfg=null,data=null,on=true,cur=null;
+    var svg=d.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','ro-svg');svg.setAttribute('aria-hidden','true');
+    svg.innerHTML='<line class="v"></line><line class="h"></line><circle r="4"></circle>';
+    $('.insp-layer',world).appendChild(svg);
+    var tip=el('div','ro-tip');tip.setAttribute('aria-hidden','true');view.appendChild(tip);
+    var live=el('div','vh');live.setAttribute('aria-live','polite');I.dlg.appendChild(live);
+    var btn=el('button','insp-btn insp-read','Read values');btn.type='button';btn.setAttribute('aria-pressed','true');btn.title='R';
+    I.bar.insertBefore(btn,$('.insp-chips',I.bar));
+    var lv=$('line.v',svg),lh=$('line.h',svg),dot=$('circle',svg);
+    function hide(){svg.style.display='none';tip.style.display='none';cur=null}
+    w.inspMoved=function(){if(cur&&tip.style.display!=='none'){var c=cur;setTimeout(function(){if(cur===c)place(c.P,c.fx,c.fy,false)},still?0:340)}};
+    function setOn(v){on=v;btn.setAttribute('aria-pressed',String(v));if(!v){hide();cur=null}}
+    btn.addEventListener('click',function(){setOn(!on);if(on&&cfg)place(cfg.panels[0],.5,.5,true)});
+    w.inspHook=function(it){
+      cfg=READ[file(it.src)]||null;data=null;cur=null;hide();
+      btn.hidden=!cfg;
+      if(!cfg)return;
+      svg.setAttribute('viewBox','0 0 '+cfg.W+' '+cfg.H);svg.setAttribute('preserveAspectRatio','none');
+    };
+    function interp(ser,xs,x,log){
+      var f=function(v){return log?Math.log10(v):v},X=f(x);
+      for(var i=1;i<xs.length;i++){var a=f(xs[i-1]),b=f(xs[i]);if((X-a)*(X-b)<=0){var t=b===a?0:(X-a)/(b-a);return ser[i-1]+(ser[i]-ser[i-1])*t}}
+      return null;
+    }
+    /* place the cursor in panel P at fractions fx, fy of its box */
+    function place(P,fx,fy,announce){
+      if(!cfg||!on)return;
+      fx=Math.max(0,Math.min(1,fx));fy=Math.max(0,Math.min(1,fy));
+      var r=P.r,px=r[0]+fx*(r[2]-r[0]),py=r[1]+fy*(r[3]-r[1]);
+      cur={P:P,fx:fx,fy:fy};
+      var col=cfg.panels.filter(function(q){return q.g===P.g});
+      var top=Math.min.apply(null,col.map(function(q){return q.r[1]})),bot=Math.max.apply(null,col.map(function(q){return q.r[3]}));
+      lv.setAttribute('x1',px);lv.setAttribute('x2',px);lv.setAttribute('y1',top);lv.setAttribute('y2',bot);
+      lh.setAttribute('x1',r[0]);lh.setAttribute('x2',r[2]);lh.setAttribute('y1',py);lh.setAttribute('y2',py);
+      dot.setAttribute('cx',px);dot.setAttribute('cy',py);
+      var xv=val(P.x,px),yv=val(P.y,py);
+      var html=(P.t?'<span class="ro-ser">'+P.t+'</span>':'')+P.x.name+' <b>'+fmt(P.x,xv)+'</b> '+P.x.unit+'<br>'+P.y.name+' <b>'+fmt(P.y,yv)+'</b> '+P.y.unit;
+      var series=data&&data.panels&&data.panels[P.id];
+      if(series){Object.keys(series.series).forEach(function(k){var v=interp(series.series[k],series.x,xv,P.x.log);if(v!=null)html+='<span class="ro-ser">'+k+': <b>'+fmt(P.y,v)+'</b></span>'})}
+      var n=cfg.note&&cfg.note(xv);if(n)html+='<span class="ro-note">'+n+'</span>';
+      tip.innerHTML=html;svg.style.display='';tip.style.display='block';
+      var wb=world.getBoundingClientRect(),vb=view.getBoundingClientRect();
+      var sx=wb.left-vb.left+px/cfg.W*wb.width,sy=wb.top-vb.top+py/cfg.H*wb.height;
+      var tw=tip.offsetWidth,th=tip.offsetHeight,left=sx+14,tp=sy-th-12;
+      if(left+tw>vb.width-8)left=sx-tw-14;if(tp<8)tp=sy+14;
+      left=Math.max(8,Math.min(left,vb.width-tw-8));tp=Math.max(8,Math.min(tp,vb.height-th-8));
+      tip.style.left=left+'px';tip.style.top=tp+'px';
+      if(announce)live.textContent=Array.prototype.map.call(tip.childNodes,function(n){return n.textContent}).join(' ').replace(/\s+/g,' ').replace(/(km|years|mm\/day)(?= [A-Z])/g,'$1.');
+    }
+    function hit(e){
+      if(!cfg)return null;
+      var wb=world.getBoundingClientRect(),ix=(e.clientX-wb.left)/wb.width*cfg.W,iy=(e.clientY-wb.top)/wb.height*cfg.H;
+      for(var i=0;i<cfg.panels.length;i++){var r=cfg.panels[i].r;if(ix>=r[0]&&ix<=r[2]&&iy>=r[1]&&iy<=r[3])return {P:cfg.panels[i],fx:(ix-r[0])/(r[2]-r[0]),fy:(iy-r[1])/(r[3]-r[1])}}
+      return null;
+    }
+    view.addEventListener('pointermove',function(e){
+      if(!cfg||!on||e.pointerType==='touch'||view.classList.contains('drag')&&S.s>1)return;
+      var h=hit(e);if(h)place(h.P,h.fx,h.fy,false);else hide();
+    });
+    view.addEventListener('pointerleave',function(e){if(e.pointerType!=='touch')hide()});
+    var down=null;
+    view.addEventListener('pointerdown',function(e){down={x:e.clientX,y:e.clientY}});
+    view.addEventListener('pointerup',function(e){
+      if(!down||!cfg||!on)return;var moved=Math.hypot(e.clientX-down.x,e.clientY-down.y)>6;down=null;
+      if(e.pointerType==='touch'&&!moved){var h=hit(e);if(h)place(h.P,h.fx,h.fy,true)}
+    });
+    w.inspKey=function(e){
+      if(!cfg)return false;
+      if(e.key==='r'||e.key==='R'){if(!on)setOn(true);if(cur){setOn(false)}else place(cfg.panels[0],.5,.5,true);return true}
+      if(!on||!cur||!/^Arrow/.test(e.key)||S.s>1)return false;
+      e.preventDefault();
+      var st=e.shiftKey?.1:.02,P=cur.P,fx=cur.fx,fy=cur.fy;
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+        fx+=e.key==='ArrowLeft'?-st:st;
+        var mine=cfg.panels.filter(function(q){return q.g===P.g}),row=mine.indexOf(P);
+        var nb=cfg.panels.filter(function(q){return q.g===P.g+(fx>1?1:-1)});
+        if((fx>1||fx<0)&&nb[row]){P=nb[row];fx=fx>1?0:1}
+      }
+      else{
+        fy+=e.key==='ArrowUp'?-st:st;
+        var same=cfg.panels.filter(function(q){return q.g===P.g}),k=same.indexOf(P);
+        if(fy<0&&k>0){P=same[k-1];fy=1}else if(fy>1&&k<same.length-1){P=same[k+1];fy=0}
+      }
+      place(P,fx,fy,true);return true;
+    };
+    /* the hint line mentions the new keys when a figure supports read-off */
+    var hint=$('.insp-hint',I.bar),hint0=hint?hint.textContent:'';
+    var oldHook=w.inspHook;w.inspHook=function(it,s2){oldHook(it,s2);if(hint)hint.textContent=cfg?'Hover to read values. Keyboard: R places the cursor, arrows move it, R again hides it':hint0};
+  }
+
+  /* ---------- story rails ---------- */
+  var bar=$('header.bar');function barh(){if(bar)d.documentElement.style.setProperty('--barh',bar.offsetHeight+'px')}barh();w.addEventListener('resize',barh);
+  var RAILS={
+    temperature:{title:'Pipeline',nodes:['CMIP6','Bias correction','Diffusion','Ensemble','Evaluation'],steps:[[3],[4],[0,1,2],[3,4]],jump:[2,2,2,0,1],progress:false},
+    precipitation:{title:'What is tested',nodes:['Setup','Mean','Detail','Extremes','Monsoon','Cost'],steps:[[0],[1],[2],[3],[4],[5]],jump:[0,1,2,3,4,5],progress:true}
+  };
+  Object.keys(RAILS).forEach(function(id){
+    var R=RAILS[id],anchor=d.getElementById(id);if(!anchor)return;
+    var story=anchor.nextElementSibling;while(story&&!story.classList.contains('story'))story=story.nextElementSibling;
+    if(!story)return;
+    var steps=$$('.step',story);if(steps.length!==R.steps.length)return;
+    var rail=el('nav','rail');rail.setAttribute('aria-label',R.title+' of this study');
+    var html='<span class="rail-h">'+R.title+'</span><div class="rail-track"><span class="rail-line"></span>'+(R.progress?'<span class="rail-fill"></span>':'')+'<span class="rail-pill"></span>';
+    R.nodes.forEach(function(n,i){html+='<button type="button" class="rail-node" data-i="'+i+'"><span>'+n+'</span></button>'});
+    rail.innerHTML=html+'</div>';
+    var nodes=$$('.rail-node',rail),pill=$('.rail-pill',rail),fill=$('.rail-fill',rail),track=$('.rail-track',rail);
+    function placeRail(){
+      var stage=$('.story-stage',story);
+      if(story.classList.contains('story-on')&&stage){stage.classList.add('has-rail');if(rail.parentNode!==stage)stage.insertBefore(rail,stage.firstChild)}
+      else if(rail.parentNode!==story)story.insertBefore(rail,story.firstChild);
+      paint();
+    }
+    var active=0;
+    function paint(){
+      var on=R.steps[active]||[];
+      var first=Math.min.apply(null,on);nodes.forEach(function(n,i){var a=on.indexOf(i)>=0;n.classList.toggle('on',a);if(i===first)n.setAttribute('aria-current','step');else n.removeAttribute('aria-current')});
+      var a=nodes[Math.min.apply(null,on)],b=nodes[Math.max.apply(null,on)];
+      if(a&&b){pill.style.left=a.offsetLeft+'px';pill.style.width=(b.offsetLeft+b.offsetWidth-a.offsetLeft)+'px';pill.style.opacity=1}
+      if(fill&&a)fill.style.width=Math.max(0,a.offsetLeft+a.offsetWidth/2-12)+'px';
+      if(a&&track.scrollWidth>track.clientWidth){var c=a.offsetLeft-track.clientWidth/2+a.offsetWidth/2;track.scrollTo({left:c,behavior:still?'auto':'smooth'})}
+    }
+    nodes.forEach(function(n,i){n.addEventListener('click',function(){
+      var st=steps[R.jump[i]];st.scrollIntoView({block:'center',behavior:still?'auto':'smooth'});
+    })});
+    placeRail();
+    new MutationObserver(placeRail).observe(story,{attributes:true,attributeFilter:['class']});
+    if('IntersectionObserver' in w){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){active=steps.indexOf(e.target);paint()}})},{rootMargin:'-45% 0px -54% 0px'});
+      steps.forEach(function(s){io.observe(s)});
+    }
+    w.addEventListener('resize',paint);
+    if(d.fonts&&d.fonts.ready)d.fonts.ready.then(paint);
+  });
+
+  /* ---------- manuscript status tracks ---------- */
+  var STAGES=['Drafting','Submitted','In review','Revision','Published'],KEY={draft:0,submitted:1,review:2,revision:3,published:4};
+  $$('.refs li[data-stage]').forEach(function(li){
+    var k=KEY[li.getAttribute('data-stage')];if(k==null)return;
+    var t=el('div','st-track');
+    var dots='<span class="st-dots" aria-hidden="true">';
+    STAGES.forEach(function(s,i){dots+='<i style="--i:'+i+'" class="'+(i<k||k===4?'done':i===k?'now':'')+'" title="'+s+'"></i>'});
+    t.innerHTML=dots+'</span><span class="st-lab'+(k===4?' pub':'')+'">'+STAGES[k]+'</span><span class="vh">Status: '+STAGES[k]+', stage '+(k+1)+' of 5</span>';
+    $('.st-lab',t).setAttribute('aria-hidden','true');
+    var dr=$('.cite-dr',li);li.insertBefore(t,dr||null);
+    if(still||!('IntersectionObserver' in w))t.classList.add('in');
+    else{var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){t.classList.add('in');io.disconnect()}},{threshold:1});io.observe(t)}
+  });
 })();
 </script>
 </body>
