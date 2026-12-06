@@ -4253,6 +4253,59 @@
   "first_seen": "2026-12-06T20:02:48+00:00",
   "pick": false
  },
+ "arxiv:2610.37325": {
+  "key": "arxiv:2610.37325",
+  "title": "Scale-aware and spatially-localised optimisation of kilometre-scale MLWP models",
+  "summary": "Preserving fine-scale structure without degrading spatial accuracy is a central challenge for kilometre-scale machine-learning weather prediction (MLWP). We introduce a loss based on the dual-tree complex wavelet transform that constrains atmospheric fields jointly by scale, location, and orientation. We evaluate its performance using an experimental joint global--regional FastNet configuration, which produces \\SI{1.5}{km} forecasts over the UK alongside $\\sim$\\SI{31}{km} global forecasts. Relative to both mean-squared error (MSE) and an FFT-based spectral objective, the wavelet loss substantially improves spectral fidelity. Compared with MSE training, it maintains similar pointwise performance, improves neighbourhood-based verification, and produces sharper precipitation fields with more realistic intensity distributions. These results demonstrate that spatially localised wavelet constraints can preserve multiscale atmospheric structure while largely avoiding the loss of pointwise accuracy associated with globally supported spectral objectives.",
+  "link": "https://arxiv.org/abs/2610.37325",
+  "authors": "James Chappell, Sophie Luise Arana, Jack Bowyer, Matthew Burnand, Alejandro Coca-Castro, Evangeline Corcoran, Eric G. Daub, Tom Dunstan",
+  "source": "arXiv",
+  "published": "2026-10-27",
+  "kind": "paper",
+  "boosts": [
+   "precipitation"
+  ],
+  "topics": [
+   "Downscaling",
+   "Deep Learning",
+   "Weather and S2S Forecasting"
+  ],
+  "watch": [],
+  "sim": 0.4408,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 62,
+  "first_seen": "2026-12-06T20:02:48+00:00",
+  "pick": false
+ },
+ "arxiv:2612.03060": {
+  "key": "arxiv:2612.03060",
+  "title": "Short-Term Forecasting of Subsurface Drainage Flow and Water-Table Depth Using Deep Learning",
+  "summary": "Accurate short-term forecasting of agricultural subsurface drainage flow and water-table depth (WTD) can support adaptive water management. This study developed and evaluated a long short-term memory (LSTM)-based deep neural network (DNN) for 1-, 3-, and 7-day prediction of flow and WTD under free and controlled drainage conditions using meteorological information and field observations from four southeastern Michigan fields. Performance was evaluated through cross-validation using observed future weather inputs and compared with the process-based DRAINMOD model. Direct multi-horizon and sliding DNN formulations achieved comparable accuracy under ideal conditions, while maximum mean discrepancy regularization improved average DNN performance. The DNN generally outperformed DRAINMOD, particularly for WTD. Mean Nash-Sutcliffe efficiency (NSE) and Kling-Gupta efficiency (KGE) for WTD ranged from 0.70-0.91 and 0.83-0.92 for DNN and 0.29-0.60 and 0.57-0.76 for DRAINMOD, respectively. For flow, mean NSE and KGE ranges were 0.64-0.78 and 0.68-0.75 for DNN and 0.58-0.71 and 0.54-0.70 for DRAINMOD, respectively. Weather forecast uncertainty reduced performance, particularly for sliding prediction and longer horizons, whereas noise-augmented training improved resilience. With two years of observations, allocating more data to training generally improved performance. Pooling data across fields further improved predictions, approaching the performance of field-specific models trained on longer records. Overall, multi-field learning and noise-augmented training improved robustness to data scarcity and forecast uncertainty, supporting adaptive drainage management.",
+  "link": "https://arxiv.org/abs/2612.03060",
+  "authors": "Ashkan Tehrani, Ramin Akbari, Ehsan Ghane, Jiyoon Yi",
+  "source": "arXiv",
+  "published": "2026-12-02",
+  "kind": "paper",
+  "boosts": [
+   "uncertainty"
+  ],
+  "topics": [
+   "Deep Learning",
+   "Weather and S2S Forecasting"
+  ],
+  "watch": [],
+  "sim": 0.4491,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 62,
+  "first_seen": "2026-12-06T20:02:48+00:00",
+  "pick": false
+ },
  "doi:10.1029/2025ef006306": {
   "key": "doi:10.1029/2025ef006306",
   "title": "Quantification of the Impact of Uncertainties in Flood Risk Projections Across the Delaware River Basin",
@@ -4433,59 +4486,6 @@
   "why": {
    "title": "Latent diffusion emulator of kilometre-scale regional climate",
    "src": "your interests"
-  },
-  "score": 61,
-  "first_seen": "2026-12-06T20:02:48+00:00",
-  "pick": false
- },
- "arxiv:2610.37325": {
-  "key": "arxiv:2610.37325",
-  "title": "Scale-aware and spatially-localised optimisation of kilometre-scale MLWP models",
-  "summary": "Preserving fine-scale structure without degrading spatial accuracy is a central challenge for kilometre-scale machine-learning weather prediction (MLWP). We introduce a loss based on the dual-tree complex wavelet transform that constrains atmospheric fields jointly by scale, location, and orientation. We evaluate its performance using an experimental joint global--regional FastNet configuration, which produces \\SI{1.5}{km} forecasts over the UK alongside $\\sim$\\SI{31}{km} global forecasts. Relative to both mean-squared error (MSE) and an FFT-based spectral objective, the wavelet loss substantially improves spectral fidelity. Compared with MSE training, it maintains similar pointwise performance, improves neighbourhood-based verification, and produces sharper precipitation fields with more realistic intensity distributions. These results demonstrate that spatially localised wavelet constraints can preserve multiscale atmospheric structure while largely avoiding the loss of pointwise accuracy associated with globally supported spectral objectives.",
-  "link": "https://arxiv.org/abs/2610.37325",
-  "authors": "James Chappell, Sophie Luise Arana, Jack Bowyer, Matthew Burnand, Alejandro Coca-Castro, Evangeline Corcoran, Eric G. Daub, Tom Dunstan",
-  "source": "arXiv",
-  "published": "2026-10-27",
-  "kind": "paper",
-  "boosts": [
-   "precipitation"
-  ],
-  "topics": [
-   "Downscaling",
-   "Deep Learning",
-   "Weather and S2S Forecasting"
-  ],
-  "watch": [],
-  "sim": 0.4408,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 61,
-  "first_seen": "2026-12-06T20:02:48+00:00",
-  "pick": false
- },
- "arxiv:2612.03060": {
-  "key": "arxiv:2612.03060",
-  "title": "Short-Term Forecasting of Subsurface Drainage Flow and Water-Table Depth Using Deep Learning",
-  "summary": "Accurate short-term forecasting of agricultural subsurface drainage flow and water-table depth (WTD) can support adaptive water management. This study developed and evaluated a long short-term memory (LSTM)-based deep neural network (DNN) for 1-, 3-, and 7-day prediction of flow and WTD under free and controlled drainage conditions using meteorological information and field observations from four southeastern Michigan fields. Performance was evaluated through cross-validation using observed future weather inputs and compared with the process-based DRAINMOD model. Direct multi-horizon and sliding DNN formulations achieved comparable accuracy under ideal conditions, while maximum mean discrepancy regularization improved average DNN performance. The DNN generally outperformed DRAINMOD, particularly for WTD. Mean Nash-Sutcliffe efficiency (NSE) and Kling-Gupta efficiency (KGE) for WTD ranged from 0.70-0.91 and 0.83-0.92 for DNN and 0.29-0.60 and 0.57-0.76 for DRAINMOD, respectively. For flow, mean NSE and KGE ranges were 0.64-0.78 and 0.68-0.75 for DNN and 0.58-0.71 and 0.54-0.70 for DRAINMOD, respectively. Weather forecast uncertainty reduced performance, particularly for sliding prediction and longer horizons, whereas noise-augmented training improved resilience. With two years of observations, allocating more data to training generally improved performance. Pooling data across fields further improved predictions, approaching the performance of field-specific models trained on longer records. Overall, multi-field learning and noise-augmented training improved robustness to data scarcity and forecast uncertainty, supporting adaptive drainage management.",
-  "link": "https://arxiv.org/abs/2612.03060",
-  "authors": "Ashkan Tehrani, Ramin Akbari, Ehsan Ghane, Jiyoon Yi",
-  "source": "arXiv",
-  "published": "2026-12-02",
-  "kind": "paper",
-  "boosts": [
-   "uncertainty"
-  ],
-  "topics": [
-   "Deep Learning",
-   "Weather and S2S Forecasting"
-  ],
-  "watch": [],
-  "sim": 0.4491,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
   },
   "score": 61,
   "first_seen": "2026-12-06T20:02:48+00:00",
@@ -4828,6 +4828,30 @@
   "first_seen": "2026-12-06T20:02:48+00:00",
   "pick": false
  },
+ "doi:10.1175/aies-d-25-0045.1": {
+  "key": "doi:10.1175/aies-d-25-0045.1",
+  "title": "Improving Medium-Range Severe Weather Prediction through Transformer Postprocessing of AI Weather Forecasts",
+  "summary": "Improving the skill of medium-range (3–8-day) severe weather prediction is crucial for mitigating societal impacts. This study introduces a novel approach leveraging decoder-only transformer networks to postprocess artificial intelligence (AI)-based weather forecasts, specifically from the Pangu-Weather model, for improved severe weather guidance. Unlike traditional postprocessing methods that use a dense neural network to predict the probability of severe weather using discrete forecast samples, our method treats forecast lead times as sequential “tokens,” enabling the transformer to learn complex temporal relationships within the evolving atmospheric state. We compare this approach against postprocessing of the Global Forecast System (GFS) using both a traditional dense neural network and our transformer, as well as configurations that exclude convective parameters to fairly evaluate the impact of using the Pangu-Weather AI model. Results demonstrate that the transformer-based postprocessing significantly enhances forecast skill compared to dense neural networks. Furthermore, AI-driven forecasts, particularly Pangu-Weather initialized from high-resolution analysis, exhibit superior performance to GFS in the medium range, even without explicit convective parameters. Our approach offers improved accuracy, and reliability, which also provides interpretability through feature attribution analysis, advancing medium-range severe weather prediction capabilities. Significance Statement This research aims to improve the prediction of general severe weather events, such as tornadoes, hail, and damaging winds, for forecasts made 3–8 days in advance. Our approach uses an advanced artificial intelligence (AI) technique, inspired by large language models, to refine severe weather predictions based on weather forecasts generated from AI weather models. We found this method can substantially boost forecast accuracy, in some cases nearly doubling prediction skill compared to simpler deep learning techniques. More accurate and earlier warnings give communities crucial extra time to prepare, potentially reducing the devastating impacts of severe storms and saving lives.",
+  "link": "https://doi.org/10.1175/aies-d-25-0045.1",
+  "authors": "Zhanxiang Hua, Ryan A. Sobash, David John Gagne, Yingkai Sha, Alexandra Anderson-Frey",
+  "source": "Artificial Intelligence for the Earth Systems",
+  "published": "2026-1",
+  "kind": "paper",
+  "boosts": [],
+  "topics": [
+   "Deep Learning",
+   "Weather and S2S Forecasting"
+  ],
+  "watch": [],
+  "sim": 0.4428,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 60,
+  "first_seen": "2026-12-06T20:02:48+00:00",
+  "pick": false
+ },
  "doi:10.1175/aies-d-26-0002.1": {
   "key": "doi:10.1175/aies-d-26-0002.1",
   "title": "Explainable convolutional neural network for real-time monitoring of the Madden-Julian Oscillation and Boreal Summer Intraseasonal Oscillation",
@@ -5062,30 +5086,6 @@
   "first_seen": "2026-12-06T20:02:48+00:00",
   "pick": false
  },
- "doi:10.1175/aies-d-25-0045.1": {
-  "key": "doi:10.1175/aies-d-25-0045.1",
-  "title": "Improving Medium-Range Severe Weather Prediction through Transformer Postprocessing of AI Weather Forecasts",
-  "summary": "Improving the skill of medium-range (3–8-day) severe weather prediction is crucial for mitigating societal impacts. This study introduces a novel approach leveraging decoder-only transformer networks to postprocess artificial intelligence (AI)-based weather forecasts, specifically from the Pangu-Weather model, for improved severe weather guidance. Unlike traditional postprocessing methods that use a dense neural network to predict the probability of severe weather using discrete forecast samples, our method treats forecast lead times as sequential “tokens,” enabling the transformer to learn complex temporal relationships within the evolving atmospheric state. We compare this approach against postprocessing of the Global Forecast System (GFS) using both a traditional dense neural network and our transformer, as well as configurations that exclude convective parameters to fairly evaluate the impact of using the Pangu-Weather AI model. Results demonstrate that the transformer-based postprocessing significantly enhances forecast skill compared to dense neural networks. Furthermore, AI-driven forecasts, particularly Pangu-Weather initialized from high-resolution analysis, exhibit superior performance to GFS in the medium range, even without explicit convective parameters. Our approach offers improved accuracy, and reliability, which also provides interpretability through feature attribution analysis, advancing medium-range severe weather prediction capabilities. Significance Statement This research aims to improve the prediction of general severe weather events, such as tornadoes, hail, and damaging winds, for forecasts made 3–8 days in advance. Our approach uses an advanced artificial intelligence (AI) technique, inspired by large language models, to refine severe weather predictions based on weather forecasts generated from AI weather models. We found this method can substantially boost forecast accuracy, in some cases nearly doubling prediction skill compared to simpler deep learning techniques. More accurate and earlier warnings give communities crucial extra time to prepare, potentially reducing the devastating impacts of severe storms and saving lives.",
-  "link": "https://doi.org/10.1175/aies-d-25-0045.1",
-  "authors": "Zhanxiang Hua, Ryan A. Sobash, David John Gagne, Yingkai Sha, Alexandra Anderson-Frey",
-  "source": "Artificial Intelligence for the Earth Systems",
-  "published": "2026-1",
-  "kind": "paper",
-  "boosts": [],
-  "topics": [
-   "Deep Learning",
-   "Weather and S2S Forecasting"
-  ],
-  "watch": [],
-  "sim": 0.4428,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 59,
-  "first_seen": "2026-12-06T20:02:48+00:00",
-  "pick": false
- },
  "doi:10.1175/aies-d-25-0064.1": {
   "key": "doi:10.1175/aies-d-25-0064.1",
   "title": "Bayesian Deep Learning for Convective Initiation Nowcasting Uncertainty Estimation",
@@ -5246,6 +5246,55 @@
   "first_seen": "2026-12-06T20:02:48+00:00",
   "pick": false
  },
+ "doi:10.1007/s00382-013-1796-7": {
+  "key": "doi:10.1007/s00382-013-1796-7",
+  "title": "How well are daily intense rainfall events captured by current climate models over Africa?",
+  "summary": "",
+  "link": "https://doi.org/10.1007/s00382-013-1796-7",
+  "authors": "Julien Crétat, Edward K. Vizy, Kerry H. Cook",
+  "source": "Climate Dynamics",
+  "published": "2013-5-9",
+  "kind": "paper",
+  "boosts": [],
+  "topics": [
+   "Climate Modelling"
+  ],
+  "watch": [],
+  "sim": 0.4894,
+  "why": {
+   "title": "Generative precipitation downscaling over India",
+   "src": "your interests"
+  },
+  "score": 59,
+  "first_seen": "2026-12-06T13:37:59+00:00",
+  "pick": false
+ },
+ "arxiv:2611.25075": {
+  "key": "arxiv:2611.25075",
+  "title": "Evaluation of machine-learning and deep-learning SPEI drought forecasts against persistence across timescales and lead times in Bangladesh",
+  "summary": "Bangladesh, home to nearly 178 million people, is highly vulnerable to recurring droughts that threaten food security and rural livelihoods. Machine-learning and deep-learning models are increasingly used to forecast drought indices such as the Standardized Precipitation Evapotranspiration Index (SPEI). Most studies report accuracy without a persistence reference, although accumulated indices are strongly autocorrelated, and seldom test drought detection, longer leads or variation between training runs. This study forecast SPEI at 3-, 6- and 12-month timescales one to three months ahead for the eight divisions of Bangladesh, using ERA5 reanalysis checked against 35 Bangladesh Meteorological Department stations. Five models, XGBoost, CNN, Bi-LSTM, CNN-BiLSTM and CEEMDAN-BiLSTM, were trained with five seeds each, scored on accuracy, skill against persistence and drought detection, and interpreted with Shapley values. At a one-month lead, the CNN-BiLSTM and Bi-LSTM beat persistence clearly at SPEI-3 and SPEI-6 (skill 0.408 and 0.350), while at SPEI-12 a Nash-Sutcliffe efficiency of 0.872 barely exceeded persistence (0.850). Skill and detection could disagree: at SPEI-3 and a three-month lead, XGBoost had the highest skill (0.439) yet detected none of the 119 drought months. Only at SPEI-6 did the forecasts beat persistence significantly and match its detection at all three leads, with fewer false alarms. At SPEI-12, gains were small or absent and varied between seeds. The forecasts kept 76-80% of their correlation against station-derived SPEI and relied mainly on precipitation and lagged SPEI. Forecasts should therefore be judged on skill against persistence and detection across several seeds, not on accuracy alone. In Bangladesh, SPEI-6 forecasts can support early warning up to three months ahead and SPEI-3 forecasts one month ahead, while SPEI-12 is better suited to monitoring.",
+  "link": "https://arxiv.org/abs/2611.25075",
+  "authors": "Mahir Ahnaf, Showmitra Kumar Sarkar",
+  "source": "arXiv",
+  "published": "2026-11-18",
+  "kind": "paper",
+  "boosts": [
+   "precipitation"
+  ],
+  "topics": [
+   "Deep Learning",
+   "Climate Modelling"
+  ],
+  "watch": [],
+  "sim": 0.4398,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 59,
+  "first_seen": "2026-12-06T20:02:48+00:00",
+  "pick": false
+ },
  "arxiv:2612.05767": {
   "key": "arxiv:2612.05767",
   "title": "Enhancing global subseasonal forecasts with the multi-clock generative model Rescene-S2S",
@@ -5325,29 +5374,6 @@
   "first_seen": "2026-12-06T13:37:59+00:00",
   "pick": false
  },
- "doi:10.1007/s00382-013-1796-7": {
-  "key": "doi:10.1007/s00382-013-1796-7",
-  "title": "How well are daily intense rainfall events captured by current climate models over Africa?",
-  "summary": "",
-  "link": "https://doi.org/10.1007/s00382-013-1796-7",
-  "authors": "Julien Crétat, Edward K. Vizy, Kerry H. Cook",
-  "source": "Climate Dynamics",
-  "published": "2013-5-9",
-  "kind": "paper",
-  "boosts": [],
-  "topics": [
-   "Climate Modelling"
-  ],
-  "watch": [],
-  "sim": 0.4894,
-  "why": {
-   "title": "Generative precipitation downscaling over India",
-   "src": "your interests"
-  },
-  "score": 58,
-  "first_seen": "2026-12-06T13:37:59+00:00",
-  "pick": false
- },
  "doi:10.1002/qj.3200": {
   "key": "doi:10.1002/qj.3200",
   "title": "The evolution, seasonality and impacts of western disturbances",
@@ -5374,32 +5400,6 @@
   },
   "score": 58,
   "first_seen": "2026-12-06T13:37:59+00:00",
-  "pick": false
- },
- "arxiv:2611.25075": {
-  "key": "arxiv:2611.25075",
-  "title": "Evaluation of machine-learning and deep-learning SPEI drought forecasts against persistence across timescales and lead times in Bangladesh",
-  "summary": "Bangladesh, home to nearly 178 million people, is highly vulnerable to recurring droughts that threaten food security and rural livelihoods. Machine-learning and deep-learning models are increasingly used to forecast drought indices such as the Standardized Precipitation Evapotranspiration Index (SPEI). Most studies report accuracy without a persistence reference, although accumulated indices are strongly autocorrelated, and seldom test drought detection, longer leads or variation between training runs. This study forecast SPEI at 3-, 6- and 12-month timescales one to three months ahead for the eight divisions of Bangladesh, using ERA5 reanalysis checked against 35 Bangladesh Meteorological Department stations. Five models, XGBoost, CNN, Bi-LSTM, CNN-BiLSTM and CEEMDAN-BiLSTM, were trained with five seeds each, scored on accuracy, skill against persistence and drought detection, and interpreted with Shapley values. At a one-month lead, the CNN-BiLSTM and Bi-LSTM beat persistence clearly at SPEI-3 and SPEI-6 (skill 0.408 and 0.350), while at SPEI-12 a Nash-Sutcliffe efficiency of 0.872 barely exceeded persistence (0.850). Skill and detection could disagree: at SPEI-3 and a three-month lead, XGBoost had the highest skill (0.439) yet detected none of the 119 drought months. Only at SPEI-6 did the forecasts beat persistence significantly and match its detection at all three leads, with fewer false alarms. At SPEI-12, gains were small or absent and varied between seeds. The forecasts kept 76-80% of their correlation against station-derived SPEI and relied mainly on precipitation and lagged SPEI. Forecasts should therefore be judged on skill against persistence and detection across several seeds, not on accuracy alone. In Bangladesh, SPEI-6 forecasts can support early warning up to three months ahead and SPEI-3 forecasts one month ahead, while SPEI-12 is better suited to monitoring.",
-  "link": "https://arxiv.org/abs/2611.25075",
-  "authors": "Mahir Ahnaf, Showmitra Kumar Sarkar",
-  "source": "arXiv",
-  "published": "2026-11-18",
-  "kind": "paper",
-  "boosts": [
-   "precipitation"
-  ],
-  "topics": [
-   "Deep Learning",
-   "Climate Modelling"
-  ],
-  "watch": [],
-  "sim": 0.4398,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 58,
-  "first_seen": "2026-12-06T20:02:48+00:00",
   "pick": false
  },
  "arxiv:2611.39922": {
@@ -5608,6 +5608,54 @@
   "first_seen": "2026-12-06T20:02:48+00:00",
   "pick": false
  },
+ "doi:10.1175/waf-d-22-0019.1": {
+  "key": "doi:10.1175/waf-d-22-0019.1",
+  "title": "ProbSevere LightningCast: A Deep-Learning Model for Satellite-Based Lightning Nowcasting",
+  "summary": "Lightning strikes pose a hazard to human life and property, and can be difficult to forecast in a timely manner. In this study, a satellite-based machine learning model was developed to provide objective, short-term, location-specific probabilistic guidance for next-hour lightning activity. Using a convolutional neural network architecture designed for semantic segmentation, the model was trained using GOES-16 visible, shortwave infrared, and longwave infrared bands from the Advanced Baseline Imager (ABI). Next-hour GOES-16 Geostationary Lightning Mapper data were used as the truth or target data. The model, known as LightningCast, was trained over the GOES-16 ABI contiguous United States (CONUS) domain. However, the model is shown to generalize to GOES-16 full disk regions that are outside of the CONUS. LightningCast provides predictions for developing and advecting storms, regardless of solar illumination and meteorological conditions. LightningCast, which frequently provides 20 min or more of lead time to new lightning activity, learned salient features consistent with the scientific understanding of the relationships between lightning and satellite imagery interpretation. We also demonstrate that despite being trained on data from a single geostationary satellite domain (GOES-East), the model can be applied to other satellites (e.g., GOES-West) with comparable specifications and without substantial degradation in performance. LightningCast objectively transforms large volumes of satellite imagery into objective, actionable information. Potential application areas are also highlighted. Significance Statement The outcome of this research is a model that spatially forecasts lightning occurrence in a 0–60-min time window, using only images of clouds from the GOES-R Advanced Baseline Imager. This model has the potential to provide early alerts for developing and approaching hazardous conditions.",
+  "link": "https://doi.org/10.1175/waf-d-22-0019.1",
+  "authors": "John L. Cintineo, Michael J. Pavolonis, Justin M. Sieglaff",
+  "source": "Weather and Forecasting",
+  "published": "2022-7",
+  "kind": "paper",
+  "boosts": [],
+  "topics": [
+   "Deep Learning",
+   "Weather and S2S Forecasting"
+  ],
+  "watch": [],
+  "sim": 0.4366,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 58,
+  "first_seen": "2026-12-06T13:37:59+00:00",
+  "pick": false
+ },
+ "doi:10.1175/waf-d-20-0093.1": {
+  "key": "doi:10.1175/waf-d-20-0093.1",
+  "title": "ARPEGE Cloud Cover Forecast Postprocessing with Convolutional Neural Network",
+  "summary": "Cloud cover provides crucial information for many applications such as planning land observation missions from space. It remains, however, a challenging variable to forecast, and numerical weather prediction (NWP) models suffer from significant biases, hence, justifying the use of statistical postprocessing techniques. In this study, ARPEGE (Météo-France global NWP) cloud cover is postprocessed using a convolutional neural network (CNN). CNN is the most popular machine learning tool to deal with images. In our case, CNN allows the integration of spatial information contained in NWP outputs. We use a gridded cloud cover product derived from satellite observations over Europe as ground truth, and predictors are spatial fields of various variables produced by ARPEGE at the corresponding lead time. We show that a simple U-Net architecture (a particular type of CNN) produces significant improvements over Europe. Moreover, the U-Net outclasses more traditional machine learning methods used operationally such as a random forest and a logistic quantile regression. When using a large number of predictors, a first step toward interpretation is to produce a ranking of predictors by importance. Traditional methods of ranking (permutation importance, sequential selection, etc.) need important computational resources. We introduced a weighting predictor layer prior to the traditional U-Net architecture in order to produce such a ranking. The small number of additional weights to train (the same as the number of predictors) does not impact the computational time, representing a huge advantage compared to traditional methods.",
+  "link": "https://doi.org/10.1175/waf-d-20-0093.1",
+  "authors": "Florian Dupuy, Olivier Mestre, Mathieu Serrurier, Valentin Kivachuk Burdá, Michaël Zamo, Naty Citlali Cabrera-Gutiérrez, Mohamed Chafik Bakkay, Jean-Christophe Jouhaud",
+  "source": "Weather and Forecasting",
+  "published": "2021-4",
+  "kind": "paper",
+  "boosts": [],
+  "topics": [
+   "Deep Learning",
+   "Weather and S2S Forecasting"
+  ],
+  "watch": [],
+  "sim": 0.4366,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 58,
+  "first_seen": "2026-12-06T20:02:48+00:00",
+  "pick": false
+ },
  "doi:10.1029/2022ef003230": {
   "key": "doi:10.1029/2022ef003230",
   "title": "The Pakistan Flood of August 2022: Causes and Implications",
@@ -5654,30 +5702,6 @@
   "why": {
    "title": "Generative precipitation downscaling over India",
    "src": "your interests"
-  },
-  "score": 57,
-  "first_seen": "2026-12-06T13:37:59+00:00",
-  "pick": false
- },
- "doi:10.1175/waf-d-22-0019.1": {
-  "key": "doi:10.1175/waf-d-22-0019.1",
-  "title": "ProbSevere LightningCast: A Deep-Learning Model for Satellite-Based Lightning Nowcasting",
-  "summary": "Lightning strikes pose a hazard to human life and property, and can be difficult to forecast in a timely manner. In this study, a satellite-based machine learning model was developed to provide objective, short-term, location-specific probabilistic guidance for next-hour lightning activity. Using a convolutional neural network architecture designed for semantic segmentation, the model was trained using GOES-16 visible, shortwave infrared, and longwave infrared bands from the Advanced Baseline Imager (ABI). Next-hour GOES-16 Geostationary Lightning Mapper data were used as the truth or target data. The model, known as LightningCast, was trained over the GOES-16 ABI contiguous United States (CONUS) domain. However, the model is shown to generalize to GOES-16 full disk regions that are outside of the CONUS. LightningCast provides predictions for developing and advecting storms, regardless of solar illumination and meteorological conditions. LightningCast, which frequently provides 20 min or more of lead time to new lightning activity, learned salient features consistent with the scientific understanding of the relationships between lightning and satellite imagery interpretation. We also demonstrate that despite being trained on data from a single geostationary satellite domain (GOES-East), the model can be applied to other satellites (e.g., GOES-West) with comparable specifications and without substantial degradation in performance. LightningCast objectively transforms large volumes of satellite imagery into objective, actionable information. Potential application areas are also highlighted. Significance Statement The outcome of this research is a model that spatially forecasts lightning occurrence in a 0–60-min time window, using only images of clouds from the GOES-R Advanced Baseline Imager. This model has the potential to provide early alerts for developing and approaching hazardous conditions.",
-  "link": "https://doi.org/10.1175/waf-d-22-0019.1",
-  "authors": "John L. Cintineo, Michael J. Pavolonis, Justin M. Sieglaff",
-  "source": "Weather and Forecasting",
-  "published": "2022-7",
-  "kind": "paper",
-  "boosts": [],
-  "topics": [
-   "Deep Learning",
-   "Weather and S2S Forecasting"
-  ],
-  "watch": [],
-  "sim": 0.4366,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
   },
   "score": 57,
   "first_seen": "2026-12-06T13:37:59+00:00",
@@ -5888,30 +5912,6 @@
   "why": {
    "title": "Generative precipitation downscaling over India",
    "src": "your interests"
-  },
-  "score": 57,
-  "first_seen": "2026-12-06T20:02:48+00:00",
-  "pick": false
- },
- "doi:10.1175/waf-d-20-0093.1": {
-  "key": "doi:10.1175/waf-d-20-0093.1",
-  "title": "ARPEGE Cloud Cover Forecast Postprocessing with Convolutional Neural Network",
-  "summary": "Cloud cover provides crucial information for many applications such as planning land observation missions from space. It remains, however, a challenging variable to forecast, and numerical weather prediction (NWP) models suffer from significant biases, hence, justifying the use of statistical postprocessing techniques. In this study, ARPEGE (Météo-France global NWP) cloud cover is postprocessed using a convolutional neural network (CNN). CNN is the most popular machine learning tool to deal with images. In our case, CNN allows the integration of spatial information contained in NWP outputs. We use a gridded cloud cover product derived from satellite observations over Europe as ground truth, and predictors are spatial fields of various variables produced by ARPEGE at the corresponding lead time. We show that a simple U-Net architecture (a particular type of CNN) produces significant improvements over Europe. Moreover, the U-Net outclasses more traditional machine learning methods used operationally such as a random forest and a logistic quantile regression. When using a large number of predictors, a first step toward interpretation is to produce a ranking of predictors by importance. Traditional methods of ranking (permutation importance, sequential selection, etc.) need important computational resources. We introduced a weighting predictor layer prior to the traditional U-Net architecture in order to produce such a ranking. The small number of additional weights to train (the same as the number of predictors) does not impact the computational time, representing a huge advantage compared to traditional methods.",
-  "link": "https://doi.org/10.1175/waf-d-20-0093.1",
-  "authors": "Florian Dupuy, Olivier Mestre, Mathieu Serrurier, Valentin Kivachuk Burdá, Michaël Zamo, Naty Citlali Cabrera-Gutiérrez, Mohamed Chafik Bakkay, Jean-Christophe Jouhaud",
-  "source": "Weather and Forecasting",
-  "published": "2021-4",
-  "kind": "paper",
-  "boosts": [],
-  "topics": [
-   "Deep Learning",
-   "Weather and S2S Forecasting"
-  ],
-  "watch": [],
-  "sim": 0.4366,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
   },
   "score": 57,
   "first_seen": "2026-12-06T20:02:48+00:00",
@@ -6915,6 +6915,33 @@
   "first_seen": "2026-12-06T20:02:48+00:00",
   "pick": false
  },
+ "doi:10.1175/aies-d-26-0005.1": {
+  "key": "doi:10.1175/aies-d-26-0005.1",
+  "title": "Progress toward Forecasting Excessive Rainfall with Random Forests Based on a Deterministic Convection-Allowing Model",
+  "summary": "Machine learning applied to high-resolution numerical weather prediction forecasts is gaining popularity for prediction of high-impact weather events, but questions remain on how to design such systems. Building off prior work, we describe sensitivity experiments using a random forest (RF) system for excessive rainfall prediction using the deterministic High-Resolution Rapid Refresh (HRRR). We find that applying an RF trained on HRRRv3 to daily forecasts from HRRRv4 does not significantly degrade results. In terms of the spatial aggregation of predictor information for the RF, we find that forecasts are significantly improved when the system uses data from all nearby model grid points, rather than just sparse input points, particularly for events featuring small-scale precipitation maxima. Forecasts are also improved when predictors are averaged across multiple HRRR initializations rather than taken from a single HRRR initialization, as the RF is better able to learn relationships with the reduced uncertainty of the time-lagged ensemble mean predictors. The HRRR-based RF was evaluated during the Flash Flood and Intense Rainfall (FFaIR) experiment over three consecutive years, with year-over-year improvements in the system. The HRRR-based RF exhibits an underprediction bias, partially attributable to using a more comprehensive dataset of excessive rainfall for verification than for RF training. Evaluation of RF skill during more than 4 years of real-time forecasts reveals that RFs based on deterministic convection-allowing models continue to underperform relative to a Global Ensemble Forecast System–based RF, and neither RF is as skillful as the operational excessive rainfall outlook for the day-1 period. Significance Statement Random forests (RFs) are a popular machine learning algorithm for predicting hazardous weather events based on weather forecast model output, but it is important to understand how to best use predictor information from forecast models. Here, we describe sensitivity experiments exploring several aspects of the design of RFs for prediction of excessive rainfall based on daily deterministic forecast model simulations. Using spatial structure of variables from all nearby high-resolution model grid points, rather than only sparse grid points, is important for predicting rainfall events involving small-scale precipitation maxima. Also, averaging predictor information across three model simulations initialized at different times of day leads to significant improvements in forecast skill through reduced uncertainty.",
+  "link": "https://doi.org/10.1175/aies-d-26-0005.1",
+  "authors": "Eric P. James, Russ S. Schumacher",
+  "source": "Artificial Intelligence for the Earth Systems",
+  "published": "2026-10",
+  "kind": "paper",
+  "boosts": [
+   "precipitation",
+   "uncertainty"
+  ],
+  "topics": [
+   "Deep Learning",
+   "Weather and S2S Forecasting"
+  ],
+  "watch": [],
+  "sim": 0.4242,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 54,
+  "first_seen": "2026-12-06T20:02:48+00:00",
+  "pick": false
+ },
  "arxiv:2610.24665": {
   "key": "arxiv:2610.24665",
   "title": "Permafrost augmented simulation and forecast using hybrid modeling through spectral neural networks",
@@ -7036,33 +7063,6 @@
   ],
   "watch": [],
   "sim": 0.4407,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 53,
-  "first_seen": "2026-12-06T20:02:48+00:00",
-  "pick": false
- },
- "doi:10.1175/aies-d-26-0005.1": {
-  "key": "doi:10.1175/aies-d-26-0005.1",
-  "title": "Progress toward Forecasting Excessive Rainfall with Random Forests Based on a Deterministic Convection-Allowing Model",
-  "summary": "Machine learning applied to high-resolution numerical weather prediction forecasts is gaining popularity for prediction of high-impact weather events, but questions remain on how to design such systems. Building off prior work, we describe sensitivity experiments using a random forest (RF) system for excessive rainfall prediction using the deterministic High-Resolution Rapid Refresh (HRRR). We find that applying an RF trained on HRRRv3 to daily forecasts from HRRRv4 does not significantly degrade results. In terms of the spatial aggregation of predictor information for the RF, we find that forecasts are significantly improved when the system uses data from all nearby model grid points, rather than just sparse input points, particularly for events featuring small-scale precipitation maxima. Forecasts are also improved when predictors are averaged across multiple HRRR initializations rather than taken from a single HRRR initialization, as the RF is better able to learn relationships with the reduced uncertainty of the time-lagged ensemble mean predictors. The HRRR-based RF was evaluated during the Flash Flood and Intense Rainfall (FFaIR) experiment over three consecutive years, with year-over-year improvements in the system. The HRRR-based RF exhibits an underprediction bias, partially attributable to using a more comprehensive dataset of excessive rainfall for verification than for RF training. Evaluation of RF skill during more than 4 years of real-time forecasts reveals that RFs based on deterministic convection-allowing models continue to underperform relative to a Global Ensemble Forecast System–based RF, and neither RF is as skillful as the operational excessive rainfall outlook for the day-1 period. Significance Statement Random forests (RFs) are a popular machine learning algorithm for predicting hazardous weather events based on weather forecast model output, but it is important to understand how to best use predictor information from forecast models. Here, we describe sensitivity experiments exploring several aspects of the design of RFs for prediction of excessive rainfall based on daily deterministic forecast model simulations. Using spatial structure of variables from all nearby high-resolution model grid points, rather than only sparse grid points, is important for predicting rainfall events involving small-scale precipitation maxima. Also, averaging predictor information across three model simulations initialized at different times of day leads to significant improvements in forecast skill through reduced uncertainty.",
-  "link": "https://doi.org/10.1175/aies-d-26-0005.1",
-  "authors": "Eric P. James, Russ S. Schumacher",
-  "source": "Artificial Intelligence for the Earth Systems",
-  "published": "2026-10",
-  "kind": "paper",
-  "boosts": [
-   "precipitation",
-   "uncertainty"
-  ],
-  "topics": [
-   "Deep Learning",
-   "Weather and S2S Forecasting"
-  ],
-  "watch": [],
-  "sim": 0.4242,
   "why": {
    "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
    "src": "your paper"
@@ -7521,6 +7521,33 @@
   "first_seen": "2026-12-06T20:02:48+00:00",
   "pick": false
  },
+ "arxiv:2611.25570": {
+  "key": "arxiv:2611.25570",
+  "title": "Reinforcement-Aligned Probabilistic Weather Forecasting with Discrete Tokens",
+  "summary": "Global medium-range weather forecasting must not only generate ensembles efficiently to characterize uncertainty in future states, but also serve downstream applications such as extreme-event warnings and cross-sphere coupled simulations. We introduce WeatherCraft, a framework that unifies probabilistic generation and reinforcement learning alignment through discrete weather tokens, bringing the GPT-style pretraining--post-training paradigm to global medium-range weather forecasting. A multiscale tokenizer represents atmospheric states as a coarse-to-fine token hierarchy, while a Transformer models causal dependencies across time and scale and predicts tokens within each scale in parallel. Direct sampling generates diverse ensembles, and exact token log-probabilities enable Group Relative Policy Optimization (GRPO) to maximize downstream task rewards without differentiating through evaluators or coupled models. On the ERA5 benchmark, WeatherCraft's eight-member ensemble mean reduces day-15 normalized RMSE by 17.6% relative to the strongest evaluated deterministic baseline and, with KV caching, achieves an approximately $18\\times$ inference speedup over GenCast. Direct fair-CRPS adaptation improves ensemble probabilistic skill, while reward-based post-training improves forecasts of persistent land temperature extremes and coupled ocean heat extremes. This work establishes discrete autoregressive modeling as a general foundation for scalable, task-alignable Earth system foundation models.",
+  "link": "https://arxiv.org/abs/2611.25570",
+  "authors": "Jinhan Li, Zhisheng Chen, Yuxuan Li, Yuan Gao, Fan Xu, Hao Wu, Jinlong Du, Kun Wang",
+  "source": "arXiv",
+  "published": "2026-11-19",
+  "kind": "paper",
+  "boosts": [
+   "extreme",
+   "uncertainty"
+  ],
+  "topics": [
+   "Deep Learning",
+   "Weather and S2S Forecasting"
+  ],
+  "watch": [],
+  "sim": 0.4014,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 52,
+  "first_seen": "2026-12-06T20:02:48+00:00",
+  "pick": false
+ },
  "doi:10.1029/2024ms004524": {
   "key": "doi:10.1029/2024ms004524",
   "title": "The Impacts of Rotational Mixing on the Precipitation Simulated by a Convection Permitting Model",
@@ -7696,33 +7723,6 @@
   "why": {
    "title": "Probabilistic hydrology with generative models",
    "src": "your interests"
-  },
-  "score": 51,
-  "first_seen": "2026-12-06T20:02:48+00:00",
-  "pick": false
- },
- "arxiv:2611.25570": {
-  "key": "arxiv:2611.25570",
-  "title": "Reinforcement-Aligned Probabilistic Weather Forecasting with Discrete Tokens",
-  "summary": "Global medium-range weather forecasting must not only generate ensembles efficiently to characterize uncertainty in future states, but also serve downstream applications such as extreme-event warnings and cross-sphere coupled simulations. We introduce WeatherCraft, a framework that unifies probabilistic generation and reinforcement learning alignment through discrete weather tokens, bringing the GPT-style pretraining--post-training paradigm to global medium-range weather forecasting. A multiscale tokenizer represents atmospheric states as a coarse-to-fine token hierarchy, while a Transformer models causal dependencies across time and scale and predicts tokens within each scale in parallel. Direct sampling generates diverse ensembles, and exact token log-probabilities enable Group Relative Policy Optimization (GRPO) to maximize downstream task rewards without differentiating through evaluators or coupled models. On the ERA5 benchmark, WeatherCraft's eight-member ensemble mean reduces day-15 normalized RMSE by 17.6% relative to the strongest evaluated deterministic baseline and, with KV caching, achieves an approximately $18\\times$ inference speedup over GenCast. Direct fair-CRPS adaptation improves ensemble probabilistic skill, while reward-based post-training improves forecasts of persistent land temperature extremes and coupled ocean heat extremes. This work establishes discrete autoregressive modeling as a general foundation for scalable, task-alignable Earth system foundation models.",
-  "link": "https://arxiv.org/abs/2611.25570",
-  "authors": "Jinhan Li, Zhisheng Chen, Yuxuan Li, Yuan Gao, Fan Xu, Hao Wu, Jinlong Du, Kun Wang",
-  "source": "arXiv",
-  "published": "2026-11-19",
-  "kind": "paper",
-  "boosts": [
-   "extreme",
-   "uncertainty"
-  ],
-  "topics": [
-   "Deep Learning",
-   "Weather and S2S Forecasting"
-  ],
-  "watch": [],
-  "sim": 0.4014,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
   },
   "score": 51,
   "first_seen": "2026-12-06T20:02:48+00:00",
