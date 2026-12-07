@@ -562,6 +562,65 @@ canvas.field{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-
   .ro-tip{font-size:12px;padding:6px 9px}
   .rail-node{padding:6px 9px;font-size:12.5px}
 }
+
+/* ---------- v4: look inside a 1 degree cell, noise to field, wavelength ruler, tile morph ---------- */
+.probe-btn{font:600 13.5px/1 var(--sans);color:var(--glacier);background:#fff;border:1px solid var(--rule);border-radius:6px;padding:8px 12px;margin:10px 0 0;cursor:pointer;transition:border-color var(--dur-quick)}
+.probe-btn:hover,.probe-btn[aria-pressed=true]{border-color:var(--glacier)}
+.probe-btn[aria-pressed=true]{background:var(--glacier);color:#fff}
+.probe-layer{position:absolute;inset:0;z-index:3;display:none;cursor:crosshair;touch-action:manipulation}
+.probe .probe-layer{display:block}
+.probe .knob,.probe .line{opacity:0;transition:opacity var(--dur-quick)}
+.probe-layer svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.probe-layer rect{fill:none;vector-effect:non-scaling-stroke}
+.probe-layer .hov{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3;opacity:.8}
+.probe-layer .sel{stroke:var(--ink);stroke-width:2.5}
+.probe-layer:focus-visible{outline:3px solid var(--glacier);outline-offset:-3px}
+.probe-card{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur-base) var(--ease-out)}
+.probe-card.open{grid-template-rows:1fr}
+.probe-card > div{overflow:hidden}
+.pc-in{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;margin:10px 0 2px;padding:12px;background:var(--mist);border-radius:6px;font-family:var(--sans)}
+.pc-crop{position:relative;width:96px}
+.pc-crop canvas{display:block;width:96px;height:auto;border-radius:3px}
+.pc-crop b{display:block;margin-top:6px;height:12px;border-radius:2px}
+.pc-crop span{display:block;font-size:11.5px;color:var(--slate);margin-top:3px;line-height:1.3}
+.pc-txt{margin:0 0 6px;font-size:13.5px;line-height:1.45;color:var(--ink)}
+.pc-txt strong{font-variant-numeric:tabular-nums}
+.pc-hist{display:block;width:100%;height:auto;overflow:visible}
+.pc-hist rect.c{transform-box:fill-box;transform-origin:50% 100%}
+.js .probe-card.open .pc-hist rect.c{animation:pcgrow var(--dur-draw) var(--ease-out) both;animation-delay:calc(var(--i) * 4ms)}
+@keyframes pcgrow{from{transform:scaleY(0)}to{transform:none}}
+.pc-hist .m{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 2}
+.pc-hist text{font:600 10.5px var(--sans);fill:var(--slate)}
+.pc-note{grid-column:1/-1;margin:0;font-size:12px;color:var(--slate)}
+.pc-key{margin:4px 0 0;font-size:12px;color:var(--slate)}
+
+.n2f{margin:22px 0 6px}
+.n2f-row{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.n2f canvas{width:256px;max-width:100%;height:auto;border:1px solid var(--rule);border-radius:4px;image-rendering:pixelated;background:#fff}
+.n2f svg{flex:1 1 260px;max-width:340px;height:auto;overflow:visible;font-family:var(--sans)}
+.n2f svg .sig{fill:none;stroke:var(--ink);stroke-width:2}
+.n2f svg .floor{stroke:var(--rust);stroke-width:1.5}
+.n2f svg .drown{fill:rgba(138,43,12,.10)}
+.n2f svg .ax{stroke:var(--rule)}
+.n2f svg text{font-size:11px;fill:var(--slate)}
+.n2f svg .lab{font-size:12px;font-weight:600;fill:var(--ink)}
+.n2f-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:10px;font:500 13.5px var(--sans)}
+.n2f-ctl button{font:600 13.5px/1 var(--sans);background:var(--ink);color:#fff;border:0;border-radius:6px;padding:9px 14px;cursor:pointer}
+.n2f-ctl input{flex:1 1 160px;max-width:260px;accent-color:var(--glacier)}
+.n2f-ctl output{font-variant-numeric:tabular-nums;color:var(--slate)}
+.n2f figcaption{margin-top:8px}
+
+.ro-rule{display:flex;gap:8px;align-items:center;margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.18);white-space:normal;max-width:250px}
+.ro-rule svg{flex:none;width:62px;height:67px;background:#fff;border-radius:3px}
+.ro-rule span{font-size:12px;line-height:1.35;color:#d7e2ee}
+
+::view-transition-group(evi){animation-duration:var(--dur-morph);animation-timing-function:var(--ease-in-out)}
+::view-transition-old(root){animation:none;display:none}
+::view-transition-new(root){animation:none}
+@media (prefers-reduced-motion:reduce){
+  .js .probe-card.open .pc-hist rect.c{animation:none}
+}
+@media (max-width:720px){.pc-in{grid-template-columns:1fr}.pc-crop{width:auto;display:grid;grid-template-columns:84px 1fr;column-gap:10px;align-items:center}.pc-crop canvas{width:84px;grid-column:1}.pc-crop b{grid-column:1}.pc-crop span{grid-column:2;grid-row:1/3}}
 </style>
 </head>
 <body>
@@ -1566,12 +1625,21 @@ canvas.field{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-
       else target=ev.target();
       var scrollEl=step||target;if(!scrollEl)return;
       e.preventDefault();history.pushState(null,'',h);
-      scrollEl.scrollIntoView({block:'center',behavior:still?'auto':'smooth'});
-      settle(function(){
-        var t2=target;
-        if(step){var story=step.closest('.story');t2=story.classList.contains('story-on')?$('.stage-frame',story):$('.step-fig a',step)}
-        if(t2)setTimeout(function(){drawFrame(t2,ev.label)},t2.classList.contains('stage-frame')?360:(still?0:120));
-      });
+      var where=function(){var t2=target;if(step){var story=step.closest('.story');t2=story.classList.contains('story-on')?$('.stage-frame',story):$('.step-fig a',step)}return t2};
+      var finish=function(){var t2=where();if(t2)setTimeout(function(){drawFrame(t2,ev.label)},t2.classList.contains('stage-frame')?360:(still?0:120))};
+      var pic=$('img',t);
+      if(d.startViewTransition&&!still&&pic){
+        /* the tile picture morphs into the figure that backs the claim */
+        pic.style.viewTransitionName='evi';var tg=null;
+        var vt=d.startViewTransition(function(){pic.style.viewTransitionName='';scrollEl.scrollIntoView({block:'center',behavior:'instant'});tg=where();
+          /* show the right figure in the sticky stage before the new view is captured */
+          if(step&&tg&&tg.classList.contains('stage-frame')){var k=$$('.step',step.closest('.story')).indexOf(step);$$('img',tg).forEach(function(im,j){im.classList.toggle('on',j===k)})}
+          if(tg)tg.style.viewTransitionName='evi'});
+        var clear=function(){if(tg)tg.style.viewTransitionName='';finish()};vt.finished.then(clear,clear);
+      }else{
+        scrollEl.scrollIntoView({block:'center',behavior:still?'auto':'smooth'});
+        settle(finish);
+      }
     });
   });
 
@@ -1688,6 +1756,7 @@ canvas.field{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-
       var series=data&&data.panels&&data.panels[P.id];
       if(series){Object.keys(series.series).forEach(function(k){var v=interp(series.series[k],series.x,xv,P.x.log);if(v!=null)html+='<span class="ro-ser">'+k+': <b>'+fmt(P.y,v)+'</b></span>'})}
       var n=cfg.note&&cfg.note(xv);if(n)html+='<span class="ro-note">'+n+'</span>';
+      if(w.rulerFor&&P.x.unit==='km')html+=w.rulerFor(xv);
       tip.innerHTML=html;svg.style.display='';tip.style.display='block';
       var wb=world.getBoundingClientRect(),vb=view.getBoundingClientRect();
       var sx=wb.left-vb.left+px/cfg.W*wb.width,sy=wb.top-vb.top+py/cfg.H*wb.height;
@@ -1795,6 +1864,240 @@ canvas.field{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-
     if(still||!('IntersectionObserver' in w))t.classList.add('in');
     else{var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){t.classList.add('in');io.disconnect()}},{threshold:1});io.observe(t)}
   });
+})();
+</script>
+<script>
+/* v4: look inside a 1 degree cell, noise to field, wavelength ruler, tile-to-figure morph. */
+(function(){
+  var d=document,w=window;
+  var still=w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(s,r){return (r||d).querySelector(s)}
+  function el(t,c,h){var e=d.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+  var NS='http://www.w3.org/2000/svg';
+
+  /* ---------- shared: the hero maps' colour scale and geography ----------
+     Colours: the site's temperature key (17 stops). Values: 0 C at 31.4 percent of the key, +10 C per 17.3 percent.
+     Geography: 1 degree blocks of the 746 x 808 maps start at x 18.5 (68 E) and y 9.75 (37 N),
+     24.73 px per degree of longitude and 26.67 px per degree of latitude (fitted to the 1 degree grid). */
+  var STOPS=[['001361',0],['022b71',6],['024381',12],['0b5d91',19],['2f7ca6',25],['5d9cbb',31],['92bdd0',38],['c5dce6',44],['ebe5e0',50],['ebccb9',56],['dcac8e',62],['cd8d66',69],['c37242',75],['b1511d',81],['922e04',88],['731306',94],['5a0008',100]];
+  var N=256,LUT=new Float32Array(N*3);
+  (function(){for(var i=0;i<N;i++){var f=i/(N-1)*100,k=0;while(k<STOPS.length-2&&STOPS[k+1][1]<f)k++;
+    var a=STOPS[k],b=STOPS[k+1],t=(f-a[1])/(b[1]-a[1]);
+    for(var c=0;c<3;c++){var x=parseInt(a[0].substr(2*c,2),16),y=parseInt(b[0].substr(2*c,2),16);LUT[i*3+c]=x+(y-x)*t}}})();
+  function fracToC(f){return (f-0.314)/0.173*10}
+  function cToFrac(v){return Math.max(0,Math.min(1,0.314+v/10*0.173))}
+  function invert(r,g,b){ /* returns {v, err} or null for blank or line pixels */
+    var mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx-mn<6&&(mn>=242||mx<=219))return null; /* white background, grey gridlines and black borders; compressed pale key colours near 10 C stay */
+    var best=1e9,bi=0;for(var i=0;i<N;i++){var dr=r-LUT[i*3],dg=g-LUT[i*3+1],db=b-LUT[i*3+2],e=dr*dr+dg*dg+db*db;if(e<best){best=e;bi=i}}
+    if(best>18*18)return null;return fracToC(bi/(N-1));
+  }
+  function colourOf(v){var i=Math.round(cToFrac(v)*(N-1));return [LUT[i*3],LUT[i*3+1],LUT[i*3+2]]}
+  function rgb(c){return 'rgb('+c.map(Math.round).join(',')+')'}
+  var X0=18.5,Y0=9.75,PX=24.73,PY=26.67,LON0=68,LAT0=37,KMPX=4.17;
+  function lonX(lon){return X0+(lon-LON0)*PX}function latY(lat){return Y0+(LAT0-lat)*PY}
+  var cache={};
+  function pixels(img){ /* RGBA of the image at its natural size, or null if the browser forbids reading it */
+    var k=img.currentSrc||img.src;if(cache[k])return cache[k];
+    try{var c=d.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;var x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);
+      var data=x.getImageData(0,0,c.width,c.height);cache[k]={d:data.data,w:c.width,h:c.height,canvas:c};return cache[k]}catch(e){return null}
+  }
+  function at(P,x,y,n){ /* mean colour of an n x n patch, inverted to C */
+    var s=[0,0,0],c=0;n=n||2;
+    for(var j=0;j<n;j++)for(var i=0;i<n;i++){var xi=Math.round(x-n/2+i+.5),yj=Math.round(y-n/2+j+.5);if(xi<0||yj<0||xi>=P.w||yj>=P.h)continue;var o=(yj*P.w+xi)*4;s[0]+=P.d[o];s[1]+=P.d[o+1];s[2]+=P.d[o+2];c++}
+    return c?invert(s[0]/c,s[1]/c,s[2]/c):null;
+  }
+  function cellVal(P,x,y){var o=[[0,0],[1,0],[-1,0],[0,1],[0,-1],[2,0],[-2,0],[0,2],[0,-2]];for(var i=0;i<o.length;i++){var v=at(P,x+o[i][0],y+o[i][1],1);if(v!=null)return v}return null}
+  function whenReady(img,cb){if(img.complete&&img.naturalWidth)cb();else img.addEventListener('load',cb,{once:true})}
+
+  /* ---------- 1. look inside a 1 degree cell (hero) ---------- */
+  (function(){
+    var stage=d.getElementById('stage'),fine=d.getElementById('day-fine'),coarse=d.getElementById('day-coarse');
+    if(!stage||!fine||!coarse)return;
+    var fig=stage.closest('figure');
+    var btn=el('button','probe-btn','Look inside a 1° cell');btn.type='button';btn.setAttribute('aria-pressed','false');
+    var card=el('div','probe-card');card.setAttribute('aria-live','polite');card.innerHTML='<div><div class="pc-in"></div></div>';
+    var days=d.getElementById('days');days.after(btn);btn.after(card);
+    var layer=el('div','probe-layer');layer.tabIndex=-1;layer.setAttribute('role','application');
+    layer.setAttribute('aria-label','1 degree cells. Arrow keys move between cells, Escape finishes.');
+    layer.innerHTML='<svg viewBox="0 0 746 808" preserveAspectRatio="none" aria-hidden="true"><rect class="hov" width="0" height="0"></rect><rect class="sel" width="0" height="0"></rect></svg>';
+    stage.appendChild(layer);
+    var hov=$('.hov',layer),sel=$('.sel',layer),cur=null,prevPos=null,on=false;
+    function cellAt(ix,iy){return {i:Math.floor((ix-X0)/PX),j:Math.floor((iy-Y0)/PY)}}
+    function box(c){return [X0+c.i*PX,Y0+c.j*PY,PX,PY]}
+    function setRect(r,c){var b=box(c);r.setAttribute('x',b[0]);r.setAttribute('y',b[1]);r.setAttribute('width',b[2]);r.setAttribute('height',b[3])}
+    function measure(c){
+      var F=pixels(fine),C=pixels(coarse);if(!F||!C)return null;
+      var b=box(c),cv=at(C,b[0]+b[2]/2,b[1]+b[3]/2,5);if(cv==null)return null;
+      var vals=[];
+      for(var a=0;a<10;a++)for(var e=0;e<10;e++){var v=cellVal(F,b[0]+(e+.5)*b[2]/10,b[1]+(a+.5)*b[3]/10);if(v!=null)vals.push(v)}
+      if(vals.length<30)return null;
+      return {c:cv,v:vals,F:F,b:b};
+    }
+    function show(c,announce){
+      var m=measure(c);if(!m){if(announce){cur=c;setRect(sel,c);$('.pc-in',card).innerHTML='<p class="pc-note">No reading for this cell on this day. Pick a cell over land.</p>'}return false}
+      cur=c;setRect(sel,c);
+      var lon=LON0+c.i+.5,lat=LAT0-c.j-.5,r=m.v.map(Math.round),lo=Math.min.apply(null,r),hi=Math.max.apply(null,r),cr=Math.round(m.c);
+      var inner=$('.pc-in',card);
+      /* crop of the fine map, scaled up */
+      var cw=Math.round(m.b[2]),ch=Math.round(m.b[3]),cvs=d.createElement('canvas');cvs.width=cw*4;cvs.height=ch*4;
+      var x=cvs.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(m.F.canvas,Math.round(m.b[0]),Math.round(m.b[1]),cw,ch,0,0,cw*4,ch*4);
+      /* histogram: one square per fine cell, 1 C bins */
+      var bins={},maxN=0;r.forEach(function(v){bins[v]=(bins[v]||0)+1;maxN=Math.max(maxN,bins[v])});
+      var lo2=Math.min(lo,cr),hi2=Math.max(hi,cr),nb=hi2-lo2+1,W=300,H=120,bw=Math.min(22,(W-10)/nb),gap=Math.min(2,bw*.15),k=0,top=22,base=H-14;
+      var svg='<svg class="pc-hist" viewBox="0 0 '+W+' '+(H+4)+'" role="img" aria-label="Histogram of the fine cells, one bar per degree">';
+      for(var t=lo2;t<=hi2;t++){var n=bins[t]||0;if(!n)continue;var hgt=Math.max(2,n/maxN*(base-top));
+        svg+='<rect class="c" style="--i:'+(k++*6)+'" x="'+(5+(t-lo2)*bw+gap/2).toFixed(1)+'" y="'+(base-hgt).toFixed(1)+'" width="'+(bw-gap).toFixed(1)+'" height="'+hgt.toFixed(1)+'" rx="1.5" fill="'+rgb(colourOf(t))+'"><title>'+t+' °C: '+n+' cells</title></rect>'}
+
+      var mx=5+(cr-lo2)*bw+bw/2;
+      var end=5+nb*bw,leftSide=mx>(5+end)/2;
+      svg+='<line class="m" x1="'+mx+'" x2="'+mx+'" y1="10" y2="'+(H-12)+'"></line>';
+      svg+=(nb<5?'<text x="5" y="'+(H+2)+'">'+(lo2===hi2?lo2+' °C':lo2+' to '+hi2+' °C')+'</text>':'<text x="5" y="'+(H+2)+'">'+lo2+' °C</text><text x="'+end+'" y="'+(H+2)+'" text-anchor="end">'+hi2+' °C</text>')+'</svg>';
+      svg+='<p class="pc-key">One bar per degree; tallest bar '+maxN+' cells. Dashed line: the 1° value.</p>';
+      inner.innerHTML='<div class="pc-crop"></div><div><p class="pc-txt">Cell near <strong>'+lat.toFixed(1)+'° N, '+lon.toFixed(1)+'° E</strong>. The 1° input gives one value, <strong>'+cr+' °C</strong>. Inside it, the 0.1° output resolves <strong>'+r.length+'</strong> land cells from <strong>'+lo+' to '+hi+' °C</strong>.</p>'+svg+'</div><p class="pc-note">Values are read from the map colours, to the nearest degree. Arrow keys move to the next cell.</p>';
+      var crop=$('.pc-crop',inner);crop.appendChild(cvs);
+      var sw=el('b');sw.style.background=rgb(colourOf(m.c));crop.appendChild(sw);crop.appendChild(el('span','','0.1° detail above, 1° value below'));
+      card.classList.add('open');
+      return true;
+    }
+    function hover(e){
+      var r=stage.getBoundingClientRect(),ix=(e.clientX-r.left)/r.width*746,iy=(e.clientY-r.top)/r.height*808,c=cellAt(ix,iy);
+      setRect(hov,c);return c;
+    }
+    function start(){
+      if(!pixels(fine)||!pixels(coarse)){btn.hidden=true;return}
+      on=true;btn.setAttribute('aria-pressed','true');btn.textContent='Done';
+      var inp=d.getElementById('cmp');if(inp){inp.dispatchEvent(new Event('input'));inp.disabled=true}
+      stage.style.setProperty('--pos','100%');stage.classList.add('probe');
+      layer.tabIndex=0;
+      if(!cur||!show(cur))show(cellAt(lonX(76.93),latY(31.71)),true); /* default: the cell around Mandi */
+      layer.focus({preventScroll:true});
+    }
+    function stop(){
+      on=false;btn.setAttribute('aria-pressed','false');btn.textContent='Look inside a 1° cell';
+      var inp=d.getElementById('cmp');if(inp)inp.disabled=false;
+      stage.classList.remove('probe');stage.style.setProperty('--pos',(inp?inp.value:50)+'%');layer.tabIndex=-1;
+      card.classList.remove('open');setRect(hov,{i:-9,j:-9});
+    }
+    btn.addEventListener('click',function(){on?stop():start()});
+    layer.addEventListener('pointermove',function(e){if(e.pointerType!=='touch')hover(e)});
+    layer.addEventListener('pointerleave',function(){hov.setAttribute('width',0)});
+    layer.addEventListener('click',function(e){var c=hover(e);show(c,true)});
+    layer.addEventListener('keydown',function(e){
+      if(e.key==='Escape'){e.preventDefault();stop();btn.focus();return}
+      var dx={ArrowLeft:-1,ArrowRight:1}[e.key]||0,dy={ArrowUp:-1,ArrowDown:1}[e.key]||0;if(!dx&&!dy)return;
+      e.preventDefault();var c=cur||{i:9,j:5};
+      for(var s=1;s<=6;s++){var n={i:c.i+dx*s,j:c.j+dy*s};if(n.i<0||n.j<0||n.i>29||n.j>29)break;if(show(n))break}
+    });
+    /* follow the day switcher */
+    var mo=new MutationObserver(function(){if(!on||!cur)return;setTimeout(function(){
+      var dec=function(im){return im.decode?im.decode().catch(function(){}):new Promise(function(r){whenReady(im,r)})};
+      Promise.all([dec(fine),dec(coarse)]).then(function(){show(cur,true)});
+    },0)});
+    mo.observe(fine,{attributes:true,attributeFilter:['src']});
+    whenReady(fine,function(){whenReady(coarse,function(){if(!pixels(fine))btn.hidden=true})});
+  })();
+
+  /* ---------- 2. noise to field (temperature intro) ---------- */
+  (function(){
+    var intro=d.getElementById('temperature'),src=d.getElementById('day-fine');if(!intro)return;
+    var S=64,DX=10,fig=el('figure','n2f'); /* 64 x 64 cells of 0.1 degree, about 10 km each */
+    fig.innerHTML='<div class="n2f-row"><canvas width="64" height="64" aria-hidden="true"></canvas><svg viewBox="0 0 320 230" role="img" aria-label="Power spectrum of the field and the noise floor"></svg></div>'+
+      '<div class="n2f-ctl"><button type="button">Play</button><label for="n2f-t">Noise</label><input id="n2f-t" type="range" min="0" max="1000" value="0"><output for="n2f-t"></output></div>'+
+      '<figcaption>Illustration with the 31 May 2012 heat-day output: a 6.4° square over the western Himalaya, one pixel per 0.1° cell. Gaussian noise is added at increasing levels, as in the forward process of a diffusion model. Noise covers the finest scales first, so when a model removes it, large scales settle first and fine detail last. This shows the idea; it is not the model\'s own sampler.</figcaption>';
+    var more=$('.more',intro);(more||intro.lastElementChild).after(fig);
+    var cv=$('canvas',fig),cx=cv.getContext('2d'),svg=$('svg',fig),range=$('input',fig),out=$('output',fig),play=$('button',fig);
+    var img=new Image();img.src='assets/day-heat-fine.webp';
+    var x0=null,mask=null,mu=0,sd=1,eps=null,psdX=null,psdE=0,ks=[];
+    function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
+    function fft1(re,im,n,inv){ /* in-place radix-2 */
+      for(var i=1,j=0;i<n;i++){var bit=n>>1;for(;j&bit;bit>>=1)j^=bit;j^=bit;if(i<j){var t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
+      for(var len=2;len<=n;len<<=1){var ang=2*Math.PI/len*(inv?1:-1),wr=Math.cos(ang),wi=Math.sin(ang);
+        for(var i2=0;i2<n;i2+=len){var cr=1,ci=0;for(var k=0;k<len/2;k++){var a=i2+k,b=a+len/2,xr=re[b]*cr-im[b]*ci,xi=re[b]*ci+im[b]*cr;re[b]=re[a]-xr;im[b]=im[a]-xi;re[a]+=xr;im[a]+=xi;var nr=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=nr}}}
+    }
+    function radialPSD(f){
+      var re=new Float64Array(S*S),im=new Float64Array(S*S),rr=new Float64Array(S),ri=new Float64Array(S),x,y;
+      for(x=0;x<S*S;x++)re[x]=f[x];
+      for(y=0;y<S;y++){for(x=0;x<S;x++){rr[x]=re[y*S+x];ri[x]=im[y*S+x]}fft1(rr,ri,S);for(x=0;x<S;x++){re[y*S+x]=rr[x];im[y*S+x]=ri[x]}}
+      for(x=0;x<S;x++){for(y=0;y<S;y++){rr[y]=re[y*S+x];ri[y]=im[y*S+x]}fft1(rr,ri,S);for(y=0;y<S;y++){re[y*S+x]=rr[y];im[y*S+x]=ri[y]}}
+      var p=new Float64Array(S/2+1),n=new Float64Array(S/2+1);
+      for(y=0;y<S;y++)for(x=0;x<S;x++){var kx=x<=S/2?x:x-S,ky=y<=S/2?y:y-S,k=Math.round(Math.sqrt(kx*kx+ky*ky));if(k>=1&&k<=S/2){p[k]+=(re[y*S+x]*re[y*S+x]+im[y*S+x]*im[y*S+x])/(S*S);n[k]++}}
+      for(var k2=1;k2<=S/2;k2++)p[k2]/=n[k2]||1;return p;
+    }
+    function prepare(){
+      var P=pixels(img);if(!P){fig.remove();return false}
+      x0=new Float64Array(S*S);mask=new Uint8Array(S*S);var s=0,ss=0,n=0,i;
+      for(var y=0;y<S;y++)for(var x=0;x<S;x++){var v=cellVal(P,lonX(74.5+(x+.5)*.1),latY(35.9-(y+.5)*.1));i=y*S+x;if(v!=null){x0[i]=v;mask[i]=1;s+=v;ss+=v*v;n++}}
+      if(n<S*S*.3){fig.remove();return false}
+      mu=s/n;sd=Math.sqrt(ss/n-mu*mu);
+      for(i=0;i<S*S;i++)x0[i]=mask[i]?(x0[i]-mu)/sd:0;
+      var r=rng(20120531);eps=new Float64Array(S*S);for(i=0;i<S*S;i+=2){var u=Math.max(r(),1e-9),v2=r(),m=Math.sqrt(-2*Math.log(u));eps[i]=m*Math.cos(2*Math.PI*v2);if(i+1<S*S)eps[i+1]=m*Math.sin(2*Math.PI*v2)}
+      psdX=radialPSD(x0);var pe=radialPSD(eps);psdE=0;for(i=2;i<=S/2;i++)psdE+=pe[i];psdE/=S/2-1;
+      return true;
+    }
+    var W=320,H=230,L=44,R=12,T=14,B=36,lmin,lmax,pmin,pmax;
+    function xk(k){var lam=S*DX/k;return L+(Math.log10(lmax)-Math.log10(lam))/(Math.log10(lmax)-Math.log10(lmin))*(W-L-R)}
+    function yp(p){return T+(Math.log10(pmax)-Math.log10(p))/(Math.log10(pmax)-Math.log10(pmin))*(H-T-B)}
+    function axes(){
+      lmax=S*DX;lmin=S*DX/(S/2);
+      var ps=[];for(var k=1;k<=S/2;k++)ps.push(psdX[k]);pmax=Math.pow(10,Math.ceil(Math.log10(Math.max.apply(null,ps))));pmin=Math.pow(10,Math.floor(Math.log10(Math.min(Math.min.apply(null,ps),psdE*1e-3))));
+      var g='<line class="ax" x1="'+L+'" x2="'+(W-R)+'" y1="'+(H-B)+'" y2="'+(H-B)+'"></line><line class="ax" x1="'+L+'" x2="'+L+'" y1="'+T+'" y2="'+(H-B)+'"></line>';
+      [500,200,100,50,20].forEach(function(l){if(l<=lmax&&l>=lmin){var x=xk(S*DX/l);g+='<line class="ax" x1="'+x+'" x2="'+x+'" y1="'+(H-B)+'" y2="'+(H-B+4)+'"></line><text x="'+x+'" y="'+(H-B+16)+'" text-anchor="middle">'+l+'</text>'}});
+      g+='<text x="'+((L+W-R)/2)+'" y="'+(H-4)+'" text-anchor="middle">Wavelength (km)</text><text transform="translate(12,'+((T+H-B)/2)+') rotate(-90)" text-anchor="middle">Power</text>';
+      var dpath='';for(var k2=1;k2<=S/2;k2++)dpath+=(k2===1?'M':'L')+xk(k2).toFixed(1)+' '+yp(psdX[k2]).toFixed(1);
+      svg.innerHTML=g+'<path class="drown"></path><path class="sig" d="'+dpath+'"></path><line class="floor" x1="'+L+'" x2="'+(W-R)+'"></line><text class="lab" x="'+(W-R)+'" y="'+(T+10)+'" text-anchor="end"></text><text class="flab" x="'+(L+4)+'" y="0" fill="#8a2b0c">noise floor</text>';
+    }
+    var buf=cx.createImageData(S,S);
+    function render(t){
+      var ab=Math.max(Math.pow(Math.cos(Math.PI/2*t),2),1e-4),a=Math.sqrt(ab),b=Math.sqrt(1-ab),i;
+      for(i=0;i<S*S;i++){var o=i*4;if(!mask[i]){buf.data[o]=buf.data[o+1]=buf.data[o+2]=255;buf.data[o+3]=255;continue}
+        var c=colourOf(mu+sd*(a*x0[i]+b*eps[i]));buf.data[o]=c[0];buf.data[o+1]=c[1];buf.data[o+2]=c[2];buf.data[o+3]=255}
+      cx.putImageData(buf,0,0);
+      /* noise floor in units of the clean field: (1 - ab) / ab times white-noise power */
+      var fl=psdE*(1-ab)/ab,fy=Math.max(T,Math.min(H-B,yp(Math.max(fl,pmin))));
+      var line=$('.floor',svg);line.setAttribute('y1',fy);line.setAttribute('y2',fy);$('.flab',svg).setAttribute('y',fy-4);
+      var cross=null,dp='';
+      for(var k=1;k<=S/2;k++){if(psdX[k]<fl){if(cross==null)cross=k}}
+      if(cross!=null){dp='M'+xk(cross).toFixed(1)+' '+fy;for(k=cross;k<=S/2;k++)dp+='L'+xk(k).toFixed(1)+' '+Math.max(fy,yp(psdX[k])).toFixed(1);dp+='L'+xk(S/2).toFixed(1)+' '+fy+'Z'}
+      $('.drown',svg).setAttribute('d',dp);
+      var lab=$('.lab',svg);
+      lab.textContent=t<0.002?'Clean field':cross==null?'Every scale still visible':cross<=1?'Only noise is visible':'Finest visible scale about '+Math.round(S*DX/cross/10)*10+' km';
+      out.textContent=Math.round((1-ab)*100)+' percent of the variance is noise';
+    }
+    var anim=0;
+    function playIt(){
+      cancelAnimationFrame(anim);var t0=null,D=2400;play.textContent='Playing';
+      var step=function(now){if(t0==null)t0=now;var p=Math.min(1,(now-t0)/D),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,t=1-e;range.value=Math.round(t*1000);render(t);
+        if(p<1)anim=requestAnimationFrame(step);else play.textContent='Play again'};
+      anim=requestAnimationFrame(step);
+    }
+    range.addEventListener('input',function(){cancelAnimationFrame(anim);play.textContent='Play';render(range.value/1000)});
+    play.addEventListener('click',playIt);
+    whenReady(img,function(){
+      if(!prepare())return;axes();render(0);
+      if(still||!('IntersectionObserver' in w))return;
+      var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();range.value=1000;render(1);setTimeout(playIt,300)}},{threshold:.6});io.observe(fig);
+    });
+  })();
+
+  /* ---------- 3. wavelength ruler for the spectrum read-off ---------- */
+  var CITIES={Mandi:[31.71,76.93],Sundernagar:[31.53,76.89],Kullu:[31.96,77.11],Shimla:[31.10,77.17],Chandigarh:[30.73,76.78],Dehradun:[30.32,78.03],Delhi:[28.61,77.21],Agra:[27.18,78.01],Jaipur:[26.91,75.79],Lucknow:[26.85,80.95],Mumbai:[19.08,72.88],Pune:[18.52,73.86],Ahmedabad:[23.02,72.57],Hyderabad:[17.39,78.49],Bengaluru:[12.97,77.59],Chennai:[13.08,80.27],Kolkata:[22.57,88.36],Guwahati:[26.14,91.74],Leh:[34.15,77.58],Srinagar:[34.08,74.80],Kanyakumari:[8.08,77.54],Bhuj:[23.25,69.67]};
+  var PAIRS=[['Mandi','Sundernagar'],['Mandi','Kullu'],['Mandi','Shimla'],['Mandi','Chandigarh'],['Mumbai','Pune'],['Delhi','Agra'],['Delhi','Jaipur'],['Chennai','Bengaluru'],['Delhi','Lucknow'],['Mumbai','Ahmedabad'],['Bengaluru','Hyderabad'],['Srinagar','Delhi'],['Delhi','Mumbai'],['Delhi','Kolkata'],['Mumbai','Kolkata'],['Bhuj','Guwahati'],['Kanyakumari','Delhi'],['Kanyakumari','Leh']];
+  function km(a,b){var R=6371,t=Math.PI/180,dl=(b[0]-a[0])*t,dn=(b[1]-a[1])*t,h=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dn/2)*Math.sin(dn/2);return 2*R*Math.asin(Math.sqrt(h))}
+  var PD=PAIRS.map(function(p){return {a:p[0],b:p[1],d:km(CITIES[p[0]],CITIES[p[1]])}});
+  w.rulerFor=function(lam){
+    var best=PD[0];PD.forEach(function(p){if(Math.abs(Math.log(p.d/lam))<Math.abs(Math.log(best.d/lam)))best=p});
+    var A=CITIES[best.a],B=CITIES[best.b],ax=lonX(A[1]),ay=latY(A[0]),bx=lonX(B[1]),by=latY(B[0]);
+    /* zoom the inset so that the line is always at least a third of its width */
+    var span=Math.max(Math.abs(bx-ax),Math.abs(by-ay)*746/808),vw=Math.min(746,Math.max(60,span*3)),vh=vw*808/746,cx=(ax+bx)/2,cy=(ay+by)/2;
+    var vx=Math.max(0,Math.min(746-vw,cx-vw/2)),vy=Math.max(0,Math.min(808-vh,cy-vh/2)),sw=vw/45,rr=vw/40;
+    var dist=Math.round(best.d/(best.d<200?5:50))*(best.d<200?5:50),lo=Math.min.apply(null,PD.map(function(p){return p.d})),hi=Math.max.apply(null,PD.map(function(p){return p.d}));
+    var words=lam>hi*1.25?'Longer than '+best.a+' to '+best.b+' ('+dist+' km)':lam<lo*0.8?'Shorter than '+best.a+' to '+best.b+' ('+dist+' km)':'About the distance from '+best.a+' to '+best.b+' ('+dist+' km)';
+    return '<span class="ro-rule"><svg viewBox="'+vx.toFixed(0)+' '+vy.toFixed(0)+' '+vw.toFixed(0)+' '+vh.toFixed(0)+'" aria-hidden="true"><image href="assets/day-heat-fine.webp" width="746" height="808" opacity=".55"></image>'+
+      '<line x1="'+ax.toFixed(1)+'" y1="'+ay.toFixed(1)+'" x2="'+bx.toFixed(1)+'" y2="'+by.toFixed(1)+'" stroke="#101b2d" stroke-width="'+sw.toFixed(1)+'" stroke-linecap="round"></line>'+
+      '<circle cx="'+ax.toFixed(1)+'" cy="'+ay.toFixed(1)+'" r="'+rr.toFixed(1)+'" fill="#101b2d"></circle><circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="'+rr.toFixed(1)+'" fill="#101b2d"></circle></svg>'+
+      '<span>'+words+'</span></span>';
+  };
+
 })();
 </script>
 </body>
