@@ -100,6 +100,11 @@ def fetch_crossref(journal, email, days):
         if not doi:
             continue
         parts = (w.get("published") or {}).get("date-parts") or [[]]
+        pub = [int(x) for x in (parts[0] or [])[:3]] + [1, 1]
+        if len(parts[0] or []) and dt.date(pub[0], max(1, pub[1]), max(1, pub[2])) < (NOW - dt.timedelta(days=60)).date():
+            continue  # re-indexed old paper, not new
+        if re.match(r"(issue information|cover image|front matter|editorial board|erratum|corrigendum|correction to|retraction)", clean(" ".join(w.get("title") or [])), re.I):
+            continue
         items.append({"key": "doi:" + doi, "title": clean(" ".join(w.get("title") or [])),
                       "summary": clean(w.get("abstract")), "link": "https://doi.org/" + doi,
                       "authors": ", ".join(f"{a.get('given', '')} {a.get('family', '')}".strip()
@@ -337,9 +342,9 @@ def write_rss(cfg, items):
     OUT_XML.write_text("\n".join(parts), encoding="utf-8")
 
 
-def write_html(cfg, items, people, profile_size):
+def write_html(cfg, items, people, profile_size, extra=None):
     keep = ("key", "title", "summary", "link", "authors", "source", "published", "first_seen", "score",
-            "topics", "watch", "boosts", "why", "kind", "pick", "cites")
+            "topics", "watch", "boosts", "why", "kind", "pick", "cites", "ranker", "signals")
     data = [{k: it.get(k) for k in keep} for it in items]
     for d in data:
         d["summary"] = (d["summary"] or "")[:1600]
@@ -353,7 +358,7 @@ def write_html(cfg, items, people, profile_size):
     deadlines.sort(key=lambda d: d["date"])
     payload = json.dumps({"updated": NOW.isoformat(timespec="minutes"), "topics": list(cfg["topics"]),
                           "people": [{"name": p["name"], "where": p.get("where", "")} for p in people],
-                          "deadlines": deadlines, "profile": profile_size, "items": data},
+                          "deadlines": deadlines, "profile": profile_size, "items": data, **(extra or {})},
                          ensure_ascii=False).replace("</", "<\\/")
     page = (HERE / "template.html").read_text(encoding="utf-8").replace("/*DATA*/null", payload)
     OUT_HTML.write_text(page, encoding="utf-8")
@@ -446,8 +451,22 @@ def main():
         it["watch"] = watched_in(it["authors"], people)
         cands.append(it)
 
+    # v3: the measured recommender in feed/rec ranks the papers (switch with `ranker:` in config.yml)
+    ranker = cfg.get("ranker", "v2")
+    v3_added = []
+    if ranker == "v3":
+        try:
+            sys.path.insert(0, str(HERE / "rec"))
+            import daily
+            v3_added = daily.run(cfg, state, [c for c in cands if c["kind"] == "paper"], people, NOW,
+                                 lambda it: keyword_score(it, topics, boost, down), lambda a: watched_in(a, people))
+            cands = [c for c in cands if c["kind"] != "paper"]
+        except Exception as e:
+            errors.append(f"v3 ranker failed, used v2 today: {e}")
+            ranker = "v2"
+
     # similarity for new candidates and everything remembered, so ranking stays consistent
-    stored = list(state.values())
+    stored = [v for v in state.values() if v.get("ranker") != "v3"]
     pool = [c for c in cands if c["kind"] in ("paper", "rec", "cite")] + [s for s in stored if s.get("kind", "paper") != "job"]
     for s in stored:
         s.setdefault("kind", "paper")
@@ -484,6 +503,7 @@ def main():
     recs = sorted([a for a in added if a["kind"] == "rec"], key=lambda a: -a["score"])
     drop = {id(a) for a in recs[rec_cfg.get("keep", 15):]}
     added = [a for a in added if id(a) not in drop]
+    added += v3_added
     for it in added:
         state[it["key"]] = it
 
@@ -491,7 +511,7 @@ def main():
     n_pick = int(cfg.get("daily_picks", 10))
     by_day = {}
     for v in state.values():
-        if v.get("kind", "paper") == "paper":
+        if v.get("kind", "paper") == "paper" and v.get("ranker") != "v3":  # v3 picks are chosen with MMR in feed/rec
             by_day.setdefault(v["first_seen"][:10], []).append(v)
     for day in by_day.values():
         day.sort(key=lambda v: -v["score"])
@@ -513,7 +533,34 @@ def main():
 
     STATE.write_text(json.dumps({v["key"]: v for v in items}, indent=1, ensure_ascii=False), encoding="utf-8")
     write_rss(cfg, items)
-    write_html(cfg, items, people, len(pos))
+    extra = {"ranker": ranker}
+    try:  # live quality and the weekly summary never block the build
+        sys.path.insert(0, str(HERE / "rec"))
+        import live
+        hist = live.update_history({v["key"]: v for v in items})
+        tp = HERE / "rec" / "data" / "truth.json"
+        truth = json.loads(tp.read_text(encoding="utf-8")) if tp.exists() else []
+        import core as rec_core
+        likes_pos, _ = rec_core.load_likes(HERE / "likes.json")
+        extra["quality"] = live.quality(hist, truth, likes_pos)
+    except Exception as e:
+        errors.append(f"live quality: {e}")
+    try:
+        import weekly
+        import model as rec_model
+        def embed_fn(vs):
+            name = json.loads((HERE / "rec" / "data" / "model.json").read_text()).get("embedder", "minilm") if (HERE / "rec" / "data" / "model.json").exists() else "minilm"
+            try:
+                E = rec_model.Embedder(name)
+                V = E.embed([{"key": v["key"], "title": v["title"], "abstract": v.get("summary") or ""} for v in vs], [v["key"] for v in vs])
+                E.save()
+                return V
+            except Exception:
+                return rec_model.Embedder("tfidf").embed([{"title": v["title"], "abstract": v.get("summary") or ""} for v in vs])
+        extra["weekly"] = weekly.summary({v["key"]: v for v in items}, embed_fn, NOW)
+    except Exception as e:
+        errors.append(f"weekly summary: {e}")
+    write_html(cfg, items, people, len(pos), extra)
     kinds = {}
     for a in added:
         kinds[a["kind"]] = kinds.get(a["kind"], 0) + 1

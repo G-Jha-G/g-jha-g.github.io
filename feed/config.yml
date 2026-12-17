@@ -203,3 +203,16 @@ jobs:
 deadlines:
   - {name: "EGU27 abstract deadline (check egu27.eu)", date: 2027-01-12, url: "https://meetingorganizer.copernicus.org/EGU27/sessionprogramme"}
   - {name: "EGU General Assembly 2027, Vienna", date: 2027-04-04, url: "https://meetingorganizer.copernicus.org/EGU27/sessionprogramme"}
+
+# ---------- ranking engine ----------
+# v2: keywords plus similarity (what the feed has used so far).
+# v3: the measured recommender in feed/rec (scientific-paper embeddings, citation graph, a classifier retrained
+#     daily on your Zotero library, manuscripts and stars, MMR for a varied top 10). Switch only after the
+#     "Evaluate feed ranking" workflow shows it beats v2 in feed/eval/backtest.md.
+ranker: v2
+recommender:
+  model: specter2       # specter2, scincl or minilm
+  fallback: scincl
+  admit_per_day: 40     # papers kept per day; the rest are dropped
+  negatives: 1500       # recent unlabelled papers used as negatives when retraining
+  mmr_lambda: 0.75      # 1 = pure score; lower = more varied top 10

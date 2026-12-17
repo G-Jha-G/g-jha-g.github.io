@@ -78,6 +78,11 @@ li.open .ab{display:block}
 .why{font-size:13px;color:var(--mute);margin-top:4px}
 .why em{font-style:normal;color:var(--ink)}
 .kind{background:var(--ink);color:#fff;border-radius:3px;padding:0 6px;font-size:12px;font-weight:600}
+.rep h3{font-size:20px;margin:6px 0 4px}.rep h4{margin:22px 0 6px;font-size:15px}.rep h4 small{color:var(--mute);font-weight:500}
+.rep ul{margin:0;padding-left:18px}.rep li{margin:4px 0}.rep small{color:var(--mute)}.rep-note{color:var(--mute);font-size:13.5px;max-width:72ch}
+.rep-t{border-collapse:collapse;font-size:13.5px;width:100%}.rep-t th,.rep-t td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}.rep-t tr.best td{font-weight:600}
+.rep-bars{display:flex;gap:6px;align-items:flex-end;height:96px;padding-top:6px}.rep-bars div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.rep-bars i{display:block;width:18px;background:var(--line);border-radius:2px}.rep-bars i.v3{background:var(--ink)}.rep-bars span{font-size:10.5px;color:var(--mute)}
 .empty{padding:50px 0;color:var(--mute);font:16px/1.6 var(--serif)}
 .keys{margin-top:36px;color:var(--mute);font-size:12px}
 kbd{font:12px var(--sans);border:1px solid var(--line);border-bottom-width:2px;border-radius:3px;padding:0 5px}
@@ -105,6 +110,9 @@ kbd{font:12px var(--sans);border:1px solid var(--line);border-bottom-width:2px;b
 
     <h2>View</h2>
     <div class="nav" id="views"></div>
+
+    <h2>Reports</h2>
+    <div class="nav" id="reports"><button data-r="week" aria-pressed="false"><span>This week in your field</span></button><button data-r="quality" aria-pressed="false"><span>How well the feed ranks</span></button></div>
 
     <h2>Topics</h2>
     <div class="chips" id="topics"></div>
@@ -157,7 +165,7 @@ const items = D.items.map(it => Object.assign(it, {
 const isNew = it => prevVisit ? it.seen > prevVisit : (Date.now() - it.seen) < 864e5;
 
 
-const F = {view:'inbox', topic:null, person:null, win:30, sort:'rel', src:'', q:''};
+const F = {report:null, view:'inbox', topic:null, person:null, win:30, sort:'rel', src:'', q:''};
 let cur = -1, shown = []; const openSet = new Set();
 
 const $ = id => document.getElementById(id);
@@ -216,7 +224,8 @@ function sidebar(){
     return `<button data-p="${esc(p.name)}" aria-pressed="${F.person==p.name}"><span><span class="pn">${esc(p.name)}</span><br><span class="pw">${esc(p.where)}</span></span><span class="pc ${n?'on':''}">${n}</span></button>`;
   }).join('') : '<p class="pw">Add names under watch_people in config.yml.</p>';
 }
-$('views').onclick = e => { const b=e.target.closest('button'); if(b){ F.view=b.dataset.v; render(); } };
+$('views').onclick = e => { const b=e.target.closest('button'); if(b){ F.view=b.dataset.v; F.report=null; render(); } };
+$('reports').onclick = e => { const b=e.target.closest('button'); if(b){ F.report = F.report===b.dataset.r ? null : b.dataset.r; render(); } };
 $('topics').onclick = e => { const b=e.target.closest('button'); if(b){ F.topic = F.topic==b.dataset.t ? null : b.dataset.t; render(); } };
 $('people').onclick = e => { const b=e.target.closest('button'); if(b){ F.person = F.person==b.dataset.p ? null : b.dataset.p; if(F.person) F.view='all'; render(); } };
 
@@ -240,7 +249,7 @@ function card(it, i){
   if (!isJob) links.push(`<a href="https://www.semanticscholar.org/search?q=${encodeURIComponent(it.title)}">Semantic Scholar</a>`);
   const badge = it.kind==='rec' ? '<span class="kind">Recommended</span>' : it.kind==='cite' ? '<span class="kind">Cites you</span>' : isJob ? '<span class="kind">Job ad</span>' : '';
   const why = it.kind==='cite' && it.cites && it.cites[0] ? `<div class="why">Cites your paper <em>${esc(it.cites[0])}</em></div>`
-            : it.why && !isJob ? `<div class="why">Close to ${esc(it.why.src)}: <em>${esc(it.why.title)}</em></div>` : '';
+            : it.why && !isJob ? (it.why.src==='signals' ? `<div class="why">Why: <em>${esc(it.why.title)}</em></div>` : `<div class="why">Close to ${esc(it.why.src)}: <em>${esc(it.why.title)}</em></div>`) : '';
   return `<li class="p${S.done[it.key]?' done':''}${openSet.has(it.key)?' open':''}" data-i="${i}">
     <div class="rel" title="Relevance ${it.score} of 100">${[1,2,3,4,5].map(n=>`<i class="${n<=bars?'on':''}"></i>`).join('')}</div>
     <div>
@@ -260,8 +269,40 @@ function card(it, i){
     </div></li>`;
 }
 
+function report(kind){
+  const pct = x => x==null ? '' : Math.round(100*x)+'%';
+  if (kind==='week'){
+    const W = D.weekly;
+    if (!W) return '<p class="empty">Not enough papers this week yet. The summary appears once the week has at least six ranked papers.</p>';
+    let h = `<div class="rep"><h3>Week ${esc(W.week)}: ${W.papers} top papers</h3><p class="rep-note">Themes are groups of similar papers, named by their most distinctive terms. Nothing here is generated prose.</p>`;
+    W.themes.forEach(t => { h += `<h4>${esc(t.name)} <small>${t.count} papers</small></h4><ul>` + t.papers.map(p => `<li><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.title)}</a> <small>${esc(p.source||'')}</small></li>`).join('') + '</ul>'; });
+    if (W.rising.length) h += '<h4>Rising terms</h4><p class="chips">' + W.rising.map(r => `<span class="chip">${esc(r.term)} +${r.change}</span>`).join(' ') + '</p><p class="rep-note">Points of share among this week\'s papers, against the previous three weeks.</p>';
+    if (W.watched.length) h += '<h4>From people you watch</h4><ul>' + W.watched.map(p => `<li><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.title)}</a> <small>${esc(p.who)}</small></li>`).join('') + '</ul>';
+    if (W.cites.length) h += '<h4>New citations of your work</h4><ul>' + W.cites.map(p => `<li><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.title)}</a></li>`).join('') + '</ul>';
+    return h + '</div>';
+  }
+  const Q = D.quality || {}, B = Q.backtest;
+  let h = `<div class="rep"><h3>How well the feed ranks</h3><p class="rep-note">Ranker in use: <b>${esc(D.ranker||'v2')}</b>. Ground truth is what you later save in Zotero, cite, or star; papers you never saved are not counted as wrong, so these numbers are lower bounds.</p>`;
+  if (B){
+    h += `<h4>Backtest, ${esc(B.cutoff)} to ${esc(B.end)}</h4><p class="rep-note">${B.positives} papers from this window were later saved or cited. The new sources contained ${B.found_new} of them; the current sources ${B.found_current}. Hit@10 per day: share of those papers that would have been in the top 10 on the day they appeared.</p>`;
+    h += '<table class="rep-t"><thead><tr><th>Ranker</th><th>Hit@10 per day</th><th>Recall@50</th><th>nDCG@50</th></tr></thead><tbody>' +
+      B.rows.map(r => `<tr${r.ranker===B.best?' class="best"':''}><td>${esc(r.ranker)}</td><td>${pct(r.hit10)} <small>${r.ci?pct(r.ci[0])+' to '+pct(r.ci[1]):''}</small></td><td>${pct(r.recall50)}</td><td>${r.ndcg50.toFixed(2)}</td></tr>`).join('') + '</tbody></table>';
+  } else h += '<p class="rep-note">No backtest yet. Run the "Evaluate feed ranking" workflow on GitHub.</p>';
+  const wk = Q.weeks || [];
+  if (wk.length){
+    const mx = Math.max(0.05, ...wk.map(w => w.picks ? w.hits/w.picks : 0));
+    h += '<h4>Live: share of daily picks you later saved or starred</h4><div class="rep-bars">' + wk.map(w => { const v = w.picks ? w.hits/w.picks : 0;
+      return `<div title="${esc(w.week)}: ${w.hits} of ${w.picks} picks (${esc(w.ranker)})"><i style="height:${Math.max(2, 70*v/mx)}px" class="${w.ranker==='v3'?'v3':''}"></i><span>${esc(w.week.slice(5))}</span></div>`; }).join('') + '</div>';
+    const C = Q.coverage || {};
+    h += `<p class="rep-note">Since ${esc(Q.since||'')}: of ${C.new_saves||0} papers you newly saved or starred, the feed had picked ${C.picked_first||0} and shown another ${C.shown_first||0} before you saved them. Upload a fresh Zotero export (feed/library.bib) or likes.json to update this.</p>`;
+  }
+  return h + '</div>';
+}
+
 function render(){
   sidebar();
+  [...$('reports').children].forEach(b => b.setAttribute('aria-pressed', String(F.report===b.dataset.r)));
+  if (F.report){ $('count').textContent = ''; $('list').innerHTML = report(F.report); cur=-1; return; }
   ['win','sort'].forEach(id => [...$(id).children].forEach(b => b.setAttribute('aria-pressed', String(F[id]) === b.dataset.v)));
   const fn = VIEWS.find(v => v[0]==F.view)[2];
   shown = items.filter(it => base(it) && fn(it));
@@ -301,8 +342,8 @@ function download(name, text){ const a=document.createElement('a'); a.href=URL.c
 
 function act(it, a, li){
   if (a==='ab'){ openSet.has(it.key) ? openSet.delete(it.key) : openSet.add(it.key); li.classList.toggle('open'); return; }
-  if (a==='star'){ S.star[it.key] ? delete S.star[it.key] : (S.star[it.key] = Object.assign({}, it, {hay:undefined, seen:undefined})); save(); toast(S.star[it.key]?'Starred':'Star removed'); }
-  if (a==='no'){ S.no[it.key] ? delete S.no[it.key] : (S.no[it.key] = {title: it.title, summary: (it.summary||'').slice(0,600)}); save(); toast(S.no[it.key]?'Noted. Export likes.json to teach the ranker':'Undone'); }
+  if (a==='star'){ S.star[it.key] ? delete S.star[it.key] : (S.star[it.key] = Object.assign({}, it, {hay:undefined, seen:undefined, at:new Date().toISOString()})); save(); toast(S.star[it.key]?'Starred':'Star removed'); }
+  if (a==='no'){ S.no[it.key] ? delete S.no[it.key] : (S.no[it.key] = {title: it.title, summary: (it.summary||'').slice(0,600), at:new Date().toISOString()}); save(); toast(S.no[it.key]?'Noted. Export likes.json to teach the ranker':'Undone'); }
   if (a==='done'){ S.done[it.key] ? delete S.done[it.key] : (S.done[it.key]=1); save(); }
   if (a==='cite'){ copy(bib(it), 'BibTeX copied'); return; }
   const keep = cur; render(); cur = Math.min(keep, shown.length-1); mark();
@@ -336,7 +377,7 @@ $('bib').onclick = () => { const s=starred(); if(!s.length) return toast('Star s
 $('md').onclick = () => { const s=starred(); if(!s.length) return toast('Star some papers first');
   copy(s.map(it => `- ${it.title} (${(it.authors.split(',')[0]||'').trim()} et al., ${it.source}, ${(it.published||it.first_seen).slice(0,4)}) ${it.link}\n  Why it matters: `).join('\n'), 'Reading notes copied'); };
 $('teach').onclick = () => {
-  const slim = o => Object.fromEntries(Object.entries(o).map(([k,v]) => [k, {title:v.title, summary:(v.summary||'').slice(0,800)}]));
+  const slim = o => Object.fromEntries(Object.entries(o).map(([k,v]) => [k, {title:v.title, summary:(v.summary||'').slice(0,800), at:v.at||''}]));
   if (!Object.keys(S.star).length && !Object.keys(S.no).length) return toast('Star or mark some papers first');
   download('likes.json', JSON.stringify({star: slim(S.star), no: slim(S.no)}, null, 1));
   toast('Upload likes.json into the feed folder on GitHub');
