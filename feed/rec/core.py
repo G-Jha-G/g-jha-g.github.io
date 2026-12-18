@@ -5,8 +5,10 @@ Every record is a dict with: key, title, abstract, authors (names), author_ids (
 date (first public appearance, YYYY-MM-DD), doi, arxiv, oa (OpenAlex id), refs (OpenAlex ids),
 venue, topic, link, src (where it was found).
 
-OpenAlex works without a contact address. To join its faster "polite pool", set the environment
-variable OPENALEX_MAILTO yourself (for example as a GitHub Actions variable).
+OpenAlex needs a free API key for any real volume (since February 2026; without one the daily
+budget is tiny and cursor paging is refused with HTTP 401). Put the key in a GitHub Actions secret
+named OPENALEX_API_KEY; the workflows pass it in as an environment variable. It is never written to
+the cache or the logs.
 """
 import gzip
 import hashlib
@@ -23,6 +25,7 @@ HERE = Path(__file__).resolve().parent
 CACHE = Path(os.environ.get('REC_CACHE', HERE / 'cache'))
 CACHE.mkdir(parents=True, exist_ok=True)
 CONTACT = os.environ.get('OPENALEX_MAILTO', '')
+OA_KEY = os.environ.get('OPENALEX_API_KEY', '').strip()
 UA = 'research-feed-recommender/3.0'
 OA = 'https://api.openalex.org/works'
 
@@ -33,10 +36,13 @@ def http(url, retries=int(os.environ.get('REC_HTTP_RETRIES', 4)), cache_days=Non
     cp = CACHE / 'http' / (hashlib.sha1(url.encode()).hexdigest() + '.gz')
     if cache_days is not None and cp.exists() and (time.time() - cp.stat().st_mtime) < cache_days * 86400:
         return gzip.decompress(cp.read_bytes())
+    fetch = url
+    if OA_KEY and url.startswith('https://api.openalex.org'):
+        fetch += ('&' if '?' in url else '?') + 'api_key=' + urllib.parse.quote(OA_KEY)
     last = None
     for a in range(retries + 1):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(fetch, headers={'User-Agent': UA}), timeout=60) as r:
                 body = r.read()
             if cache_days is not None:
                 cp.parent.mkdir(parents=True, exist_ok=True)
@@ -44,6 +50,8 @@ def http(url, retries=int(os.environ.get('REC_HTTP_RETRIES', 4)), cache_days=Non
             return body
         except Exception as e:  # network errors are retried, then raised
             last = e
+            if getattr(e, 'code', None) in (400, 401, 403, 404):
+                break  # retrying cannot fix these
             time.sleep(min(60, 4 * (a + 1) * (3 if '429' in str(e) else 1)))
     raise last
 
