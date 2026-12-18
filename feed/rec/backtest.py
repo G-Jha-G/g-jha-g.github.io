@@ -218,28 +218,45 @@ def main():
     issns = [j['issn'] for j in cfg.get('journals') or []]
     journals, citing = [], []
     if not a.offline_test:
+        if not core.OA_KEY:
+            log('WARNING: no OPENALEX_API_KEY set; OpenAlex will refuse most requests')
         log('OpenAlex journals')
-        journals = core.oa_journals(issns, a.cutoff, a.end, cache_days=cache)
+        try:
+            journals = core.oa_journals(issns, a.cutoff, a.end, cache_days=cache)
+        except Exception as e:
+            log('OpenAlex journals failed, continuing without them: %s' % e)
         log('OpenAlex works citing your pre-cutoff reading')
-        citing = core.oa_citing([r['oa'] for r in profiles['strict']], a.cutoff, a.end, cache_days=cache)
+        try:
+            citing = core.oa_citing([r['oa'] for r in profiles['strict']], a.cutoff, a.end, cache_days=cache)
+        except Exception as e:
+            log('OpenAlex citing query failed, continuing without it: %s' % e)
     pool = merge(ax_full + ax_ml + journals + citing + v2_ax)
     pool = [r for r in pool if a.cutoff <= core.iso(r.get('date')) <= a.end and len(r['title']) > 10 and not core.is_junk(r['title'])]
     if not a.offline_test:
         log('adding references to %d papers' % len(pool))
-        core.enrich(pool, cache_days=cache)
+        try:
+            core.enrich(pool, cache_days=cache)
+        except Exception as e:
+            log('reference lookup failed, citation features will be empty: %s' % e)
     log('pool: %d papers over %s to %s' % (len(pool), a.cutoff, a.end))
 
     # negatives from before the cutoff
     neg_pool = core.arxiv_window(neg_start, pre_end, cats_full, cache_days=cache)
     if not a.offline_test:
-        neg_pool += core.oa_journals(issns, neg_start, pre_end, cache_days=cache)
+        try:
+            neg_pool += core.oa_journals(issns, neg_start, pre_end, cache_days=cache)
+        except Exception as e:
+            log('OpenAlex negatives failed, using arXiv only: %s' % e)
     neg_pool = merge(neg_pool)
     tkeys = {norm_title(r['title'])[:90] for r in T}
     neg_pool = [r for r in neg_pool if norm_title(r['title'])[:90] not in tkeys]
     random.Random(1).shuffle(neg_pool)
     neg_pool = neg_pool[:3000]
     if not a.offline_test:
-        core.enrich(neg_pool, cache_days=cache)
+        try:
+            core.enrich(neg_pool, cache_days=cache)
+        except Exception as e:
+            log('reference lookup failed, citation features will be empty: %s' % e)
 
     # where the test positives are
     idx = match_index(pool)
