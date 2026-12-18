@@ -45,6 +45,7 @@ jobs:
       - name: Run the backtest
         env:
           OPENALEX_MAILTO: ${{ vars.OPENALEX_MAILTO }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           REC_CACHE: /home/runner/.cache/rec
         run: python feed/rec/backtest.py --cutoff "${{ inputs.cutoff }}" --end "${{ inputs.end }}" --models "${{ inputs.models }}"
       - name: Save the report

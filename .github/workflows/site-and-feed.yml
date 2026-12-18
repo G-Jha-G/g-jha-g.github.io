@@ -46,6 +46,7 @@ jobs:
         env:
           S2_API_KEY: ${{ secrets.S2_API_KEY }}
           OPENALEX_MAILTO: ${{ vars.OPENALEX_MAILTO }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           REC_CACHE: /home/runner/.cache/rec
         run: python feed/build_feed.py
       - name: Save feed memory back to the repository
