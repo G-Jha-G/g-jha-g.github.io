@@ -56,6 +56,12 @@ h3{margin:6px 0 0;font-size:16px}#grid{display:grid;grid-template-columns:repeat
 .tp,.fl{text-align:left;border-radius:6px}.tp canvas{display:block;border-radius:4px;margin-bottom:6px}.tp b{font-weight:600}.fl{display:grid;justify-items:center;gap:4px;font-size:13px;width:72px}.fl canvas{width:72px;height:72px;border-radius:8px;display:block}.fl[aria-pressed=true] canvas{outline:3px solid var(--mark);outline-offset:1px}.fl[aria-pressed=true]{font-weight:600}.shp canvas{width:72px;height:72px}
 @media(min-width:900px){.tp{max-width:100%}.tp canvas{max-width:100%;height:auto!important}}
 .opt{display:grid;gap:6px;width:100%}.opt b{font-weight:600}#xlist .vid{grid-column:1/-1}#xlist video{display:block;width:min(100%,270px);aspect-ratio:9/16;background:#000;border-radius:10px;margin:auto}
+#panel.tall{max-height:min(440px,50vh,100vh - 290px)}.ptabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;position:sticky;top:-12px;margin:-12px -16px 0;padding:12px 16px 8px;background:var(--bar);z-index:2}.ptabs .chip{justify-content:center;padding:0 4px}
+.word{display:grid;gap:8px}.word+.word{border-top:1px solid var(--line);padding-top:12px}.word.off .field{opacity:.5}textarea.one{height:62px}.word .chip{max-width:100%}.chip span{overflow:hidden;text-overflow:ellipsis}.ideas{display:grid;gap:8px;overflow:hidden;margin:0 -16px;padding:0 16px}
+.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.dots{display:flex}.dots i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px #0003,0 0 0 2px var(--fill);margin-right:-6px}.dots i:last-child{margin-right:2px}
+.sw-row{display:flex;align-items:center;min-height:48px;gap:4px}.sw-row span{margin-right:auto}.switch{width:56px;height:32px;border-radius:16px;background:var(--line);position:relative;margin:6px 0;flex:none}.switch::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0005;transition:left .15s}.switch[aria-checked=true]{background:var(--mark)}.switch[aria-checked=true]::after{left:27px}
+@media(max-height:480px) and (max-aspect-ratio:12/10){#app{grid-template-rows:0 minmax(80px,1fr) 48px auto 0}header,#tools{display:none}#panel,#panel.tall{max-height:calc(100vh - 130px)}}
+@media(min-width:900px){#panel.tall{max-height:none}}
 
 </style>
 </head>
@@ -2058,6 +2064,7 @@ addEventListener('pagehide', () => saveT && saveNow());
 
 /* ---------- history ---------- */
 function commit(keepPanel) {
+  tidy();
   const s = JSON.stringify(doc); if (s === hist[hi]) return;
   hist = hist.slice(0, hi + 1); hist.push(s); if (hist.length > 80) hist.shift(); hi = hist.length - 1;
   saveSoon(); refresh(keepPanel);
@@ -2239,8 +2246,9 @@ function paint(c, d, o) {
   c.beginPath(); c.rect(0, 0, W, hh); c.clip();
   c.fillStyle = d.bg.color; c.fillRect(0, 0, W, hh);
   const tx = d.bg.tex !== 'none' && texture(d.bg.tex); if (tx) { c.fillStyle = c.createPattern(tx, 'repeat'); c.fillRect(0, 0, W, hh) }
+  syncCaps(d);
   for (const it of d.items) {
-    if (it.type === 'text') layout(it);
+    if (it.hide) continue; if (it.type === 'text') layout(it);
     const b = bounds(it), m = 20 + (it.sh || 0) * 1.6; if (b.r + m < o.x || b.l - m > x2 || b.b + m < o.y || b.t - m > y2) continue;
     c.save(); c.translate(it.x, it.y); if (it.rot) c.rotate(it.rot * Math.PI / 180); c.globalAlpha = it.op ?? 1; DRAW[it.type]?.(c, it, o); c.restore();
   }
@@ -2249,7 +2257,7 @@ function paint(c, d, o) {
 const quick = (it, p) => toned(p.cv, it, 'p' + it.src);
 
 /* Hooks that later stages fill in */
-let texture = () => null, layout = () => { }, toned = cv => cv;
+let syncCaps = () => { }, tidy = () => { }, texture = () => null, layout = () => { }, toned = cv => cv;
 
 /* Stage: the editable view of the strip, with touch and mouse gestures. */
 const cvs = $('#cvs'), g2 = cvs.getContext('2d');
@@ -2259,9 +2267,10 @@ const view = {
   minZ() { return Math.min((VW - 24) / (doc.n * SW), (VH - 24) / H()) },
   fitZ() { return Math.max(.05, Math.min((VH - 44) / H(), (VW - 36) / SW)) },
   fit(slide) {
-    const s = slide ?? this.slide(); this.z = this.fitZ(); this.x = s * SW - (VW / this.z - SW) / 2; this.clamp();
+    const s = slide ?? this.slide(); this.z = this.fitZ(); this.x = s * SW - (VW / this.z - SW) / 2; this.clamp(); this.pin = { s, x: this.x, z: this.z };
   },
-  slide() { return clamp(Math.floor((this.x + VW / this.z / 2) / SW), 0, doc.n - 1) },
+  /* A chosen slide stays current until the view moves, even at the ends where it cannot be centred. */
+  slide() { const p = this.pin; if (p && p.x === this.x && p.z === this.z && p.s < doc.n) return p.s; return clamp(Math.floor((this.x + VW / this.z / 2) / SW), 0, doc.n - 1) },
   clamp() {
     this.z = clamp(this.z, this.minZ(), 2.5); const W = doc.n * SW, m = 18 / this.z, w = VW / this.z, h = VH / this.z, hh = H(), low = 22 / this.z;
     this.x = W + 2 * m <= w ? (W - w) / 2 : clamp(this.x, -m, W + m - w);
@@ -2324,14 +2333,14 @@ function drawCrop(c, it) {
 
 function hit(p, touch) {
   const pad = (touch ? 12 : 4) / view.z;
-  for (let i = doc.items.length - 1; i >= 0; i--) { const it = doc.items[i]; if (!it.lock && inside(it, p, pad)) return it } return null;
+  for (let i = doc.items.length - 1; i >= 0; i--) { const it = doc.items[i]; if (!it.lock && !it.hide && inside(it, p, pad)) return it } return null;
 }
 function inside(it, p, pad = 0) { const q = local(it, p), m = Math.max(0, 22 / view.z); return Math.abs(q.x) <= Math.max(it.w / 2, m) + (it.w < 200 ? pad : 0) && Math.abs(q.y) <= Math.max(it.h / 2, m) + (it.h < 200 ? pad : 0) }
 
 /* ---------- snapping ---------- */
 function lines(it) {
   const X = [], Y = [0, H() / 2, H()]; for (let i = 0; i <= doc.n; i++) { X.push(i * SW); if (i < doc.n) X.push(i * SW + SW / 2) }
-  for (const o of doc.items) if (o.id !== it.id && Math.abs(o.x - it.x) < SW * 1.6) { const b = bounds(o); X.push(b.l, b.r, o.x); Y.push(b.t, b.b, o.y) } return { X, Y };
+  for (const o of doc.items) if (o.id !== it.id && !o.hide && Math.abs(o.x - it.x) < SW * 1.6) { const b = bounds(o); X.push(b.l, b.r, o.x); Y.push(b.t, b.b, o.y) } return { X, Y };
 }
 function snapTo(vals, cand) { const t = 7 / view.z; let best = null; for (const v of vals) for (const k of cand) { const d = k - v; if (Math.abs(d) < t && (!best || Math.abs(d) < Math.abs(best.d))) best = { d, k } } return best }
 
@@ -2365,7 +2374,7 @@ cvs.addEventListener('pointermove', e => {
   if (G.m === 'tap') { if (Math.hypot(s.x - G.s0.x, s.y - G.s0.y) < (G.touch ? 8 : 3)) return; G.m = G.want; if (G.pick) { sel = G.pick; refresh() } }
   const p = toStrip(s), it = cur();
   if (G.m === 'pan') { const t = performance.now(), dt = Math.max(1, t - G.t); G.vx = .7 * G.vx + .3 * (G.s.x - s.x) / dt; G.t = t; view.x = G.v0.x - (s.x - G.s0.x) / view.z; view.y = G.v0.y - (s.y - G.s0.y) / view.z; view.clamp(); ctxBar() }
-  else if (it) ({ move, crop: cropDrag, corner, side, rot }[G.m])(it, p, s);
+  else if (it) { if (it.cap) it.free = 1; if (it.type === 'text' && (G.m === 'corner' || G.m === 'side')) it.man = 1; ({ move, crop: cropDrag, corner, side, rot }[G.m])(it, p, s) }
   G.s = s; draw();
 });
 function move(it, p) {
@@ -2377,7 +2386,7 @@ function cropDrag(it, p) {
   it.fx = f.fx - (dx * Math.cos(a) - dy * Math.sin(a)) / (ph.w * f.s); it.fy = f.fy - (dx * Math.sin(a) + dy * Math.cos(a)) / (ph.h * f.s); const q = fit(it, ph); it.fx = q.fx; it.fy = q.fy;
 }
 function scaleItem(it, o, k) {
-  it.w = o.w * k; it.h = o.h * k; if (o.size) it.size = o.size * k; for (const q of ['bw', 'bb', 'rad']) if (o[q]) it[q] = o[q] * k; if (o.sw && it.type === 'shape' && o.fill === false) it.sw = o.sw * k;
+  it.w = o.w * k; it.h = o.h * k; if (o.size) it.size = o.size * k; if (o.base) { it.base = o.base * k; it.base0 = o.base0 * k } for (const q of ['bw', 'bb', 'rad']) if (o[q]) it[q] = o[q] * k; if (o.sw && it.type === 'shape' && o.fill === false) it.sw = o.sw * k;
 }
 function corner(it, p) {
   const o = G.o, A = world(o, -G.hd.a * o.w / 2, -G.hd.b * o.h / 2), C0 = world(o, G.hd.a * o.w / 2, G.hd.b * o.h / 2), L = Math.hypot(C0.x - A.x, C0.y - A.y);
@@ -2397,7 +2406,7 @@ function pinch() {
   const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y), k = d / Math.max(20, G.d), da = (Math.atan2(b.y - a.y, b.x - a.x) - G.a) * 180 / Math.PI, mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, it = cur(), o = G.o;
   if (G.on === 'view') { const v = G.v0; view.z = clamp(v.z * k, view.minZ(), 2.5); view.x = v.x + G.mid.x / v.z - mid.x / view.z; view.y = v.y + G.mid.y / v.z - mid.y / view.z; view.clamp(); ctxBar() }
   else if (G.on === 'crop' && it) { it.cz = clamp((o.cz || 1) * k, 1, 8); it.cr = clamp(snapCrop((o.cr || 0) + ((da + 540) % 360 - 180)), -180, 180); const ph = photo(it.src); if (ph) { const f = fit(it, ph); it.fx = f.fx; it.fy = f.fy } }
-  else if (it) { scaleItem(it, o, clamp(k, 36 / Math.max(o.w, o.h), 60)); it.rot = snapRot((o.rot || 0) + da); it.x = o.x + (mid.x - G.mid.x) / view.z; it.y = o.y + (mid.y - G.mid.y) / view.z }
+  else if (it) { if (it.cap) it.free = 1; if (it.type === 'text') it.man = 1; scaleItem(it, o, clamp(k, 36 / Math.max(o.w, o.h), 60)); it.rot = snapRot((o.rot || 0) + da); it.x = o.x + (mid.x - G.mid.x) / view.z; it.y = o.y + (mid.y - G.mid.y) / view.z }
   draw();
 }
 const snapCrop = r => Math.abs(r) < 3 ? 0 : r;
@@ -2467,19 +2476,19 @@ function refresh(keepPanel) {
 let lastPanel = null;
 function drawPanel() {
   const box = $('#panel'), f = PANELS[panel], rw = box.querySelector('.row'), keep = lastPanel === panel ? [rw?.scrollLeft || 0, box.scrollTop] : [0, 0]; lastPanel = panel;
-  const body = f ? f(cur()) : null; box.hidden = !body; box.replaceChildren(...(body ? [body].flat().filter(Boolean) : [])); const r2 = box.querySelector('.row'); if (r2) r2.scrollLeft = keep[0]; box.scrollTop = keep[1];
+  const body = f ? f(cur()) : null; box.hidden = !body; box.classList.toggle('tall', panel === 'personal'); box.replaceChildren(...(body ? [body].flat().filter(Boolean) : [])); const r2 = box.querySelector('.row'); if (r2) r2.scrollLeft = keep[0]; box.scrollTop = keep[1];
 }
 const NAME = { photo: 'Photo', text: 'Text', shape: 'Shape', tape: 'Tape' };
 let barKey = '';
 function ctxBar(force) {
-  const it = cur(), s = view.slide(), samples = doc.items.some(i => isSample(i.src)), key = [it?.id, it?.lock, it?.type === 'photo' && !it.src, s, doc.n, samples, cropping].join(); if (!force && key === barKey) return; barKey = key; const b = $('#ctx');
+  const it = cur(), s = view.slide(), samples = doc.items.some(i => isSample(i.src)), key = [it?.id, it?.lock, it?.type === 'photo' && !it.src, s, doc.n, samples, cropping, !doc.items.length].join(); if (!force && key === barKey) return; barKey = key; const b = $('#ctx');
   if (panel === 'slides') document.querySelectorAll('.slide:not(.add)').forEach((e, i) => e.setAttribute('aria-pressed', String(i === s)));
   if (cropping) return b.replaceChildren(el('span', {}, 'Drag and pinch the photo'), btn('Done', () => { cropping = false; panel = null; commit(); refresh() }, { c: 'go' }));
   if (it) return b.replaceChildren(el('span', {}, it.type === 'photo' && !it.src ? 'Empty frame' : NAME[it.type]),
     btn('', () => { const q = cur(); q.lock = !q.lock; commit() }, { i: it.lock ? 'lock' : 'open', c: 'ib', title: it.lock ? 'Unlock' : 'Lock in place', on: it.lock }), btn('', duplicate, { i: 'dup', c: 'ib', title: 'Duplicate' }), btn('', remove, { i: 'del', c: 'ib', title: 'Delete' }), btn('Done', () => select(null), { c: 'go quiet' }));
-  b.replaceChildren(el('span', {}, `Slide ${s + 1} of ${doc.n}`), samples ? btn('Add your photos', pickFiles, { c: 'go' }) : '', btn('', () => { view.z > view.fitZ() * .98 && view.z < view.fitZ() * 1.02 ? (view.z = 0, view.clamp()) : view.fit(); ctxBar(true) }, { i: 'fit', c: 'ib', title: 'Fit slide or whole strip' }));
+  b.replaceChildren(el('span', { 'aria-label': `Slide ${s + 1} of ${doc.n}` }, samples ? `${s + 1}/${doc.n}` : `Slide ${s + 1} of ${doc.n}`), samples ? btn('Add photos', pickFiles, { c: 'go' }) : '', PANELS.personal && doc.items.length ? btn('Personalize', () => openPanel(panel === 'personal' ? null : 'personal'), { c: 'go quiet' }) : '', btn('', () => { view.z > view.fitZ() * .98 && view.z < view.fitZ() * 1.02 ? (view.z = 0, view.clamp()) : view.fit(); ctxBar(true) }, { i: 'fit', c: 'ib', title: 'Fit slide or whole strip' }));
 }
-function duplicate() { const it = cur(); if (!it) return; const n = { ...copy(it), id: uid(), x: it.x + 50, y: it.y + 50, lock: false }; doc.items.splice(doc.items.indexOf(it) + 1, 0, n); sel = n.id; commit() }
+function duplicate() { const it = cur(); if (!it) return; const n = { ...copy(it), id: uid(), x: it.x + 50, y: it.y + 50, lock: false }; delete n.cap; doc.items.splice(doc.items.indexOf(it) + 1, 0, n); sel = n.id; commit() }
 function remove() { const it = cur(); if (!it) return; doc.items.splice(doc.items.indexOf(it), 1); sel = null; panel = null; commit() }
 
 let toastT = 0;
@@ -2522,7 +2531,7 @@ PANELS.crop = it => { if (!cropping) return null; const upd = () => { const f = 
 
 /* ---------- slides ---------- */
 function shift(from, d) { for (const i of doc.items) if (i.x >= from) i.x += d }
-function insertSlide(s, dup) { if (doc.n >= MAX) return toast('Instagram allows 20 slides at most.'); const cp = dup ? doc.items.filter(i => slideOf(i) === s).map(i => ({ ...copy(i), id: uid(), x: i.x + SW })) : []; shift((s + 1) * SW, SW); doc.n++; doc.items.push(...cp); sel = null; commit(); view.fit(s + 1) }
+function insertSlide(s, dup) { if (doc.n >= MAX) return toast('Instagram allows 20 slides at most.'); const ids = {}, cp = dup ? doc.items.filter(i => slideOf(i) === s).map(i => ({ ...copy(i), id: ids[i.id] = uid(), x: i.x + SW })) : []; for (const i of cp) if (i.cap) { if (ids[i.cap]) i.cap = ids[i.cap]; else delete i.cap } shift((s + 1) * SW, SW); doc.n++; doc.items.push(...cp); sel = null; commit(); view.fit(s + 1) }
 function dropSlide(s) { if (doc.n <= MIN) return toast('A carousel needs at least 2 slides.'); doc.items = doc.items.filter(i => slideOf(i) !== s); shift((s + 1) * SW, -SW); doc.n--; sel = null; commit(); view.fit(Math.min(s, doc.n - 1)) }
 function swapSlide(a, b) { if (b < 0 || b >= doc.n) return; const A = [], B = []; for (const i of doc.items) { const s = slideOf(i); if (s === a) A.push(i); if (s === b) B.push(i) } A.forEach(i => i.x += (b - a) * SW); B.forEach(i => i.x += (a - b) * SW); commit(); view.fit(b) }
 function setRatio(r) {
@@ -2530,7 +2539,7 @@ function setRatio(r) {
   for (const i of doc.items) {
     i.y *= k; if (i.type === 'photo' || /rect|torn|film|loop/.test(i.kind)) i.h *= k;
     else if (i.kind === 'line') { const a = (i.rot || 0) * Math.PI / 180, dx = i.w * Math.cos(a), dy = i.w * Math.sin(a) * k; i.w = Math.hypot(dx, dy); i.rot = Math.atan2(dy, dx) * 180 / Math.PI }
-    else if (q !== 1) scaleItem(i, copy(i), q);
+    else { if (q !== 1) scaleItem(i, copy(i), q); if (i.mh) i.mh *= k; if (i.type === 'text' && i.mh) fitText(i) }
   }
   doc.ratio = r; commit(); view.fit();
 }
@@ -2546,7 +2555,7 @@ TOOLS.main.push(['slides', 'Slides']);
 /* ---------- layers ---------- */
 const label = i => i.type === 'text' ? (i.text.split('\n')[0] || 'Text').slice(0, 28) : i.type === 'photo' ? (i.src ? 'Photo' : 'Empty frame') : i.type === 'shape' ? SHAPES[i.kind] : 'Tape';
 let SHAPES = {};
-PANELS.layers = () => doc.items.length ? el('ul', { class: 'lay' }, [...doc.items].reverse().map(i => el('li', { 'aria-current': String(i.id === sel) }, el('button', { type: 'button', onclick: () => { sel = i.id; panel = 'order'; view.x = i.x - VW / view.z / 2; view.clamp(); refresh() } }, `${label(i)}`, el('small', {}, `slide ${slideOf(i) + 1}`)), btn('', () => { i.lock = !i.lock; commit() }, { i: i.lock ? 'lock' : 'open', c: 'ib', on: !!i.lock, title: i.lock ? 'Unlock' : 'Lock in place' })))) : note('Nothing on the strip yet.');
+PANELS.layers = () => doc.items.length ? el('ul', { class: 'lay' }, doc.items.filter(i => !i.hide).reverse().map(i => el('li', { 'aria-current': String(i.id === sel) }, el('button', { type: 'button', onclick: () => { sel = i.id; panel = 'order'; view.x = i.x - VW / view.z / 2; view.clamp(); refresh() } }, `${label(i)}`, el('small', {}, `slide ${slideOf(i) + 1}`)), btn('', () => { i.lock = !i.lock; commit() }, { i: i.lock ? 'lock' : 'open', c: 'ib', on: !!i.lock, title: i.lock ? 'Unlock' : 'Lock in place' })))) : note('Nothing on the strip yet.');
 function restack(to) { const a = doc.items, i = a.indexOf(cur()), it = a.splice(i, 1)[0]; a.splice(clamp(to === 'top' ? a.length : to === 'bottom' ? 0 : i + to, 0, a.length), 0, it); commit(true) }
 PANELS.order = it => [wrap(btn('To front', () => restack('top')), btn('Forward', () => restack(1)), btn('Back', () => restack(-1)), btn('To back', () => restack('bottom'))), slider('Opacity', 5, 100, (it.op ?? 1) * 100, v => it.op = v / 100, { f: v => Math.round(v) + '%' }),
   wrap(btn('Fill slide', () => { const s = slideOf(it); Object.assign(it, { x: s * SW + 540, y: H() / 2, w: SW, h: H(), rot: 0 }); commit() }, { off: it.type !== 'photo' }), btn('Fill whole strip', () => { Object.assign(it, { x: doc.n * SW / 2, y: H() / 2, w: doc.n * SW, h: H(), rot: 0 }); commit() }, { off: it.type !== 'photo' }), btn('Straighten', () => { it.rot = 0; commit(true) }))];
@@ -2556,7 +2565,7 @@ const ORDER = ['order', 'Arrange']; TOOLS.main.push(['layers', 'Layers']); TOOLS
 addEventListener('keydown', e => {
   if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || document.querySelector('dialog[open]')) return; const k = e.key.toLowerCase(), m = e.ctrlKey || e.metaKey, it = cur();
   if (m && k === 'z') { e.preventDefault(); step(e.shiftKey ? 1 : -1) } else if (m && k === 'y') { e.preventDefault(); step(1) } else if (m && k === 'd') { e.preventDefault(); duplicate() } else if (k === 'escape') { if (cropping) { cropping = false; commit(); refresh() } else select(null) }
-  else if (it && (k === 'delete' || k === 'backspace')) { e.preventDefault(); remove() } else if (k.startsWith('arrow') && e.target.tagName !== 'BUTTON') { e.preventDefault(); const d = e.shiftKey ? 20 : 2, dx = (k === 'arrowright') - (k === 'arrowleft'), dy = (k === 'arrowdown') - (k === 'arrowup'); if (it && !it.lock) { it.x += dx * d; it.y += dy * d; commit(true) } else if (dx) { view.fit(clamp(view.slide() + dx, 0, doc.n - 1)); ctxBar() } }
+  else if (it && (k === 'delete' || k === 'backspace')) { e.preventDefault(); remove() } else if (k.startsWith('arrow') && e.target.tagName !== 'BUTTON') { e.preventDefault(); const d = e.shiftKey ? 20 : 2, dx = (k === 'arrowright') - (k === 'arrowleft'), dy = (k === 'arrowdown') - (k === 'arrowup'); if (it && !it.lock) { if (it.cap) it.free = 1; it.x += dx * d; it.y += dy * d; commit(true) } else if (dx) { view.fit(clamp(view.slide() + dx, 0, doc.n - 1)); ctxBar() } }
 });
 addEventListener('dragover', e => e.preventDefault()); addEventListener('drop', e => { e.preventDefault(); addFiles([...e.dataTransfer.files]) });
 $('#undo').onclick = () => step(-1); $('#redo').onclick = () => step(1);
@@ -2675,13 +2684,15 @@ document.querySelectorAll('dialog').forEach(d => { d.querySelector('.close').onc
 /* Marks: text, shapes, tape and paper textures. Everything is drawn from data, so it scales cleanly on export. */
 const FONTS = { 'Archivo': [500, 800], 'DM Sans': [400, 700], 'Playfair Display': [400, 700], 'Anton': [400], 'Caveat': [500, 700], 'Special Elite': [400] };
 const mc = canvas(4, 4).getContext('2d'), fontOf = it => { const w = FONTS[it.font] || [400]; return `${it.b && w[1] || w[0]} ${it.size}px "${it.font}", system-ui, sans-serif` };
+const seg = new Intl.Segmenter(undefined, { granularity: 'grapheme' }), lead = it => it.mh && /[\u0900-\u0DFF]/.test(it.text) ? Math.max(1.4, it.lh || 1.15) : it.lh || 1.15;
 layout = it => {
   mc.font = fontOf(it); const out = [];
   for (const para of String(it.text).split('\n')) { let line = ''; for (const word of para.split(' ')) { const t = line ? line + ' ' + word : word; if (line && mc.measureText(t).width > it.w) { out.push(line); line = word } else line = t } out.push(line) }
-  const m = mc.measureText('Hg'); it.h = out.length * it.size * (it.lh || 1.15); return { out, asc: m.fontBoundingBoxAscent ?? it.size * .9, desc: m.fontBoundingBoxDescent ?? it.size * .25 };
+  if (it.mh && !it.man) for (let i = 0; i < out.length; i++) if (mc.measureText(out[i]).width > it.w && !/ /.test(out[i]) && out[i].length > 24) { const g = [...seg.segment(out[i])].map(s => s.segment); let k = g.length; while (k > 1 && mc.measureText(g.slice(0, k).join('')).width > it.w) k--; out.splice(i, 1, g.slice(0, k).join(''), ...(k < g.length ? [g.slice(k).join('')] : [])) }
+  const m = mc.measureText('Hg'); it.h = out.length * it.size * lead(it); return { out, asc: m.fontBoundingBoxAscent ?? it.size * .9, desc: m.fontBoundingBoxDescent ?? it.size * .25 };
 };
 DRAW.text = (c, it) => {
-  const { out, asc, desc } = layout(it), L = it.size * (it.lh || 1.15), al = it.al || 'left', x = al === 'left' ? -it.w / 2 : al === 'right' ? it.w / 2 : 0;
+  const { out, asc, desc } = layout(it), L = it.size * lead(it), al = it.al || 'left', x = al === 'left' ? -it.w / 2 : al === 'right' ? it.w / 2 : 0;
   c.font = fontOf(it); c.textAlign = al; c.textBaseline = 'alphabetic';
   if (it.box) { c.fillStyle = it.box; const p = it.size * .22; out.forEach((t, i) => { if (!t) return; const w = c.measureText(t).width; c.fillRect(x - p - (al === 'right' ? w : al === 'center' ? w / 2 : 0), -it.h / 2 + i * L - p * .1, w + 2 * p, L + p * .2) }) }
   c.fillStyle = it.color; out.forEach((t, i) => c.fillText(t, x, -it.h / 2 + i * L + L / 2 + (asc - desc) / 2));
@@ -2735,80 +2746,213 @@ texture = k => {
   return texCache[k] = cv;
 };
 
+/* Personalize: words, look, extras and the person's own details. Works on plain item data:
+   c = colour slot, c0 = original colour, f = font slot, def = original words, base/mh = largest size and height for
+   self-fitting text, cap = id of the photo a caption belongs to, over = decoration group the text sits on. */
+const DARK = '#26221c', THEMES = {
+  Paper: { bg: '#f7f5f0', ink: '#20201e', acc: '#c8442f', block: '#3b5249', on: '#ffffff', n1: '#ead9a8', n2: '#c9d6d8', film: '#161514', pr: '#ffffff' },
+  Night: { bg: '#17191f', ink: '#f1efe8', acc: '#ff8a5c', block: '#2c3547', on: '#f1efe8', n1: '#e2d3ad', n2: '#9fb3c4', film: '#41454f', pr: '#f1efe8' },
+  Sea: { bg: '#d3e5e8', ink: '#12343f', acc: '#d9572b', block: '#175566', on: '#f2fafa', n1: '#f3e3b8', n2: '#ffffff', film: '#0d2a33', pr: '#ffffff' },
+  Rose: { bg: '#f3d9d4', ink: '#4a1f2b', acc: '#b03052', block: '#7d2c44', on: '#fff3ef', n1: '#fbeee0', n2: '#e6b7b4', film: '#33141d', pr: '#fff7f4' },
+  Sun: { bg: '#f6cf62', ink: '#2a2110', acc: '#c2401f', block: '#a3431f', on: '#fff6dc', n1: '#fff0c2', n2: '#f3a45c', film: '#2a2110', pr: '#fffaea' },
+};
+const PAIRS = { Classic: { h: ['Playfair Display', 0], b: ['DM Sans', 0] }, Bold: { h: ['Anton', 0], b: ['Archivo', 0] }, Handmade: { h: ['Caveat', 1], b: ['Special Elite', 0] } };
+const VIS = { Caveat: 1.3, Anton: 1.05, 'Special Elite': .95, 'Playfair Display': 1, 'DM Sans': .95, Archivo: .95 };
+const IDEAS = {
+  Travel: { t: ['Far from the desk', 'Out of office', 'Left at sunrise', 'Two trains later', 'Somewhere new'], s: ['three days, one bag', 'took the slow route', 'map says closed, we went anyway', 'back on Sunday, maybe'], c: ['day one', 'window seat', 'wrong turn, good view', 'almost missed it', 'last stop'] },
+  Friends: { t: ['The usual people', 'All of us, finally', 'Same table', 'Nobody was on time'], s: ['took six months to plan', 'the group chat came true', 'loud, as always'], c: ['before the food came', 'ask her about this', 'he started it', 'still laughing', 'one more, please'] },
+  Food: { t: ['What we ate', 'Second helpings', 'Table for four', 'Hungry all week'], s: ['ordered too much, finished it', 'recipe from home', 'worth the queue'], c: ['extra spicy', 'gone in a minute', 'chai first', 'made this myself', 'the good corner table'] },
+  Nature: { t: ['Above the trees', 'Quiet up here', 'After the rain', 'Slow walk'], s: ['no signal, no problem', 'boots still wet', 'the hills did the talking'], c: ['first light', 'cold hands', 'found this path', 'wind was loud', 'sat here an hour'] },
+  City: { t: ['Side streets', 'City on foot', 'Lights on', 'Tuesday downtown'], s: ['ten thousand steps, one coffee', 'got off one stop early', 'looked up for once'], c: ['corner shop', 'last tram', 'rush hour', 'blue hour', 'around the block'] },
+  Celebration: { t: ['A good reason', 'We did it', 'Everyone came', 'The big day'], s: ['cake before dinner', 'dressed up for once', 'thank you for coming'], c: ['the cake survived', 'happy tears', 'first dance', 'caught off guard', 'after everyone left'] },
+  Minimal: { t: ['Lately', 'December', 'Notes', 'Here'], s: ['a few from this week', 'in no order', 'more soon'], c: ['one', 'still', 'morning', 'later', 'home'] },
+};
+const stored = (k, v) => { try { return JSON.parse(localStorage.getItem('longstrip.' + k)) ?? v } catch { return v } };
+const store = (k, v) => { try { localStorage.setItem('longstrip.' + k, JSON.stringify(v)); return true } catch { toast('Storage is full, so this could not be saved.'); return false } };
+let me = { name: '', handle: '', place: '', theme: '', ...stored('me', {}) }, pTab = 'words', mood = stored('mood', 'Travel'), ideasFor = null;
+
+/* ---------- text that fits its space ---------- */
+const fitMemo = new Map();
+function fitText(it) {
+  if (!it.mh || it.man) return layout(it); const key = [it.text, it.font, it.b ? 1 : 0, it.base, Math.round(it.w), Math.round(it.mh), it.lh].join('|');
+  if (!fitMemo.has(key)) {
+    const ok = s => { it.size = s; const { out } = layout(it); mc.font = fontOf(it); return it.h <= it.mh + .5 && out.every(l => mc.measureText(l).width <= it.w + .5) }; let s = it.base;
+    if (!ok(s)) { const whole = it.text.split(/\s+/).some(w => w.length > 24), min = 16; let a = 4, b = s; for (let i = 0; i < 14; i++) { const m = (a + b) / 2; ok(m) ? a = m : b = m } s = a }
+    if (fitMemo.size > 600) fitMemo.clear(); fitMemo.set(key, s);
+  } it.size = fitMemo.get(key); return layout(it);
+}
+/* After words or font change: captions go back to their print, other text keeps its top edge, a headline keeps its middle. */
+function refit(it) { if (it.cap && !it.free) { const p = item(it.cap); if (p) return placeCap(it, p) } const top = it.y - it.h / 2; fitText(it); if (!it.rot && !it.cross) it.y = top + it.h / 2 }
+
+/* ---------- captions that follow their photo ---------- */
+function capSpace(p) {
+  const bw = p.bw || 0, print = (p.bb || 0) >= 50, a = (p.rot || 0) * Math.PI / 180, S = Math.sin(a), C = Math.cos(a), strip = (p.bb || 0) + bw, tall = print ? strip * .84 : Math.min(150, p.h * .3), ly = print ? p.h / 2 - strip / 2 : p.h / 2 - bw - 34 - tall / 2, pad = bw + (print ? 20 : 38);
+  let seg = [[-p.w / 2 + pad, p.w / 2 - pad]];
+  if (C > .5) for (let k = Math.floor((p.x - p.w) / SW); k <= Math.ceil((p.x + p.w) / SW); k++) { const at = y => (k * SW - p.x + y * S) / C, m = 34, y1 = at(ly - tall / 2), y2 = at(ly + tall / 2), l = Math.min(y1, y2) - m, r = Math.max(y1, y2) + m; seg = seg.flatMap(([u, v]) => r <= u || l >= v ? [[u, v]] : [[u, l], [r, v]].filter(q => q[1] - q[0] > 1)) }
+  const [u, v] = seg.sort((x, y) => (y[1] - y[0]) - (x[1] - x[0]))[0] || [-60, 60]; const later = doc.items.slice(doc.items.indexOf(p) + 1).filter(i => i.type === 'photo'), free = [0, .25, .5, .75, 1].every(t => [-.5, .5].every(e => { const q = world(p, u + (v - u) * t, ly + tall * e); return !later.some(i => { const z = local(i, q); return Math.abs(z.x) < i.w / 2 && Math.abs(z.y) < i.h / 2 }) }));
+  return { x: (u + v) / 2, w: v - u, ly, tall, print, room: free && v - u >= 170 && (print || p.h >= 240) };
+}
+function placeCap(it, p) { const s = capSpace(p); it.w = Math.max(60, s.w); it.mh = s.tall; it.rot = p.rot || 0; fitText(it); const q = world(p, s.x, s.print ? s.ly : s.ly + s.tall / 2 - it.h / 2); it.x = q.x; it.y = q.y }
+syncCaps = d => { let m = null; for (const it of d.items) if (it.cap && !it.free && !it.hide) { m ||= new Map(d.items.map(i => [i.id, i])); const p = m.get(it.cap); if (p) placeCap(it, p) } };
+tidy = () => { if (!doc.items.some(i => i.cap)) return; const ids = new Set(doc.items.map(i => i.id)); doc.items = doc.items.filter(i => !i.cap || i.free || ids.has(i.cap)); for (const i of doc.items) if (i.cap && !ids.has(i.cap)) delete i.cap; syncCaps(doc) };
+const photosInOrder = () => doc.items.filter(i => i.type === 'photo').sort((a, b) => a.x - b.x || a.y - b.y);
+function addCaption(p, quiet) {
+  const s = capSpace(p), c = IDEAS[mood].c, n = doc.items.filter(i => i.cap).length, pr = doc.tp && PAIRS[doc.tp.pair], [font, b] = pr ? pr.b : s.print ? ['Caveat', 1] : ['DM Sans', 0], base = s.print ? 68 : 42;
+  const it = { id: uid(), type: 'text', role: 'caption', cap: p.id, text: c[n % c.length], font, b, f: 'b', font0: s.print ? 'Caveat' : 'DM Sans', bold0: s.print ? 1 : 0, base0: base, base: base * VIS[font] / VIS[s.print ? 'Caveat' : 'DM Sans'], size: base, lh: 1.1, al: s.print ? 'center' : 'left', color: s.print ? DARK : '#ffffff', box: s.print ? null : '#141414', x: p.x, y: p.y, w: 200, mh: 100, h: 50 };
+  it.def = it.text; doc.items.splice(doc.items.indexOf(p) + 1, 0, it); placeCap(it, p); if (!quiet) { commit(); show(it) }
+}
+
+/* ---------- decorations, colours, fonts ---------- */
+const GROUPS = { circles: 'Circles', tape: 'Tape', arrows: 'Arrows', shapes: 'Shapes and paper', film: 'Film strips' };
+const group = i => i.type === 'tape' ? 'tape' : i.type !== 'shape' ? null : i.kind === 'loop' ? 'circles' : i.kind === 'arrow' ? 'arrows' : i.kind === 'film' ? 'film' : 'shapes';
+const isOn = g => doc.items.some(i => group(i) === g && !i.hide);
+function recolor(list = doc.items) {
+  const tp = doc.tp; if (!tp) return; const T = THEMES[tp.theme];
+  for (const i of list) {
+    if (i.c) { const bare = i.over && !isOn(i.over), k = bare ? 'ink' : i.c; i.color = k === 'dark' ? DARK : T ? T[k] : bare ? tp.ink0 : i.c0 } if (i.type === 'photo' && i.pr) i.bc = T ? T.pr : i.bc0; if (i.boxs) i.box = T ? T[i.boxs] : tp.bg0;
+  }
+}
+function setTheme(k) { doc.tp.theme = k; const T = THEMES[k]; doc.bg.color = T ? T[doc.tp.bgs] : doc.tp.bg0; recolor() }
+function setPair(k) { doc.tp.pair = k; const P = PAIRS[k]; for (const i of doc.items) if (i.f) { const [font, b] = P ? P[i.f] : [i.font0, i.bold0]; i.font = font; i.b = b; i.base = i.base0 * VIS[font] / VIS[i.font0]; delete i.man; refit(i) } }
+function toggleGroup(g, on) { for (const i of doc.items) if (group(i) === g || i.with === g) { if (on) delete i.hide; else i.hide = 1 } recolor(doc.items.filter(i => i.over === g)); commit() }
+function circleAt(c, p) { c.x = p.x; c.y = p.y; c.w = p.w * 1.13; c.h = p.h * 1.27; c.rot = p.rot || 0; view.x = p.x - VW / view.z / 2; view.clamp() }
+function circled(c) { const l = photosInOrder(); let b = 0; l.forEach((p, i) => { if (Math.hypot(p.x - c.x, p.y - c.y) < Math.hypot(l[b].x - c.x, l[b].y - c.y)) b = i }); return b }
+
+/* ---------- my details and my templates ---------- */
+const signText = () => [me.handle && '@' + me.handle.replace(/^@+/, ''), !me.handle && me.name, me.place].filter(Boolean).join(', ');
+function sign() {
+  const t = signText(), old = doc.items.find(i => i.role === 'sign'); if (!t) return toast('Fill in your name, handle or place first.'); if (me.theme && doc.tp) setTheme(me.theme);
+  if (old) { old.text = t; delete old.hide; refit(old) } else { const pr = doc.tp && PAIRS[doc.tp.pair], it = { id: uid(), type: 'text', role: 'sign', text: t, def: t, font: pr ? pr.b[0] : 'DM Sans', b: 0, f: 'b', font0: 'DM Sans', bold0: 0, base0: 40, base: 40, size: 40, lh: 1.2, al: 'right', color: '#1c1c1a', c: doc.tp ? 'ink' : null, c0: doc.tp?.ink0, boxs: doc.tp ? 'bg' : null, box: doc.tp ? doc.bg.color : '#ffffff', w: 900, mh: 100, h: 48, rot: 0, x: doc.n * SW - 70 - 450, y: 0 }; if (doc.tp?.bgs === 'block') { it.c = 'on'; it.c0 = doc.tp.ink0; it.boxs = 'block' } fitText(it); it.y = H() - 60 - it.h / 2; doc.items.push(it); recolor([it]) }
+  commit(); view.fit(doc.n - 1); toast('Added to the last slide');
+}
+const mine = () => stored('mine', []);
+function saveMine(name) {
+  const t = { id: uid(), name: name.trim().slice(0, 40) || doc.name, n: doc.n, ratio: doc.ratio, bg: copy(doc.bg), tp: copy(doc.tp || null), items: copy(doc.items).map(i => { if (i.type === 'photo') { i.src = null; i.fx = i.fy = .5; i.cz = 1; i.cr = 0 } return i }) }, all = mine(), k = all.findIndex(q => q.name === t.name);
+  if (k >= 0) all.splice(k, 1); all.unshift(t); if (store('mine', all)) { toast('Saved. Find it in Templates, under My templates.'); drawPanel() }
+}
+function freshMine(t, ids, loop) { const map = {}, items = copy(t.items); for (const i of items) { map[i.id] = uid(); i.id = map[i.id] } for (const i of items) if (i.cap) i.cap = map[i.cap]; const l = items.filter(i => i.type === 'photo').sort((a, b) => a.x - b.x); l.forEach((p, k) => p.src = ids[k] || (loop && ids.length ? ids[k % ids.length] : null)); return { n: t.n, ratio: t.ratio, bg: copy(t.bg), tp: t.tp ? { ...t.tp, mine: t.id } : { mine: t.id }, items } }
+function useMine(t) { const had = doc.items.length; Object.assign(doc, freshMine(t, stock())); afterTemplate(t.name, had) }
+function afterTemplate(name, had) { sel = null; cropping = false; pTab = 'words'; ideasFor = null; panel = 'personal'; commit(); view.fit(0); if (had) toast(name + ' applied', 'Undo', () => step(-1)) }
+function resetAll() {
+  const was = {}, t = mine().find(q => q.id === doc.tp.mine), base = TEMPLATES.find(q => q.id === doc.tp.id); if (!t && !base) return toast('The original of this design is gone.');
+  photosInOrder().forEach((p, i) => { was[p.ti ?? 'n' + i] = p }); const d = t ? freshMine(t, []) : build(base, [], doc.ratio); d.items.filter(i => i.type === 'photo').sort((a, b) => a.x - b.x).forEach((p, i) => { const o = was[p.ti ?? 'n' + i]; if (o) for (const k of ['src', 'fx', 'fy', 'cz', 'cr', 'adj', 'flt', 'fs']) if (o[k] != null) p[k] = o[k] });
+  Object.assign(doc, d); sel = null; commit(); view.clamp(); toast('Back to the original', 'Undo', () => step(-1));
+}
+
+/* ---------- the panel ---------- */
+function show(it) { const s = slideOf(it); if (view.slide() !== s) view.fit(s); draw() }
+const ROLE = { title: 'Title', note: 'Small text', time: 'Time and note', sign: 'My details' };
+function nameOf(it) { if (it.cap) { const k = photosInOrder().findIndex(p => p.id === it.cap); if (k >= 0) return `Caption, photo ${k + 1}` } return `${ROLE[it.role] || 'Text'}, slide ${slideOf(it) + 1}` }
+function setWords(it, t) { it.text = t; delete it.hide; refit(it); draw() }
+function wordRow(it) {
+  const box = el('textarea', { class: 'field one', id: 'w-' + it.id, rows: 2, maxlength: 160, 'aria-label': nameOf(it), onfocus: () => show(it), oninput: () => setWords(it, box.value), onchange: () => commit(true) }); box.value = it.text;
+  const redo = () => { drawPanel(); show(it) }, kind = it.role === 'title' ? 't' : it.role === 'note' ? 's' : 'c', use = t => { setWords(it, it.role === 'time' && /^\d/.test(it.text) ? it.text.split('\n')[0] + '\n' + t : t); commit(true); box.value = it.text; show(it) }, open = ideasFor === it.id;
+  return el('div', { class: 'word' + (it.hide ? ' off' : '') }, el('b', {}, nameOf(it) + (it.hide ? ' (hidden)' : '')), box, wrap(btn('Ideas', () => { ideasFor = open ? null : it.id; redo() }, { on: open }), btn(it.hide ? 'Show' : 'Hide', () => { if (it.hide) delete it.hide; else it.hide = 1; commit(true); redo() }), it.def != null ? btn('Reset', () => { it.text = it.def; it.def0 ? it.hide = 1 : delete it.hide; delete it.man; delete it.free; refit(it); commit(true); redo() }) : null),
+    open ? el('div', { class: 'ideas' }, row(Object.keys(IDEAS).map(m => btn(m, () => { mood = m; store('mood', m); redo() }, { on: m === mood }))), wrap(IDEAS[mood][kind].map(t => btn(t, () => use(t))), [me.place, me.name].filter(Boolean).map(t => btn(t, () => use(t))))) : null);
+}
+const PTABS = {
+  words: () => {
+    const list = doc.items.filter(i => i.type === 'text').sort((a, b) => slideOf(a) - slideOf(b) || a.x - b.x), bare = photosInOrder().map((p, i) => [p, i]).filter(([p]) => !doc.items.some(i => i.cap === p.id) && capSpace(p).room);
+    return [list.length ? null : note('This design has no words yet. Add a caption below, or use Add for a heading.'), ...list.map(wordRow), bare.length ? el('div', { class: 'word' }, el('b', {}, 'Add a caption to a photo'), wrap(bare.map(([p, i]) => btn('Photo ' + (i + 1), () => addCaption(p))), bare.length > 1 ? btn('All photos', () => { bare.forEach(([p]) => addCaption(p, true)); commit() }) : null)) : null, doc.tp ? wrap(btn('Reset whole design', resetAll)) : null];
+  },
+  look: () => {
+    if (!doc.tp?.id) return note('Themes work on designs made from a template. Pick one in Templates.'); const T = doc.tp, dot = c => el('i', { style: 'background:' + c });
+    return [el('b', {}, 'Colours'), el('div', { class: 'themes' }, ['', ...Object.keys(THEMES)].map(k => { const t = THEMES[k], b = btn(k || 'Original', () => { setTheme(k); commit() }, { on: (T.theme || '') === k }); b.prepend(el('span', { class: 'dots' }, (t ? [t.bg, t.block, t.acc] : [T.bg0, T.ink0, ...doc.items.filter(i => i.c0 && i.c0 !== T.ink0).slice(0, 1).map(i => i.c0)]).map(dot))); return b })),
+    el('b', {}, 'Fonts'), wrap(['', ...Object.keys(PAIRS)].map(k => { const b = btn(k || 'Original', () => { setPair(k); commit() }, { on: (T.pair || '') === k }); if (k) { b.style.fontFamily = `"${PAIRS[k].h[0]}"`; b.style.fontSize = k === 'Handmade' ? '22px' : '18px' } return b }))];
+  },
+  extras: () => {
+    const has = Object.keys(GROUPS).filter(g => doc.items.some(i => group(i) === g)), l = photosInOrder(), rings = doc.items.filter(i => group(i) === 'circles' && !i.hide);
+    return [...has.map(g => { const on = isOn(g); return el('div', { class: 'sw-row' }, el('span', {}, GROUPS[g]), el('button', { type: 'button', role: 'switch', class: 'switch', 'aria-checked': String(on), 'aria-label': GROUPS[g], onclick: () => toggleGroup(g, !on) })) }), has.length ? null : note('This design has no decorations.'),
+    ...rings.map((c, i) => { const at = circled(c), go = d => { circleAt(c, l[(at + d + l.length) % l.length]); commit() }; return l.length ? el('div', { class: 'sw-row' }, el('span', {}, `Circle ${i + 1} is on photo ${at + 1}`), btn('', () => go(-1), { i: 'left', c: 'ib', title: 'Circle the previous photo' }), btn('', () => go(1), { i: 'right', c: 'ib', title: 'Circle the next photo' })) : null }),
+    l.length ? wrap(btn('Add a circle', () => { const c = { id: uid(), type: 'shape', kind: 'loop', fill: false, sw: 13, rot: 0, color: '#e0241b', ...(doc.tp?.id ? { c: 'acc', c0: '#e0241b' } : {}) }, s = view.slide(); circleAt(c, l.find(p => slideOf(p) === s) || l[0]); doc.items.push(c); recolor([c]); commit() })) : null];
+  },
+  me: () => {
+    const f = (k, label, ph, max) => { const i = el('input', { class: 'field', id: 'me-' + k, maxlength: max, placeholder: ph, autocomplete: 'off', oninput: () => { me[k] = i.value.trim(); store('me', me) } }); i.value = me[k]; return el('div', { class: 'word' }, el('label', { for: 'me-' + k }, label), i) }, nm = el('input', { class: 'field', id: 'tname', maxlength: 40, autocomplete: 'off' }); nm.value = mine().find(t => t.id === doc.tp?.mine)?.name || 'My ' + (TEMPLATES.find(t => t.id === doc.tp?.id)?.name.toLowerCase() || 'design');
+    return [f('name', 'Name', 'Your name', 40), f('handle', 'Instagram handle', 'yourhandle', 40), f('place', 'Usual place', 'City or region', 40), el('b', {}, 'Favourite colours'), wrap(['', ...Object.keys(THEMES)].map(k => btn(k || 'None', () => { me.theme = k; store('me', me); drawPanel() }, { on: (me.theme || '') === k }))), wrap(btn('Add my details', sign, { c: 'go' }), doc.items.some(i => i.role === 'sign') ? btn('Remove', () => { doc.items = doc.items.filter(i => i.role !== 'sign'); commit() }) : null), note('Your details stay on this phone.'), el('div', { class: 'word' }, el('label', { for: 'tname' }, 'Save this design as my template'), nm), wrap(btn('Save as my template', () => saveMine(nm.value), { off: !doc.items.length }))];
+  },
+};
+PANELS.personal = () => [el('div', { class: 'ptabs', role: 'group' }, Object.entries({ words: 'Words', look: 'Look', extras: 'Extras', me: 'Me' }).map(([k, l]) => btn(l, () => { pTab = k; lastPanel = null; drawPanel() }, { on: pTab === k }))), PTABS[pTab]()].flat();
+
 /* Templates: 12 original layouts as plain data. x,y is the top left corner in strip pixels for a 4:5 strip (1350 high).
    t: p photo, s shape, k tape, x text. Photos fill in list order; very wide frames take the widest photo. */
 const PR = { bw: 28, bb: 84, bc: '#ffffff', sh: 34 }, WH = { bw: 18, bc: '#ffffff', sh: 30 };
 const TEMPLATES = [
-  { id: 'contact', name: 'Contact roll', style: 'Film', n: 4, bg: ['#dedcd6', 'grain'], items: [
-    { t: 's', kind: 'film', x: -54, y: 90, w: 4428, h: 570, color: '#161514' }, { t: 's', kind: 'film', x: 1242, y: 745, w: 3132, h: 500, color: '#161514' },
+  { id: 'contact', ink: '#161514', name: 'Contact roll', style: 'Film', n: 4, bg: ['#dedcd6', 'grain'], items: [
+    { t: 's', kind: 'film', x: -54, y: 90, w: 4428, h: 570, color: '#161514', c: 'film' }, { t: 's', kind: 'film', x: 1242, y: 745, w: 3132, h: 500, color: '#161514', c: 'film' },
     ...[60, 800, 1540, 2280, 3020, 3760].map(x => ({ t: 'p', x, y: 165, w: 700, h: 420 })), ...[1330, 1910, 2490, 3070, 3650].map(x => ({ t: 'p', x, y: 815, w: 540, h: 360 })),
-    { t: 's', kind: 'loop', x: 755, y: 105, w: 790, h: 540, color: '#e0241b', sw: 13 }, { t: 's', kind: 'loop', x: 3030, y: 770, w: 620, h: 450, color: '#e0241b', sw: 12 },
-    { t: 'x', text: 'Weekend,\nroll seven', font: 'Special Elite', size: 118, x: 80, y: 760, w: 1000, color: '#161514', lh: 1.1 }, { t: 'x', text: 'the circled ones are keepers', font: 'Caveat', b: 1, size: 74, x: 84, y: 1080, w: 1000, color: '#c91f17', rot: -2 }] },
-  { id: 'taped', name: 'Taped prints', style: 'Film', n: 4, bg: ['#c59e74', 'fibre'], items: [
+    { t: 's', kind: 'loop', x: 755, y: 105, w: 790, h: 540, color: '#e0241b', c: 'acc', hide: 1, sw: 13 }, { t: 's', kind: 'loop', x: 3030, y: 770, w: 620, h: 450, color: '#e0241b', c: 'acc', hide: 1, sw: 12 },
+    { t: 'x', text: 'Weekend,\nroll seven', font: 'Special Elite', size: 118, x: 80, y: 760, w: 950, mh: 290, role: 'title', c: 'ink', color: '#161514', lh: 1.1 }, { t: 'x', text: 'the circled ones are keepers', font: 'Caveat', b: 1, size: 74, x: 84, y: 1080, w: 950, mh: 150, role: 'note', with: 'circles', hide: 1, c: 'acc', color: '#c91f17', rot: -2 }] },
+  { id: 'taped', ink: '#26221c', name: 'Taped prints', style: 'Film', n: 4, bg: ['#c59e74', 'fibre'], items: [
     { t: 'p', x: 150, y: 250, w: 700, h: 840, rot: -4, ...PR }, { t: 'p', x: 850, y: 90, w: 500, h: 600, rot: 5, ...PR }, { t: 'p', x: 960, y: 770, w: 640, h: 500, rot: -3, ...PR }, { t: 'p', x: 1500, y: 150, w: 740, h: 880, rot: 3, ...PR },
     { t: 'p', x: 2140, y: 690, w: 540, h: 590, rot: -5, ...PR }, { t: 'p', x: 2590, y: 110, w: 780, h: 620, rot: -2, ...PR }, { t: 'p', x: 2800, y: 780, w: 440, h: 490, rot: 4, ...PR }, { t: 'p', x: 3430, y: 240, w: 740, h: 900, rot: 2, ...PR },
-    { t: 'k', x: 370, y: 215, w: 230, h: 64, rot: -9, color: '#f2e6c8' }, { t: 'k', x: 1010, y: 62, w: 190, h: 58, rot: 8, color: '#d8453a', pat: 'stripe' }, { t: 'k', x: 1770, y: 122, w: 230, h: 64, rot: -3, color: '#f2e6c8' }, { t: 'k', x: 2860, y: 78, w: 230, h: 62, rot: 4, color: '#5b8f8a', pat: 'dot' }, { t: 'k', x: 3690, y: 208, w: 240, h: 64, rot: -4, color: '#d8453a', pat: 'stripe' },
-    { t: 'x', text: 'where it started', font: 'Caveat', b: 1, size: 70, x: 230, y: 988, w: 600, al: 'center', color: '#3a2a1c', rot: -4 }, { t: 'x', text: 'one more for the road', font: 'Caveat', b: 1, size: 66, x: 3470, y: 1048, w: 640, al: 'center', color: '#3a2a1c', rot: 2 }] },
-  { id: 'notes', name: 'Field notes', style: 'Film', n: 5, bg: ['#f6f6f2', 'grid'], items: [
-    { t: 's', kind: 'torn', x: -70, y: -60, w: 760, h: 1480, color: '#2f5d50', seed: 3 }, { t: 'x', text: 'Field\nnotes', font: 'Special Elite', size: 176, x: 80, y: 90, w: 700, color: '#f6f6f2', lh: 1 }, { t: 'x', text: 'five days, one backpack', font: 'Caveat', size: 62, x: 84, y: 1200, w: 600, color: '#f6f6f2' },
-    { t: 'p', x: 330, y: 480, w: 1080, h: 680, rot: -2, ...WH }, { t: 'k', x: 780, y: 440, w: 210, h: 62, rot: -7, color: '#f0c95a', pat: 'grid' },
-    { t: 's', kind: 'torn', x: 1500, y: 800, w: 980, h: 440, rot: 2, color: '#f0c95a', seed: 11 }, { t: 'p', x: 1560, y: 90, w: 560, h: 740, rot: 3, ...WH }, { t: 'x', text: 'Day 1. Missed the bus,\nfound a better road.', font: 'Special Elite', size: 40, x: 1590, y: 960, w: 560, color: '#26221c', lh: 1.4, rot: 2 },
-    { t: 'p', x: 2230, y: 110, w: 800, h: 560, rot: -3, ...WH }, { t: 'p', x: 2560, y: 600, w: 960, h: 650, rot: 2, ...WH }, { t: 'k', x: 2940, y: 566, w: 220, h: 62, rot: 6, color: '#d8453a', pat: 'stripe' },
-    { t: 's', kind: 'torn', x: 3640, y: 850, w: 1080, h: 400, rot: -2, color: '#b9cdd6', seed: 23 }, { t: 'p', x: 3620, y: 110, w: 620, h: 790, rot: -2, ...WH }, { t: 'x', text: 'Day 4. Rain all morning.\nNobody minded.', font: 'Special Elite', size: 40, x: 3700, y: 1000, w: 600, color: '#26221c', lh: 1.4, rot: -2 },
-    { t: 'p', x: 4440, y: 200, w: 840, h: 960, rot: 2, ...WH }, { t: 'k', x: 4740, y: 165, w: 230, h: 62, rot: -5, color: '#f0c95a', pat: 'grid' }, { t: 's', kind: 'arrow', x: 2360, y: 1090, w: 250, h: 170, rot: -24, color: '#d8453a', sw: 11 }] },
+    { t: 'k', x: 370, y: 215, w: 230, h: 64, rot: -9, color: '#f2e6c8', c: 'n1' }, { t: 'k', x: 1010, y: 62, w: 190, h: 58, rot: 8, color: '#d8453a', c: 'acc', pat: 'stripe' }, { t: 'k', x: 1770, y: 122, w: 230, h: 64, rot: -3, color: '#f2e6c8', c: 'n1' }, { t: 'k', x: 2860, y: 78, w: 230, h: 62, rot: 4, color: '#5b8f8a', c: 'n2', pat: 'dot' }, { t: 'k', x: 3690, y: 208, w: 240, h: 64, rot: -4, color: '#d8453a', c: 'acc', pat: 'stripe' },
+    { t: 'x', text: 'where it started', font: 'Caveat', b: 1, size: 70, x: 230, y: 988, w: 600, mh: 90, cap: 0, role: 'caption', al: 'center', c: 'dark', color: '#26221c', rot: -4 }, { t: 'x', text: 'one more for the road', font: 'Caveat', b: 1, size: 66, x: 3470, y: 1048, w: 640, mh: 90, cap: 7, role: 'caption', al: 'center', c: 'dark', color: '#26221c', rot: 2 }] },
+  { id: 'notes', ink: '#26221c', name: 'Field notes', style: 'Film', n: 5, bg: ['#f6f6f2', 'grid'], items: [
+    { t: 's', kind: 'torn', x: -70, y: -60, w: 760, h: 1480, color: '#2f5d50', c: 'block', seed: 3 }, { t: 'x', text: 'Field\nnotes', font: 'Special Elite', size: 176, x: 80, y: 90, w: 580, mh: 370, role: 'title', c: 'on', over: 'shapes', color: '#f6f6f2', lh: 1 }, { t: 'x', text: 'five days, one backpack', font: 'Caveat', size: 62, x: 84, y: 1190, w: 560, mh: 110, role: 'note', c: 'on', over: 'shapes', color: '#f6f6f2' },
+    { t: 'p', x: 330, y: 480, w: 1080, h: 680, rot: -2, ...WH }, { t: 'k', x: 780, y: 440, w: 210, h: 62, rot: -7, color: '#f0c95a', c: 'n1', pat: 'grid' },
+    { t: 's', kind: 'torn', x: 1500, y: 800, w: 980, h: 440, rot: 2, color: '#f0c95a', c: 'n1', seed: 11 }, { t: 'p', x: 1560, y: 90, w: 560, h: 740, rot: 3, ...WH }, { t: 'x', text: 'Day 1. Missed the bus,\nfound a better road.', font: 'Special Elite', size: 40, x: 1590, y: 940, w: 520, mh: 230, role: 'note', c: 'dark', over: 'shapes', color: '#26221c', lh: 1.4, rot: 2 },
+    { t: 'p', x: 2230, y: 110, w: 800, h: 560, rot: -3, ...WH }, { t: 'p', x: 2560, y: 600, w: 960, h: 650, rot: 2, ...WH }, { t: 'k', x: 2940, y: 566, w: 220, h: 62, rot: 6, color: '#d8453a', c: 'acc', pat: 'stripe' },
+    { t: 's', kind: 'torn', x: 3640, y: 850, w: 1080, h: 400, rot: -2, color: '#b9cdd6', c: 'n2', seed: 23 }, { t: 'p', x: 3620, y: 110, w: 620, h: 790, rot: -2, ...WH }, { t: 'x', text: 'Day 4. Rain all morning.\nNobody minded.', font: 'Special Elite', size: 40, x: 3700, y: 970, w: 570, mh: 220, role: 'note', c: 'dark', over: 'shapes', color: '#26221c', lh: 1.4, rot: -2 },
+    { t: 'p', x: 4440, y: 200, w: 840, h: 960, rot: 2, ...WH }, { t: 'k', x: 4740, y: 165, w: 230, h: 62, rot: -5, color: '#f0c95a', c: 'n1', pat: 'grid' }, { t: 's', kind: 'arrow', x: 2360, y: 1090, w: 250, h: 170, rot: -24, color: '#d8453a', c: 'acc', sw: 11 }] },
 
-  { id: 'quiet', name: 'Quiet margins', style: 'Grid', n: 3, bg: ['#ffffff', 'none'], items: [
+  { id: 'quiet', ink: '#1c1c1a', name: 'Quiet margins', style: 'Grid', n: 3, bg: ['#ffffff', 'none'], items: [
     { t: 'p', x: 120, y: 170, w: 600, h: 1010 }, { t: 'p', x: 800, y: 170, w: 1160, h: 640 }, { t: 'p', x: 1560, y: 890, w: 400, h: 290 }, { t: 'p', x: 2040, y: 170, w: 440, h: 640 }, { t: 'p', x: 2560, y: 170, w: 560, h: 640 }, { t: 'p', x: 2040, y: 890, w: 1080, h: 290 },
-    { t: 'x', text: 'Autumn,\nmostly outdoors', font: 'DM Sans', size: 46, x: 1140, y: 890, w: 380, color: '#1c1c1a', lh: 1.25 }] },
-  { id: 'mosaic', name: 'Tight mosaic', style: 'Grid', n: 4, bg: ['#141414', 'none'], items: [
+    { t: 'x', text: 'Autumn,\nmostly outdoors', font: 'DM Sans', size: 46, x: 1140, y: 890, w: 380, mh: 280, role: 'note', c: 'ink', color: '#1c1c1a', lh: 1.25 }] },
+  { id: 'mosaic', ink: '#ffffff', name: 'Tight mosaic', style: 'Grid', n: 4, bg: ['#141414', 'none'], items: [
     [0, 0, 640, 820], [0, 840, 640, 510], [660, 0, 840, 560], [660, 580, 840, 770], [1520, 0, 580, 1350], [2120, 0, 880, 760], [2120, 780, 430, 570], [2570, 780, 430, 570], [3020, 0, 540, 480], [3020, 500, 540, 850], [3580, 0, 740, 900], [3580, 920, 740, 430]].map(([x, y, w, h]) => ({ t: 'p', x, y, w, h })) },
-  { id: 'steps', name: 'Stepping stones', style: 'Grid', n: 4, bg: ['#f3c74f', 'none'], items: [
-    ...[720, 1440, 2160, 2880, 3600].map((x, i) => ({ t: 's', kind: 'line', x: x - 438.3, y: 655, w: 876.6, h: 40, rot: i % 2 ? -34.78 : 34.78, color: '#1b1a17', sw: 6 })),
-    ...[360, 1080, 1800, 2520, 3240, 3960].map((x, i) => ({ t: 'p', x: x - 280, y: i % 2 ? 645 : 145, w: 560, h: 560 })), { t: 'x', text: 'Six stops', font: 'Archivo', b: 1, size: 92, x: 80, y: 1150, w: 640, color: '#1b1a17' }] },
+  { id: 'steps', ink: '#1b1a17', name: 'Stepping stones', style: 'Grid', n: 4, bg: ['#f3c74f', 'none'], items: [
+    ...[720, 1440, 2160, 2880, 3600].map((x, i) => ({ t: 's', kind: 'line', x: x - 438.3, y: 655, w: 876.6, h: 40, rot: i % 2 ? -34.78 : 34.78, color: '#1b1a17', c: 'ink', sw: 6 })),
+    ...[360, 1080, 1800, 2520, 3240, 3960].map((x, i) => ({ t: 'p', x: x - 280, y: i % 2 ? 645 : 145, w: 560, h: 560 })), { t: 'x', text: 'Six stops', font: 'Archivo', b: 1, size: 92, x: 80, y: 1150, w: 640, mh: 170, role: 'title', c: 'ink', color: '#1b1a17' }] },
 
-  { id: 'headline', name: 'Running headline', style: 'Editorial', n: 4, bg: ['#2447c9', 'none'], items: [
-    { t: 'p', x: 660, y: 80, w: 800, h: 480 }, { t: 'p', x: 3010, y: 80, w: 700, h: 470 }, { t: 'x', text: 'THE LONG WEEKEND', font: 'Anton', size: 588, x: 60, y: 335, w: 4260, color: '#f6f3ea', lh: 1.15 },
-    { t: 'p', x: 90, y: 940, w: 480, h: 330 }, { t: 'p', x: 1830, y: 880, w: 760, h: 390 }, { t: 'p', x: 3660, y: 910, w: 570, h: 360 }, { t: 'x', text: 'Three days,\nno plans', font: 'DM Sans', b: 1, size: 60, x: 90, y: 90, w: 500, color: '#f6f3ea', lh: 1.15 }] },
-  { id: 'spread', name: 'Magazine spread', style: 'Editorial', n: 4, bg: ['#ffffff', 'none'], items: [
-    { t: 'p', x: 0, y: 0, w: 1480, h: 1350 }, { t: 's', kind: 'rect', x: 1480, y: 0, w: 1220, h: 1350, color: '#20382f' }, { t: 'x', text: 'Slow\nmornings', font: 'Playfair Display', size: 122, x: 1570, y: 140, w: 560, color: '#ffffff', lh: 1.05 },
-    { t: 'x', text: 'We left the phones inside and let the kettle decide when the day began.', font: 'DM Sans', size: 42, x: 1574, y: 480, w: 490, color: '#dbe5df', lh: 1.45 }, { t: 'p', x: 2290, y: 150, w: 750, h: 1050 }, { t: 'p', x: 3120, y: 700, w: 1200, h: 650 },
-    { t: 'x', text: 'The best light lasts about ten minutes.', font: 'Playfair Display', size: 92, x: 3340, y: 150, w: 880, color: '#20382f', lh: 1.15 }] },
-  { id: 'timeline', name: 'Day timeline', style: 'Editorial', n: 5, bg: ['#f1f1ee', 'none'], items: [
-    { t: 's', kind: 'line', x: -20, y: 655, w: 5440, h: 40, color: '#e2571f', sw: 8 }, ...[300, 1420, 2260, 3120, 3980, 4840].map(x => ({ t: 's', kind: 'ellipse', x: x - 22, y: 653, w: 44, h: 44, color: '#e2571f' })),
+  { id: 'headline', ink: '#f6f3ea', bgs: 'block', name: 'Running headline', style: 'Editorial', n: 4, bg: ['#2447c9', 'none'], items: [
+    { t: 'p', x: 660, y: 80, w: 800, h: 480 }, { t: 'p', x: 3010, y: 80, w: 700, h: 470 }, { t: 'x', text: 'THE LONG WEEKEND', font: 'Anton', size: 588, x: 60, y: 335, w: 4200, mh: 900, big: 780, cross: 1, role: 'title', c: 'on', color: '#f6f3ea', lh: 1.15 },
+    { t: 'p', x: 90, y: 940, w: 480, h: 330 }, { t: 'p', x: 1830, y: 880, w: 760, h: 390 }, { t: 'p', x: 3660, y: 910, w: 570, h: 360 }, { t: 'x', text: 'Three days,\nno plans', font: 'DM Sans', b: 1, size: 60, x: 90, y: 90, w: 500, mh: 270, role: 'note', c: 'on', color: '#f6f3ea', lh: 1.15 }] },
+  { id: 'spread', ink: '#20382f', name: 'Magazine spread', style: 'Editorial', n: 4, bg: ['#ffffff', 'none'], items: [
+    { t: 'p', x: 0, y: 0, w: 1480, h: 1350 }, { t: 's', kind: 'rect', x: 1480, y: 0, w: 1220, h: 1350, color: '#20382f', c: 'block' }, { t: 'x', text: 'Slow\nmornings', font: 'Playfair Display', size: 122, x: 1570, y: 140, w: 540, mh: 320, role: 'title', c: 'on', over: 'shapes', color: '#ffffff', lh: 1.05 },
+    { t: 'x', text: 'We left the phones inside and let the kettle decide when the day began.', font: 'DM Sans', size: 42, x: 1574, y: 480, w: 490, mh: 780, role: 'note', c: 'on', over: 'shapes', color: '#dbe5df', lh: 1.45 }, { t: 'p', x: 2290, y: 150, w: 750, h: 1050 }, { t: 'p', x: 3120, y: 700, w: 1200, h: 650 },
+    { t: 'x', text: 'The best light lasts about ten minutes.', font: 'Playfair Display', size: 92, x: 3340, y: 150, w: 880, mh: 480, role: 'note', c: 'ink', color: '#20382f', lh: 1.15 }] },
+  { id: 'timeline', ink: '#1a1a18', name: 'Day timeline', style: 'Editorial', n: 5, bg: ['#f1f1ee', 'none'], items: [
+    { t: 's', kind: 'line', x: -20, y: 655, w: 5440, h: 40, color: '#e2571f', c: 'acc', sw: 8 }, ...[300, 1420, 2260, 3120, 3980, 4840].map(x => ({ t: 's', kind: 'ellipse', x: x - 22, y: 653, w: 44, h: 44, color: '#e2571f', c: 'acc' })),
     { t: 'p', x: 80, y: 770, w: 920, h: 500 }, { t: 'p', x: 1100, y: 90, w: 640, h: 490 }, { t: 'p', x: 1900, y: 770, w: 720, h: 500 }, { t: 'p', x: 2760, y: 90, w: 720, h: 490 }, { t: 'p', x: 3660, y: 770, w: 860, h: 500 }, { t: 'p', x: 4500, y: 90, w: 780, h: 490 },
-    { t: 'x', text: 'One day,\nstart to finish', font: 'Archivo', b: 1, size: 116, x: 80, y: 120, w: 980, color: '#1a1a18', lh: 1.05 },
-    ...[['06:40', 'Up before the alarm', 340, 540], ['09:15', 'Second coffee, first view', 1200, 750], ['12:30', 'Lunch on the wall', 2210, 460], ['15:05', 'Too hot to move', 2780, 750], ['18:20', 'Everyone wanted this spot', 3700, 460], ['21:10', 'Last light', 4540, 750]].map(([a, b, x, y], i) => i ? { t: 'x', text: a + '\n' + b, font: 'DM Sans', size: 44, x, y, w: i === 3 ? 440 : 570, color: '#1a1a18', lh: 1.3 } : { t: 'x', text: a, font: 'DM Sans', size: 44, x: 340, y: 575, w: 300, color: '#1a1a18' })] },
+    { t: 'x', text: 'One day,\nstart to finish', font: 'Archivo', b: 1, size: 116, x: 80, y: 120, w: 960, mh: 400, role: 'title', c: 'ink', color: '#1a1a18', lh: 1.05 },
+    ...[['06:40', 'Up before the alarm', 340, 540], ['09:15', 'Second coffee, first view', 1200, 750], ['12:30', 'Lunch on the wall', 2210, 460], ['15:05', 'Too hot to move', 2780, 750], ['18:20', 'Everyone wanted this spot', 3700, 460], ['21:10', 'Last light', 4540, 750]].map(([a, b, x, y], i) => i ? { t: 'x', text: a + '\n' + b, font: 'DM Sans', size: 44, x, y, w: i === 3 ? 420 : 570, mh: y < 600 ? 185 : 480, role: 'time', c: 'ink', color: '#1a1a18', lh: 1.3 } : { t: 'x', text: a, font: 'DM Sans', size: 44, x: 340, y: 568, w: 660, mh: 76, role: 'time', c: 'ink', color: '#1a1a18' })] },
 
-  { id: 'wide', name: 'One wide shot', style: 'Panorama', n: 3, bg: ['#101010', 'none'], items: [
-    { t: 'p', x: 0, y: 0, w: 3240, h: 1350 }, { t: 'x', text: 'The far side\nof the valley', font: 'Playfair Display', size: 128, x: 84, y: 1000, w: 940, color: '#ffffff', lh: 1.05 }] },
-  { id: 'prints', name: 'Wide with prints', style: 'Panorama', n: 4, bg: ['#ffffff', 'none'], items: [
+  { id: 'wide', ink: '#ffffff', name: 'One wide shot', style: 'Panorama', n: 3, bg: ['#101010', 'none'], items: [
+    { t: 'p', x: 0, y: 0, w: 3240, h: 1350 }, { t: 'x', text: 'The far side\nof the valley', font: 'Playfair Display', size: 128, x: 84, y: 1000, w: 940, mh: 310, role: 'title', c: 'n1', color: '#ffffff', lh: 1.05 }] },
+  { id: 'prints', ink: '#1c1c1a', name: 'Wide with prints', style: 'Panorama', n: 4, bg: ['#ffffff', 'none'], items: [
     { t: 'p', x: 0, y: 0, w: 4320, h: 1350 }, { t: 'p', x: 800, y: 400, w: 540, h: 700, rot: -3, bw: 24, bc: '#ffffff', sh: 55 }, { t: 'p', x: 1880, y: 180, w: 540, h: 660, rot: 2, bw: 24, bc: '#ffffff', sh: 55 }, { t: 'p', x: 2960, y: 460, w: 560, h: 720, rot: -2, bw: 24, bc: '#ffffff', sh: 55 }] },
-  { id: 'horizon', name: 'Split horizon', style: 'Panorama', n: 4, bg: ['#f4f1ea', 'none'], items: [
+  { id: 'horizon', ink: '#22303a', name: 'Split horizon', style: 'Panorama', n: 4, bg: ['#f4f1ea', 'none'], items: [
     { t: 'p', x: 0, y: 0, w: 4320, h: 610 }, { t: 'p', x: 0, y: 740, w: 2700, h: 610 }, { t: 'p', x: 2730, y: 740, w: 1590, h: 610 },
-    { t: 'x', text: 'out by the first train, home by the last', font: 'Caveat', b: 1, size: 72, x: 80, y: 632, w: 1000, color: '#22303a' }, { t: 'x', text: 'same place, twelve hours later', font: 'Caveat', b: 1, size: 72, x: 2240, y: 632, w: 1000, color: '#22303a' }] },
+    { t: 'x', text: 'out by the first train, home by the last', font: 'Caveat', b: 1, size: 72, x: 80, y: 632, w: 950, mh: 100, role: 'note', c: 'ink', color: '#22303a' }, { t: 'x', text: 'same place, twelve hours later', font: 'Caveat', b: 1, size: 72, x: 2240, y: 632, w: 950, mh: 100, role: 'note', c: 'ink', color: '#22303a' }] },
 ];
 const TYPE = { p: 'photo', s: 'shape', k: 'tape', x: 'text' };
 
 /* Turn a template into items for the current ratio. Heights follow the strip; text shrinks only when the strip is shorter. */
 function build(tp, ids, ratio, loop) {
-  const k = HS[ratio] / 1350, items = tp.items.map(s => {
-    const { t, x, y, ...o } = copy(s), it = { id: uid(), type: TYPE[t], rot: 0, ...o };
-    if (it.type === 'text') { it.size *= Math.min(1, k); layout(it); it.y = y * k + it.h / 2; it.x = x + it.w / 2; return it }
+  const k = HS[ratio] / 1350, shots = [], items = tp.items.map((s, ti) => {
+    const { t, x, y, big, ...o } = copy(s), it = { id: uid(), type: TYPE[t], rot: 0, ti, ...o }; if (it.c) it.c0 = it.color; if (it.hide) it.def0 = 1;
+    if (it.type === 'photo') { shots.push(it); if (it.bw) { it.pr = 1; it.bc0 = it.bc } }
+    if (it.type === 'text') {
+      const q = Math.min(1, k); it.f = it.role === 'title' ? 'h' : 'b'; it.def = it.text; it.font0 = it.font; it.bold0 = it.b || 0; it.base = it.base0 = (big || it.size) * q; it.size *= q; layout(it); it.x = x + it.w / 2; it.y = y * k + it.h / 2; it.mh *= k;
+      if (it.cap != null) it.cap = shots[it.cap].id; const top = it.y - it.h / 2; fitText(it); if (!it.cross) it.y = top + it.h / 2; return it;
+    }
     it.x = x + it.w / 2; it.y = (y + it.h / 2) * k;
     if (it.kind === 'line') { const a = it.rot * Math.PI / 180, dx = it.w * Math.cos(a), dy = it.w * Math.sin(a) * k; it.w = Math.hypot(dx, dy); it.rot = Math.atan2(dy, dx) * 180 / Math.PI } else it.h *= k; return it;
   });
   const slots = items.filter(i => i.type === 'photo'), rest = [...ids]; let j = 0;
   for (const s of [...slots].sort((a, b) => b.w / b.h - a.w / a.h)) if (s.w / s.h > 2.2 && rest.length) { let best = 0; rest.forEach((id, i) => { const p = photo(id), q = photo(rest[best]); if (p && q && p.w / p.h > q.w / q.h * 1.02) best = i }); s.src = rest.splice(best, 1)[0] }
   for (const s of slots) if (!s.src) s.src = rest.length ? rest.shift() : loop && ids.length ? ids[j++ % ids.length] : null;
-  return { n: tp.n, ratio, bg: { color: tp.bg[0], tex: tp.bg[1] }, items };
+  return { n: tp.n, ratio, bg: { color: tp.bg[0], tex: tp.bg[1] }, tp: { id: tp.id, theme: '', pair: '', bg0: tp.bg[0], bgs: tp.bgs || 'bg', ink0: tp.ink }, items };
 }
 const samples = () => SAMPLES.map((_, i) => 'sample:' + i), stock = () => doc.photos.length ? doc.photos : samples();
-function applyTemplate(tp) { const had = doc.items.length; Object.assign(doc, build(tp, stock(), doc.ratio)); sel = null; cropping = false; commit(true); view.fit(0); if (had) toast(tp.name + ' applied', 'Undo', () => step(-1)) }
+function applyTemplate(tp) { const had = doc.items.length; Object.assign(doc, build(tp, stock(), doc.ratio)); afterTemplate(tp.name, had) }
 function firstDoc() { const d = newDoc('My first strip'); doc = d; return Object.assign(d, build(TEMPLATES[1], samples(), d.ratio)) }
 
-let styleTab = 'Film'; const TAB = { Film: 'Film and scrapbook', Grid: 'Minimal grid', Editorial: 'Editorial', Panorama: 'Panorama' };
+let styleTab = 'Film'; const TAB = { Mine: 'My templates', Film: 'Film and scrapbook', Grid: 'Minimal grid', Editorial: 'Editorial', Panorama: 'Panorama' };
 PANELS.templates = () => [row(Object.keys(TAB).map(k => btn(TAB[k], () => { styleTab = k; drawPanel(); $('#panel').querySelectorAll('.row')[1].scrollLeft = 0 }, { on: k === styleTab }))),
-row(TEMPLATES.filter(t => t.style === styleTab).map(t => { const n = t.items.filter(i => i.t === 'p').length, c = strip(build(t, stock(), doc.ratio, true), 88 / H() * Math.min(2, dpr)); c.style.height = '88px'; return el('button', { type: 'button', class: 'tp', onclick: () => applyTemplate(t) }, c, el('b', {}, t.name), el('small', {}, `${t.n} slides, ${n} photo${n > 1 ? 's' : ''}`)) }))];
+styleTab === 'Mine' ? myCards() : row(TEMPLATES.filter(t => t.style === styleTab).map(t => card(build(t, stock(), doc.ratio, true), t, () => applyTemplate(t))))];
+function card(d, t, use) { const n = d.items.filter(i => i.type === 'photo').length, c = strip(d, 88 / HS[d.ratio] * Math.min(2, dpr)); c.style.height = '88px'; return el('button', { type: 'button', class: 'tp', onclick: use }, c, el('b', {}, t.name), el('small', {}, `${t.n} slides, ${n} photo${n === 1 ? '' : 's'}`)) }
+function myCards() { const l = mine(); return l.length ? row(l.map(t => { const b = btn('Delete', () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Really delete?' } else { store('mine', mine().filter(q => q.id !== t.id)); drawPanel() } }); return el('div', {}, card(freshMine(t, stock(), true), t, () => useMine(t)), b) })) : note('Nothing saved yet. Open Personalize, then Me, to save your own version of a design.') }
 TOOLS.main.unshift(['templates', 'Templates']);
 
 /* Colour: four adjustments and six filters, computed on pixels so the editor and the export use the same maths. */
@@ -2845,11 +2989,11 @@ PANELS.add = () => [wrap(btn('Heading', () => put({ type: 'text', text: 'Your he
 row(Object.keys(SHAPES).map(k => { const c = canvas(88, 88), g = c.getContext('2d'), d = shapeDef(k), s = 60 / Math.max(d.w, d.h); g.translate(44, 44); g.scale(s, s); DRAW.shape(g, { kind: k, color: '#8a8a84', ...d, ...(k === 'film' ? { w: 560, h: 420 } : {}), color: d.color || '#8a8a84', sw: d.sw ? 4 / s : 0 }, { z: 1 }); return el('button', { type: 'button', class: 'ph shp', 'aria-label': SHAPES[k], title: SHAPES[k], onclick: () => put({ type: 'shape', kind: k, fill: true, color: INK, ...d }) }, c) }), Object.entries({ plain: '#f2e6c8', stripe: '#d8453a', dot: '#5b8f8a', grid: '#f0c95a' }).map(([p, color]) => { const c = canvas(88, 88), g = c.getContext('2d'); g.translate(44, 44); g.rotate(-.35); DRAW.tape(g, { w: 74, h: 28, color, pat: p }); return el('button', { type: 'button', class: 'ph shp', 'aria-label': `Tape, ${p}`, title: `Tape, ${p}`, onclick: () => put({ type: 'tape', w: 260, h: 70, rot: -6, color, pat: p }) }, c) }))];
 PANELS.paper = () => [swatches(doc.bg.color, v => doc.bg.color = v), row(Object.keys(TEX).map(k => { const c = canvas(108, 108), g = c.getContext('2d'); g.fillStyle = doc.bg.color; g.fillRect(0, 0, 108, 108); if (k !== 'none') { g.scale(.6, .6); g.fillStyle = g.createPattern(texture(k), 'repeat'); g.fillRect(0, 0, 180, 180) } return el('button', { type: 'button', class: 'fl', 'aria-pressed': String(doc.bg.tex === k), onclick: () => { doc.bg.tex = k; commit() } }, c, el('span', {}, TEX[k])) }))];
 PANELS.frame = it => [slider('Border', 0, 90, it.bw || 0, v => it.bw = v), slider('Corners', 0, 100, (it.rad || 0) / Math.min(it.w, it.h) * 200, v => it.rad = v / 200 * Math.min(it.w, it.h)), slider('Shadow', 0, 100, it.sh || 0, v => it.sh = v), wrap(btn('Instant print', () => { if (it.bb) it.bb = 0; else { it.bw = it.bw || 28; it.bb = it.h * .1 } commit() }, { on: !!it.bb }), btn('Use on all photos', () => { const { bw, sh, bc } = it, bb = (it.bb || 0) / it.h, r = (it.rad || 0) / Math.min(it.w, it.h); everyPhoto(i => { i.bw = bw; i.sh = sh; i.bc = bc; i.bb = bb * i.h; i.rad = r * Math.min(i.w, i.h) }) })), it.bw ? swatches(it.bc || '#ffffff', v => it.bc = v) : null];
-PANELS.edit = it => { const t = el('textarea', { class: 'field', id: 'txt', 'aria-label': 'Text', oninput: () => { const top = it.y - it.h / 2; it.text = t.value; layout(it); if (!it.rot) it.y = top + it.h / 2; draw() }, onchange: () => commit(true) }); t.value = it.text; return [t, aligns(it)] };
+PANELS.edit = it => { const t = el('textarea', { class: 'field', id: 'txt', 'aria-label': 'Text', oninput: () => { const top = it.y - it.h / 2; it.text = t.value; if (it.mh && !it.man) refit(it); else { layout(it); if (!it.rot) it.y = top + it.h / 2 } draw() }, onchange: () => commit(true) }); t.value = it.text; return [t, aligns(it)] };
 const aligns = it => wrap(['left', 'center', 'right'].map(a => btn({ left: 'Left', center: 'Centre', right: 'Right' }[a], () => { it.al = a; commit() }, { on: (it.al || 'left') === a })));
-PANELS.font = it => [row(Object.keys(FONTS).map(f => { const b = btn(f.split(' ')[0] === 'DM' ? 'DM Sans' : f.replace(' Display', ''), () => { it.font = f; layout(it); commit() }, { on: it.font === f }); b.style.fontFamily = `"${f}"`; b.style.fontSize = '20px'; return b })), wrap(btn('Bold', () => { it.b = it.b ? 0 : 1; commit() }, { on: !!it.b && FONTS[it.font].length > 1, off: FONTS[it.font].length < 2 }), btn('Box behind text', () => { it.box = it.box ? null : lum(it.color) > .5 ? INK : '#ffffff'; commit() }, { on: !!it.box }))];
+PANELS.font = it => [row(Object.keys(FONTS).map(f => { const b = btn(f.split(' ')[0] === 'DM' ? 'DM Sans' : f.replace(' Display', ''), () => { it.font = f; it.mh && !it.man ? refit(it) : layout(it); commit() }, { on: it.font === f }); b.style.fontFamily = `"${f}"`; b.style.fontSize = '20px'; return b })), wrap(btn('Bold', () => { it.b = it.b ? 0 : 1; commit() }, { on: !!it.b && FONTS[it.font].length > 1, off: FONTS[it.font].length < 2 }), btn('Box behind text', () => { it.box = it.box ? null : lum(it.color) > .5 ? INK : '#ffffff'; commit() }, { on: !!it.box }))];
 const lum = c => { const n = parseInt(c.slice(1), 16); return (.2126 * (n >> 16) + .7152 * (n >> 8 & 255) + .0722 * (n & 255)) / 255 };
-PANELS.style = it => it.type === 'text' ? [slider('Size', 20, 900, it.size, v => it.size = v), slider('Line height', 80, 200, (it.lh || 1.15) * 100, v => it.lh = v / 100, { f: v => (v / 100).toFixed(2) }), slider('Width', 100, Math.max(1080, Math.min(doc.n * SW, 4320)), it.w, v => { const l = it.x - it.w / 2; it.w = v; if ((it.al || 'left') === 'left' && !it.rot) it.x = l + v / 2 }), aligns(it)]
+PANELS.style = it => it.type === 'text' ? [slider('Size', 20, 900, it.size, v => { it.size = v; if (it.mh) it.man = 1; if (it.cap) it.free = 1 }), slider('Line height', 80, 200, (it.lh || 1.15) * 100, v => it.lh = v / 100, { f: v => (v / 100).toFixed(2) }), slider('Width', 100, Math.max(1080, Math.min(doc.n * SW, 4320)), it.w, v => { const l = it.x - it.w / 2; it.w = v; if (it.mh) it.man = 1; if (it.cap) it.free = 1; if ((it.al || 'left') === 'left' && !it.rot) it.x = l + v / 2 }), aligns(it)]
   : it.type === 'tape' ? wrap(['plain', 'stripe', 'dot', 'grid'].map(p => btn({ plain: 'Plain', stripe: 'Stripes', dot: 'Dots', grid: 'Grid' }[p], () => { it.pat = p; commit() }, { on: (it.pat || 'plain') === p })))
     : [/line|arrow|loop|torn|film/.test(it.kind) ? null : wrap(btn('Filled', () => { it.fill = true; commit() }, { on: it.fill !== false }), btn('Outline', () => { it.fill = false; it.sw = it.sw || 10; commit() }, { on: it.fill === false })), it.fill === false ? slider('Thickness', 2, 80, it.sw || 10, v => it.sw = v) : null, it.kind === 'rect' ? slider('Corners', 0, 100, (it.rad || 0) / Math.min(it.w, it.h) * 200, v => it.rad = v / 200 * Math.min(it.w, it.h)) : null, it.kind === 'torn' ? wrap(btn('Tear again', () => { it.seed = Math.random() * 1e6 | 0; commit(true) })) : null, it.kind === 'film' ? note('Drag the ends to make the film longer.') : null];
 PANELS.color = it => [swatches(it.color, v => it.color = v), it.box ? el('div', { class: 'note' }, 'Box colour') : null, it.box ? swatches(it.box, v => it.box = v) : null];
