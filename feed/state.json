@@ -49,6 +49,640 @@
   "first_seen": "2026-12-30T11:57:53+00:00",
   "pick": true
  },
+ "doi:10.1175/aies-d-26-0026.1": {
+  "key": "doi:10.1175/aies-d-26-0026.1",
+  "title": "Training and Initialization Experiments with a Univariate Neural Network Atmospheric Cloud Prediction Model",
+  "summary": "A simple set of convolutional U-Net models was trained to predict atmospheric cloud fraction over portions of North and South America out to 24 hours. The models are meteorologically univariate in that meteorological predictors were derived from the cloud fraction predictand variable and its statistical moments. Trained with 26-years (1996–2022) of cloud fraction imagery from the European Center for Medium Range Forecasting Fifth Generation Reanalysis (ECMWF ERA5) dataset, the models learn strictly by pattern recognition. Using this construct, experiments were conducted to investigate how training strategy influences forecast accuracy. Clouds are highly diurnal, suggesting possible tradeoffs between generalized models trained with more data and specific models trained with diurnally sorted samples. Diurnally specific models performed better despite being trained with considerably less data. Generalized models produced more consistent temporal forecasts but tended to be blurrier. Although generalized model mean squared error (MSE) scores were lower, pattern-based verification indicated similar or slightly worse performance. Adding time of day and day of year as meta predictors did not improve scores, suggesting that effective inclusion may require more sophisticated embedding and architecture. To explore the learning process, the U-Net was initialized with satellite retrievals instead of ERA5. Shocked by the unfamiliar data, the set of models non-meteorologically redistributed clouds within the first few hours to align the satellite-based cloud fraction distribution towards the original ERA5-trained model. This behavior suggests the U-Net may prioritize bulk statistical properties of the training data during the learning process.",
+  "link": "https://doi.org/10.1175/aies-d-26-0026.1",
+  "authors": "Jason Nachamkin, Matthew Fernandez, Jacob Gull, Adam Bienkowski, Evan Krell",
+  "source": "Artificial Intelligence for the Earth Systems",
+  "published": "2026-12-9",
+  "kind": "paper",
+  "boosts": [],
+  "topics": [
+   "Deep Learning",
+   "Climate Modelling"
+  ],
+  "watch": [],
+  "sim": 0.4048,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 33,
+  "first_seen": "2026-12-30T14:53:27+00:00",
+  "pick": true
+ },
+ "arxiv:2612.11057": {
+  "key": "arxiv:2612.11057",
+  "title": "DaYu-3DCloudRet: Retrieval of 3D Cloud Properties From Dual-Geostationary Satellite Observations Using a Conditional Diffusion Model",
+  "summary": "3D cloud properties underpin efforts to characterize cloud-radiation interactions and understand weather systems. Active satellite sensors provide cloud vertical structure but have limited coverage, whereas passive geostationary sensors offer broader coverage but limited profiling capability. Obtaining spatiotemporally continuous 3D cloud properties therefore remains challenging. Here, we develop a conditional diffusion model (DaYu-3DCloudRet) for retrieving 3D cloud properties using dual-geostationary observations from the Advanced Geostationary Radiation Imager (AGRI) aboard Fengyun-4B (FY-4B) and the Advanced Himawari Imager (AHI) aboard Himawari-8/9, together with ERA5 reanalysis fields. Trained using the EarthCARE cloud product as a reference, the model learns the relationship between multi-angle radiances and cloud vertical structure. It retrieves cloud phase (CLP) and cloud effective radius (CER) from 0 to 16 km altitude at horizontal and vertical grid spacings of 4 km and 200 m, respectively. Evaluation against independent EarthCARE profiles shows that DaYu-3DCloudRet achieves an overall CLP classification accuracy of 87.35% and an F1-score of 0.78, with a CER mean absolute error of 23.06 $μ$m. The corresponding mean absolute errors for cloud-top and cloud-base heights are 1.12 and 1.32 km, respectively. Ablation experiments demonstrate that combining observations from both geostationary satellites improves cloud-height estimates over single-satellite configurations. Permutation feature importance reveals that shortwave-infrared channels dominate CER retrieval, with substantial contributions from visible and thermal-infrared channels, while visible, shortwave-infrared, water-vapor, and thermal-infrared channels jointly contribute to CLP classification. The resulting 3D cloud properties support studies of cloud-radiation interactions and monitoring of weather system evolution.",
+  "link": "https://arxiv.org/abs/2612.11057",
+  "authors": "Haixia Xiao, Feng Zhang",
+  "source": "arXiv",
+  "published": "2026-12-07",
+  "kind": "paper",
+  "boosts": [
+   "diffusion model"
+  ],
+  "topics": [
+   "Deep Learning",
+   "Climate Modelling"
+  ],
+  "watch": [],
+  "sim": 0.3849,
+  "why": {
+   "title": "Probabilistic hydrology with generative models",
+   "src": "your interests"
+  },
+  "score": 32,
+  "first_seen": "2026-12-30T14:53:27+00:00",
+  "pick": true
+ },
+ "arxiv:2610.20519": {
+  "key": "arxiv:2610.20519",
+  "title": "Probabilistic AI models outperform numerical weather prediction models on record breaking heat extremes",
+  "summary": "AI weather prediction (AIWP) models have emerged as a key complement to physics-based numerical weather prediction (NWP) models, and now often outperform them on aggregate skill. Yet, several studies report that physics-based models still forecast extreme events better, in particular record-breaking extremes, based on the evaluation of deterministic forecasts. Here we evaluate heat extreme forecasts from probabilistic AIWP models over global land and show that they clearly outperform the ECMWF IFS ensemble, both raw and post-processed, including for record-breaking events, in all regions and at all lead times considered. AIWP models better forecast the occurrence and intensity of extremes, are better calibrated in the tail and miss fewer records. Station observations confirm these results. We argue that many reported AIWP limitations stem from unsuitable verification choices, specifically comparing deterministic forecasts that target different quantities. Instead, a fair evaluation of extremes necessitates probabilistic verification.",
+  "link": "https://arxiv.org/abs/2610.20519",
+  "authors": "Jakob Benjamin Wessel, Fiona Spuler, Christopher A. T. Ferro, Marlene Kretschmer, Sebastian Sippel",
+  "source": "arXiv",
+  "published": "2026-10-14",
+  "kind": "paper",
+  "boosts": [
+   "extreme"
+  ],
+  "topics": [
+   "Weather and S2S Forecasting"
+  ],
+  "watch": [],
+  "sim": 0.4195,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 32,
+  "first_seen": "2026-12-30T14:53:27+00:00",
+  "pick": true
+ },
+ "doi:10.1175/waf-d-25-0250.1": {
+  "key": "doi:10.1175/waf-d-25-0250.1",
+  "title": "Investigating the Use of Geostationary Satellites to Identify Thunderstorm Initiation with the LightningCast and ThunderCast Machine Learning Models",
+  "summary": "Satellite spectral bands have been used to identify patterns associated with thunderstorms such as strong updrafts, deep vertical development, cloud-top cooling, and cloud particle phase. Because of this, satellite data are incorporated into forecasting applications for identification of initiating thunderstorms including the Day Cloud Phase Distinction (DCPD) and Nighttime Microphysics (NtMicro) false-color red–green–blue (RGB) composite imagery and machine learning models for short-term forecasting (nowcasting) of thunderstorms and their hazards. However, initiating lightning-producing and nonlightning-producing convective storms can appear similar in satellite imagery, making it difficult to determine which developing storms will become mature thunderstorms. As a consequence, nowcasting models relying solely on satellite imagery, such as LightningCast and ThunderCast, can be imprecise when used to nowcast at local scales. To further verify this and examine the conditions under which nonlightning-producing convective storms appear similar to developing thunderstorms in satellite imagery, four case studies are presented with LightningCast’s and ThunderCast’s predictions. Each case study contained at least one nonlightning-producing convective storm with RGB signatures consistent with cloud-top glaciation. Overall, the case studies demonstrate that nonlightning-producing convective storms, appearing similar to developing thunderstorms in satellite imagery, are not limited by latitude and can form in an assortment of meteorological environments including near a sea breeze, in high humidity, and in an environment with key meteorological ingredients for severe weather. While geostationary meteorological satellites provide critical qualitative and quantitative insights for convective weather analysis and nowcasting, these results illustrate their limitations when distinguishing locally between nonlightning-producing and lightning-producing storms. Significance Statement Forecasters and machine learning convective initiation models rely on satellite imagery to identify clouds likely to initiate into a thunderstorm. However, through the presentation of case studies, this paper demonstrates that developing convective storms without lightning can appear similar to those with lightning from a satellite perspective in a variety of environments, which impacts qualitative (human expert analysis) and quantitative (machine learning) applications for nowcasting thunderstorm development. This motivates the need for additional research to identify why some developing storms do not produce lightning and whether the causes can be identified with remote sensing.",
+  "link": "https://doi.org/10.1175/waf-d-25-0250.1",
+  "authors": "Stephanie M. Ortland, Michael J. Pavolonis, Lena Heuscher",
+  "source": "Weather and Forecasting",
+  "published": "2026-12",
+  "kind": "paper",
+  "boosts": [],
+  "topics": [
+   "Deep Learning",
+   "Weather and S2S Forecasting"
+  ],
+  "watch": [],
+  "sim": 0.4035,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 32,
+  "first_seen": "2026-12-30T14:53:27+00:00",
+  "pick": true
+ },
+ "arxiv:2611.38793": {
+  "key": "arxiv:2611.38793",
+  "title": "Training-free hydrostatic adjustment and limiters allow stable multi-year rollouts of AI weather models",
+  "summary": "Artificial intelligence (AI) weather models now match or exceed state-of-the-art numerical weather prediction at medium range. Rolling these models out over months or years would extend their use to subseasonal-to-seasonal and climate prediction, but several become unstable during long rollouts. Here we show that in FourCastNet 3 (FCN3) hydrostatic imbalance among the model's own predicted variables, largest in the tropical lower stratosphere, precedes rollout failure. We use this information to activate HADRIAN, a training-free physical corrector that leaves the model weights and its medium-range forecasts unchanged. HADRIAN passes predictions through untouched until the hydrostatic residual exceeds a fixed threshold, then restores hydrostatic balance and applies targeted corrections to the tropical stratospheric wind and near-surface temperature before each state is fed back. All 40 corrected FCN3 members initialized in 2021 and 2023 remain stable for two years, whereas all 40 of their uncorrected controls fail before the end of the second year. Over the two years, the corrected rollouts are on average 0.14K (2021 initializations) and 0.44K (2023 initializations) colder than ERA5 in global-mean 2-m temperature and retain 93--97% of its storm-track variance. In preliminary adaptations to five other models, each tested in a single rollout with targeted corrections matched to it, HADRIAN restores polar temperature cycles in GraphCast and, for about 20 months, in GenCast, reduces the cold biases of Aurora and suppresses the late Antarctic warming of AIFS, but does not stabilize FuXi. In released AI weather models, long-rollout failures that originate in hydrostatic imbalance can thus be anticipated from the models' own predictions and contained at inference time.",
+  "link": "https://arxiv.org/abs/2611.38793",
+  "authors": "Xin Wang, Zinuo Zhang, Juntao Yang, Zhuoyuan Li, Yuxuan Yang, Chenyu Dong, Jeff Adie, Simon See",
+  "source": "arXiv",
+  "published": "2026-11-28",
+  "kind": "paper",
+  "boosts": [],
+  "topics": [
+   "Deep Learning",
+   "Weather and S2S Forecasting"
+  ],
+  "watch": [],
+  "sim": 0.4169,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 31,
+  "first_seen": "2026-12-30T14:53:27+00:00",
+  "pick": true
+ },
+ "arxiv:2611.38495": {
+  "key": "arxiv:2611.38495",
+  "title": "Benchmarking AIMIP models over the satellite era: Reproducing the training record does not imply physical consistency",
+  "summary": "AI-based weather and climate models (AIWCMs) from the AI Model Intercomparison Project (AIMIP), capable of stable decadal emulation, are evaluated against 1981-2014 temperature and circulation trends in ERA5 and physics-based simulations, and over their 2015-2024 testing period. The best AIWCMs capture land warming and the vertical structure of tropical warming comparably to physics-based models, while others produce little warming. This results in an AIWCM intermodel spread in thermodynamic trends 2-6 times that of physics-based models. AIWCMs reproduce the patterns of observed circulation trends, including the poleward shift of the austral summer jet, a European summer wave train trend, and the Matsuno-Gill response to tropical Pacific sea surface temperatures (SSTs), with comparable spread to physics-based models. Most AIWCMs shift the jet poleward consistently with their upper-level subtropical warming, as in reanalysis, though some do so without the accompanying temperature-gradient trend. However, they systematically underestimate the magnitudes of regional circulation trends, even with these trends present in their training data. Because ERA5 contains the full forced response, agreement with observed trends does not by itself imply physical consistency. Most AIWCMs cool the lower stratosphere despite lacking the forcing inputs that cause it. Only cBottle-1-3 reproduces the quasi-biennial oscillation, and only during its training period. A CO2-ablation test shows that ACE2-ERA5 reproduces the thermodynamic and jet trends shown here through CO2, whereas physics-based models primarily attribute them to SSTs. Reproducing the training record is therefore necessary but not sufficient for trusting AIWCMs outside it.",
+  "link": "https://arxiv.org/abs/2611.38495",
+  "authors": "Ian Baxter, Katharine Rucker, Bingrui Wu, Pedram Hassanzadeh, Tiffany Shaw",
+  "source": "arXiv",
+  "published": "2026-11-28",
+  "kind": "paper",
+  "boosts": [],
+  "topics": [
+   "Deep Learning",
+   "Climate Modelling"
+  ],
+  "watch": [],
+  "sim": 0.416,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 31,
+  "first_seen": "2026-12-30T14:53:27+00:00",
+  "pick": true
+ },
+ "arxiv:2608.00352": {
+  "key": "arxiv:2608.00352",
+  "title": "A Machine-Learning-Based Global Thermospheric Density Forecasting Model",
+  "summary": "Thermospheric mass density governs aerodynamic drag in low Earth orbit and is a primary source of uncertainty in orbit prediction and conjunction assessment, particularly during geomagnetic disturbances. We present AETHER-P3 (Accelerometer-driven Estimation of THERmospheric density-A Physics-Informed Probabilistic Prediction Platform), a machine-learning-based global thermospheric density forecasting model that provides multi-step forecasts up to 6 hr ahead using a 3-hr input window, with predictive uncertainty estimates. AETHER-P3 formulates thermospheric density forecasting as a sequence-to-sequence regression task conditioned on recent space weather evolution and a user-specified sequence of future times and locations. To enhance physical consistency and generalization, AETHER-P3 incorporates JB2008 and NRLMSISE-00 density estimates evaluated at future locations, along with solar, geomagnetic, and solar-wind drivers. The network employs dual recurrent encoders and an evidential Normal-Gamma output head to jointly estimate forecast mean and uncertainty. The model is evaluated using independent satellite test cases spanning quiet, moderate, and extreme geomagnetic conditions. During quiet periods, AETHER-P3 achieves high forecast skill (R=0.95). Under moderate activity, strong skill is retained (R=0.93), with reduced physical-domain errors than empirical baseline models. During extreme storm conditions, deterministic forecast skill degrades as expected yet remains robust (R=0.89-0.90). Predictive uncertainty remains well calibrated across all regimes. These results establish AETHER-P3 as a practical, low-latency, uncertainty-aware capability for thermospheric density forecasting that supports orbit prediction, drag-risk assessment, and operational decision-making over its validated altitude range of approximately 300-520 km, with highest confidence in the data-rich 400-520 km region.",
+  "link": "https://arxiv.org/abs/2608.00352",
+  "authors": "Ruochen Wang, Xiaoli Bai",
+  "source": "arXiv",
+  "published": "2026-07-31",
+  "kind": "paper",
+  "boosts": [
+   "extreme",
+   "uncertainty"
+  ],
+  "topics": [
+   "Deep Learning",
+   "Weather and S2S Forecasting"
+  ],
+  "watch": [],
+  "sim": 0.3641,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 31,
+  "first_seen": "2026-12-30T14:53:27+00:00",
+  "pick": true
+ },
+ "arxiv:2606.03572": {
+  "key": "arxiv:2606.03572",
+  "title": "GeoVolDiff: Taming 3D Geological Volumes with Latent Diffusion",
+  "summary": "Deep learning has become a prevailing paradigm across a wide range of geophysical applications. Yet most existing studies concentrate on methodological refinements -- novel network architectures, physics-informed constraints, or taskspecific loss functions -- while paying comparatively little attention to a more fundamental challenge of any data-driven approach: the availability and representativeness of high-quality training data. This limitation is especially pronounced in geophysics. Unlike computer vision, which benefits from large-scale, well-curated benchmarks such as ImageNet, comparably abundant and reliably labelled geophysical data are prohibitively expensive to acquire and, in most field settings, lack accessible ground-truth supervision. To alleviate this data deficiency, we propose GeoVolDiff, a generative framework for three-dimensional geological volumes. It comprises three coupled stages: (i) constructing a foundational training corpus through physics-based forward simulation; (ii) training a Latent Diffusion Model (LDM) to capture the statistical distribution of 3D geological structures; and (iii) synthesizing diverse, structurally plausible volumes at scale for downstream geophysical tasks. We examine the utility of the synthesized data on a representative downstream task, seismic impedance inversion. Without incorporating any additional physical or geological prior, inversion networks pre-trained exclusively on synthesized data attain competitive performance on both synthetic and field datasets, indicating that data synthesised by the generative model can serve as an effective surrogate for costly field-acquired labels.",
+  "link": "https://arxiv.org/abs/2606.03572",
+  "authors": "Qi Pang, Hongling Chen, Jinghuai Gao",
+  "source": "arXiv",
+  "published": "2026-06-02",
+  "kind": "paper",
+  "boosts": [
+   "diffusion model"
+  ],
+  "topics": [
+   "Deep Learning"
+  ],
+  "watch": [],
+  "sim": 0.4326,
+  "why": {
+   "title": "Probabilistic hydrology with generative models",
+   "src": "your interests"
+  },
+  "score": 31,
+  "first_seen": "2026-12-30T14:53:27+00:00",
+  "pick": true
+ },
+ "arxiv:2603.05560": {
+  "key": "arxiv:2603.05560",
+  "title": "Towards Efficient and Stable Ocean State Forecasting: A Continuous-Time Koopman Approach",
+  "summary": "We investigate the Continuous-Time Koopman Autoencoder (CT-KAE) as a lightweight surrogate model for long-horizon ocean state forecasting in a two-layer quasi-geostrophic (QG) system. By projecting nonlinear dynamics into a latent space governed by a linear ordinary differential equation, the model enforces structured and interpretable temporal evolution while enabling temporally resolution-invariant forecasting via a matrix exponential formulation. Across 2083-day rollouts, CT-KAE exhibits bounded error growth and stable large-scale statistics, in contrast to autoregressive Transformer baselines which exhibit gradual error amplification and energy drift over long rollouts. While fine-scale turbulent structures are partially dissipated, bulk energy spectra, enstrophy evolution, and autocorrelation structure remain consistent over long horizons. The model achieves orders-of-magnitude faster inference compared to the numerical solver, suggesting that continuous-time Koopman surrogates offer a promising backbone for efficient and stable physical-machine learning climate models.",
+  "link": "https://arxiv.org/abs/2603.05560",
+  "authors": "Rares Grozavescu, Pengyu Zhang, Mark Girolami, Etienne Meunier",
+  "source": "arXiv",
+  "published": "2026-03-05",
+  "kind": "paper",
+  "boosts": [],
+  "topics": [
+   "Deep Learning",
+   "Climate Modelling"
+  ],
+  "watch": [],
+  "sim": 0.4149,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 31,
+  "first_seen": "2026-12-30T14:53:27+00:00",
+  "pick": false
+ },
+ "doi:10.1175/aies-d-25-0127.1": {
+  "key": "doi:10.1175/aies-d-25-0127.1",
+  "title": "Wildfire Occurrence Prediction for CONUS Using the UNet3+ Deep Learning Model and Weather Data",
+  "summary": "This research extends our previous work by evaluating whether weather variables alone, rather than a combination of weather and fire-danger inputs, can improve machine-learning predictions of wildfire occurrence across the contiguous United States (CONUS) at lead times of 0–10 days. Wildfires increasingly threaten life, property, and infrastructure, heightening interest in improved short-range prediction from public, policymakers, and insurers. The overarching goal is to develop a fire-occurrence probability (FOP) model that predicts the likelihood of fire ignition regardless of fire size, geographic region, season, or cause. We employ the U-Net 3+ architecture, a deep-learning model originally developed for medical imaging and well suited to semantic-segmentation tasks. Its full-scale skip connections and encoder–decoder structure enable the model to capture fine-scale spatial patterns while retaining broader contextual information, supporting the prediction of spatially distributed fire-occurrence patterns. To evaluate spatial prediction skill, we pair U-Net 3+ with the Fractions Skill Score (FSS), a neighborhood-based metric that assesses the model’s ability to predict both fire locations and surrounding areas. The model is trained using analyzed and forecast weather predictors alongside wildfire-occurrence labels. Weather inputs are derived from NOAA’s Global Ensemble Forecast System (GEFS) Reforecast dataset, a daily, five-member ensemble numerical weather prediction system, while fire labels are drawn from the U.S. Forest Service’s Fire Program Analysis Fire-Occurrence Database (FPA-FOD), which provides spatially explicit wildfire records compiled from federal, state, and local sources. Together, this framework allows us to evaluate the extent to which weather information alone can predict the probability of fire occurrence across space and time.",
+  "link": "https://doi.org/10.1175/aies-d-25-0127.1",
+  "authors": "Bethany L. Earnest, Amy McGovern, Christopher Karstens",
+  "source": "Artificial Intelligence for the Earth Systems",
+  "published": "2026-12-2",
+  "kind": "paper",
+  "boosts": [],
+  "topics": [
+   "Deep Learning",
+   "Weather and S2S Forecasting"
+  ],
+  "watch": [],
+  "sim": 0.3978,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 31,
+  "first_seen": "2026-12-30T14:53:27+00:00",
+  "pick": false
+ },
+ "arxiv:2612.00839": {
+  "key": "arxiv:2612.00839",
+  "title": "Quantum-Enhanced RainNet: A Hybrid Quantum-Classical Framework for Pixel-Level Segmentation of Hourly Heavy-Rainfall Events",
+  "summary": "Accurate nowcasting of heavy rainfall remains difficult because convective extremes evolve abruptly, are highly non-stationary, and occupy only a small fraction of radar pixels. Existing deep learning models frequently generate over-smoothed predictions and excessive false alarms, especially at high rainfall thresholds. We propose Quantum Enhanced RainNet (QERainNet), a hybrid quantum-classical framework for pixel-level segmentation of hourly heavy rainfall events from radar sequences. Built on an EfficientNet-B4 encoder and a RainNet-style decoder, the framework introduces parameterized quantum circuits as lightweight feature-modulation operators. A quantum squeeze-and-excitation (QuantumSE) module is inserted into the encoder to recalibrate channel responses and strengthen convective-core-sensitive features, while a quantum bridge (QuantumBridge) module is placed at the bottleneck to enhance the separability of rare heavy rainfall patterns in high-level semantic space. Experiments on reprocessed radar precipitation data from the German Weather Service show that the proposed framework outperforms recurrent and transformer-based baselines across all evaluated thresholds. At the most challenging 1-hour accumulation threshold of 20 mm, QERainNet improves the Critical Success Index from 0.0567 to 0.0922 and reduces the False Alarm Ratio from 0.9368 to 0.8863 relative to Earthformer, indicating a better detection--false-alarm trade-off. Ablation results show that the two quantum modules play complementary roles in suppressing background-induced false alarms and enhancing event-sensitive semantics. End-to-end inference on the Tianyan-176 superconducting quantum computer system provides preliminary evidence that the proposed modulation mechanism can be executed on noisy intermediate-scale quantum hardware with nearly the same verification performance as in simulation.",
+  "link": "https://arxiv.org/abs/2612.00839",
+  "authors": "Zhaowei Li, Yixiong Chen, Yin Tao, Tianqi Zong, Jianjian Gao, Jiaqi Chen, Xinyuan Qin, Qiankun Wang",
+  "source": "arXiv",
+  "published": "2026-12-01",
+  "kind": "paper",
+  "boosts": [
+   "precipitation",
+   "extreme"
+  ],
+  "topics": [
+   "Deep Learning",
+   "Climate Modelling",
+   "Weather and S2S Forecasting"
+  ],
+  "watch": [],
+  "sim": 0.3697,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 30,
+  "first_seen": "2026-12-30T14:53:27+00:00",
+  "pick": false
+ },
+ "arxiv:2611.40166": {
+  "key": "arxiv:2611.40166",
+  "title": "Subseasonal Predictability and Atmospheric Dynamics of the 2025 Los Angeles Wildfires Revealed by Hybrid Machine-Learning Simulations",
+  "summary": "The January 2025 Los Angeles wildfires (7 to 31 January 2025) caused widespread fatalities and extensive structural damage. In the preceding weeks, a strong quasi-stationary wave (QSW), characterized by upper-level anticyclonic circulation, persisted over the western United States. Despite its substantial impacts, the dynamics and subseasonal predictability of this circulation pattern remain unexplored. Here, we investigate the large-scale circulations preceding the fires using a large ensemble of simulations from 1 December 2024 to 31 January 2025, generated by NeuralGCM, a hybrid model combining a dynamical core with machine-learning-based physics. By isolating a 50-member involution ensemble constrained solely to observed North American circulation during 5 to 10 December 2024, we skillfully capture the observed QSW evolution from 11 December 2024 to 7 January 2025, up to one month in advance of the wildfire event.Sensitivity experiments indicate that atmospheric initial conditions account for 52% of the QSW anomaly, with Madden-Julian Oscillation (MJO) convection over the tropical western Pacific acting as a key dynamical pathway. The combined MJO and La Niña-related sea surface temperature anomalies prolonged the QSW persistence to 11 days, compared with 6 days in climatology. These results demonstrate subseasonal predictability of persistent large-scale circulation patterns preceding extreme wildfires up to one month ahead. They also highlight the potential of combining hybrid ML models with physics-guided ensemble sampling to identify windows of opportunity for anticipating such low-likelihood high-impact extreme events on subseasonal timescales.",
+  "link": "https://arxiv.org/abs/2611.40166",
+  "authors": "Ziming Chen, L. Ruby Leung, Sandro W. Lubis, Jian Lu, Wenyu Zhou, Sally Wang, Ya Wang, Yun Qian",
+  "source": "arXiv",
+  "published": "2026-11-29",
+  "kind": "paper",
+  "boosts": [
+   "extreme"
+  ],
+  "topics": [
+   "Deep Learning",
+   "Weather and S2S Forecasting"
+  ],
+  "watch": [],
+  "sim": 0.36,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 30,
+  "first_seen": "2026-12-30T14:53:27+00:00",
+  "pick": false
+ },
+ "arxiv:2609.16210": {
+  "key": "arxiv:2609.16210",
+  "title": "A Self-Diagnosing Structural Error-Aware Parameter Estimation Method for Earth System Models",
+  "summary": "We propose a fully automated, structural error-aware, interpretable climate model parameter estimation method that leverages Perturbed Parameter Ensembles (PPEs). It is based on history matching and aligns with an increasingly-used iterative simulation-emulation-calibration methodology. The method is motivated by the negative impacts of structural error and emulator and observational uncertainties on climate model parameter estimation efforts, as well as the problems associated with sparsely-sampled PPEs. To address these challenges, the method explicitly builds simpler emulators that avoid overfitting, detect structural error, avoids compensating for structural error through inflated mismatch tolerances, and sequentially excludes structurally inconsistent variables for parameter estimation. The method decomposes the high-dimensional calibration problem into linked low-dimensional subproblems, and integrates their constraints to reconstruct the jointly plausible region of the full parameter space. The method is applied to a 100-member PPE with 34 perturbed parameters generated by a version of CAM6 with machine learning-based warm rain microphysics parameterization. Through iterative application, the method greatly reduces the ensemble spread and improves the matching between simulated and observed zonal climatologies. The method also finds ensemble members that outperform the default CAM6 configuration in root mean square error across multiple diagnostics. Controlled experiments demonstrate that overly-conservative emulator uncertainty could lead to neglect of informative observations, and tolerance of the structural error, in the context of this method, biases the estimated parameters toward compensating for structural error. Our work also emphasizes the value of interpretability for diagnosing structural error and informing parameter estimation in PPE-based calibration.",
+  "link": "https://arxiv.org/abs/2609.16210",
+  "authors": "Qingyuan Yang, Addisu G Semie, Brian Medeiros, Gregory S Elsaesser, Da Fan, Wayne Chuang",
+  "source": "arXiv",
+  "published": "2026-09-14",
+  "kind": "paper",
+  "boosts": [
+   "emulator",
+   "uncertainty"
+  ],
+  "topics": [
+   "Deep Learning",
+   "Climate Modelling"
+  ],
+  "watch": [],
+  "sim": 0.3611,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 30,
+  "first_seen": "2026-12-30T14:53:27+00:00",
+  "pick": false
+ },
+ "arxiv:2612.07002": {
+  "key": "arxiv:2612.07002",
+  "title": "The verifying reference decides which weather ensemble looks calibrated for warm extremes",
+  "summary": "Weather ensembles are usually verified against a gridded analysis, but it remains unclear how much this choice affects the results for extremes. We evaluate warm extremes of 2 m temperature over the contiguous United States for GenCast and the ECMWF ensemble (IFS-ENS) in 2020, and for AIFS-ENS and IFS-ENS from July 2025 to May 2026. Each system is verified against reanalysis, the ECMWF analysis and station observations at the same locations and times. At a lead time of 1 day, the ratio of observed to predicted exceedances of the local 99th percentile changes by a factor of up to 1.7 between references for the same forecast. In 2025-26, IFS-ENS appears calibrated against its own analysis, but against stations it predicts 45% fewer exceedances than were observed. The data-driven systems predict more exceedances than IFS-ENS against every reference. However, the system that appears better calibrated depends on the reference, and each system appears better calibrated against the analysis related to it. For GenCast in 2020, the difference between the two analyses comes mainly from their thresholds and not from the observed exceedance rates. We recommend that such comparisons verify all systems against the same references, including stations, and report the source of the thresholds.",
+  "link": "https://arxiv.org/abs/2612.07002",
+  "authors": "Mohammad G. Torghabeh, M. Reza Alizadeh",
+  "source": "arXiv",
+  "published": "2026-12-04",
+  "kind": "paper",
+  "boosts": [
+   "extreme"
+  ],
+  "topics": [
+   "Deep Learning",
+   "Climate Modelling"
+  ],
+  "watch": [],
+  "sim": 0.3922,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 29,
+  "first_seen": "2026-12-30T14:53:27+00:00",
+  "pick": false
+ },
+ "arxiv:2612.02784": {
+  "key": "arxiv:2612.02784",
+  "title": "ENSO Simulation in a Coupled AI Climate Emulator",
+  "summary": "Coupled climate emulators based on artificial intelligence simulate centuries of climate at a fraction of the cost of their training models. Their evaluation has focused on El Niño-Southern Oscillation (ENSO) statistics, and whether they reproduce the processes that generate it remains largely untested. We evaluate ENSO in five 500-yr control simulations of SamudrACE against its training model GFDL-CM4, reanalyses, and 37 CMIP6 models. We examine its feedbacks, recharge oscillator dynamics, and heat budget together with its statistics and teleconnections. SamudrACE largely inherits the tropical Pacific mean state, the ENSO feedbacks, and the recharge oscillator period of GFDL-CM4. It also retains the frequency of eastern Pacific and coastal El Niño events and the relationship between ENSO amplitude and the zonal sea surface temperature gradient. Its main departure is a weaker stochastic forcing, consistent with its lower ENSO amplitude and the near absence of very strong events. This weaker ENSO is more regular, with most of its variability near 3 years and El Niño events that tend to recur at that interval, consistent with locking to a subharmonic of the annual cycle. Such a regular oscillation affects predictability, with a decrease in the autocorrelation of Niño-3.4 anomalies across boreal spring about twice as large as in its training model. With weaker warm anomalies in the eastern Pacific, the tropical rainfall response is displaced westward, while boreal winter teleconnections are otherwise retained. These results suggest that although coupled emulators can reproduce ENSO statistics, some of the processes that generate it may need improvement.",
+  "link": "https://arxiv.org/abs/2612.02784",
+  "authors": "Gerardo A. Rivera Tello, Jake W. Casselman, Christina Karamperidou",
+  "source": "arXiv",
+  "published": "2026-12-01",
+  "kind": "paper",
+  "boosts": [
+   "cmip6",
+   "emulator"
+  ],
+  "topics": [
+   "Deep Learning",
+   "Climate Modelling"
+  ],
+  "watch": [],
+  "sim": 0.3553,
+  "why": {
+   "title": "Latent diffusion emulator of kilometre-scale regional climate",
+   "src": "your interests"
+  },
+  "score": 29,
+  "first_seen": "2026-12-30T14:53:27+00:00",
+  "pick": false
+ },
+ "arxiv:2611.31064": {
+  "key": "arxiv:2611.31064",
+  "title": "A Comparison of Uncertainty in AI and Dynamical Climate Ensembles",
+  "summary": "Climate model ensembles and their uncertainty estimates are essential for evaluating risk and designing climate policy. Yet, in the assessment of newly developed AI climate models, evaluating uncertainty is often secondary to diagnosing mean-state climate biases and trends. In this work, we conduct the first systematic comparison of uncertainty representation in ensembles of state-of-the-art AI and dynamical atmospheric climate models. Examining 2-meter temperature, 500 hPa geopotential height, and precipitable water, we find that the AI ensemble exhibits reduced internal variability and model uncertainty across variables relative to the dynamical ensemble. We show that this dampened variability causes the AI ensemble to produce more limited climate extremes and yields underdispersion relative to ERA5. Under a uniform warming scenario, the AI ensemble shows increased model uncertainty. Dynamical models grapple with their own challenges, exhibiting stronger miscalibration (overdispersion) relative to ERA5 and larger climate biases than the AI models. As AI and dynamical climate models are mutually integrated into operational climate prediction, careful consideration of their differences in uncertainty representations is crucial for grounded assessment of climate risk.",
+  "link": "https://arxiv.org/abs/2611.31064",
+  "authors": "Jacob B. Landsberg, Devin M. McAfee, M. A. Fernandez, Elizabeth A. Barnes",
+  "source": "arXiv",
+  "published": "2026-11-23",
+  "kind": "paper",
+  "boosts": [
+   "extreme",
+   "uncertainty"
+  ],
+  "topics": [
+   "Climate Modelling"
+  ],
+  "watch": [],
+  "sim": 0.4101,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 29,
+  "first_seen": "2026-12-30T14:53:27+00:00",
+  "pick": false
+ },
+ "arxiv:2611.15598": {
+  "key": "arxiv:2611.15598",
+  "title": "Imputing Missing Near-Surface Air Temperature using Graph Attention Networks with Distance-Aware Edge Features",
+  "summary": "We introduce a graph attention network for reconstructing near-surface air temperature fields from incomplete observations. The model represents each grid cell as a node connected to its $k$ nearest neighbors, with attention weights that depend on node features, distance, and land-ocean transitions. This graph representation avoids the polar distortions associated with treating the globe as a flat latitude-longitude image, as most deep learning reconstruction methods do. This is particularly relevant for historical temperature records, which extend back to the mid-nineteenth century but remain incomplete, with the largest gaps early in the record and at high latitudes. We train our model on CMIP6 CESM2 historical simulations masked with the time-varying HadCRUT5 observational coverage from 1850 to 2014. We then compare our approach with ordinary kriging, GraphEM, and the LaMa inpainting network on a held-out realization. The graph model achieves the lowest spatial RMSE (0.997 K), 10.1% lower than LaMa and approximately 31% lower than kriging and GraphEM. The largest gains occur in the Arctic and Antarctic, while LaMa remains slightly more accurate in the densely observed tropics. The graph model's error also falls faster as coverage increases, so its advantage over LaMa grows by more than a third from the 1850s to the 2000s. An ablation study shows that the model's skill comes mainly from the geometric graph construction rather than from auxiliary physical covariates.",
+  "link": "https://arxiv.org/abs/2611.15598",
+  "authors": "Emma C. Weber, Dominique Guillot, Daniyar Abykhanov, Julien Emile-Geay",
+  "source": "arXiv",
+  "published": "2026-11-11",
+  "kind": "paper",
+  "boosts": [
+   "cmip6"
+  ],
+  "topics": [
+   "Deep Learning",
+   "Climate Modelling"
+  ],
+  "watch": [],
+  "sim": 0.3933,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 29,
+  "first_seen": "2026-12-30T14:53:27+00:00",
+  "pick": false
+ },
+ "arxiv:2604.10890": {
+  "key": "arxiv:2604.10890",
+  "title": "Forecasting Return Time of Extreme Precipitation by Large Deviation Theory",
+  "summary": "Forecasting extreme precipitation is essential yet challenging due to its rarity and complexity. We develop a large deviation framework to estimate the return times of extreme precipitation events. We first find that the Landau distribution, originally introduced in plasma physics, accurately captures extreme precipitation at approximately 93% of global locations, outperforming conventional extreme value distributions with 76% matched locations under the same accuracy criterion. Enriching rare event samples by the fitted Landau distribution, we obtain more accurate estimates of large deviation rate functions and return times, enabling forecasts beyond historically observed precipitation intensities. Mapping historical return times to future projections from the Coupled Model Intercomparison Project Phase 6 (CMIP6), we show that return time curves under different emission scenarios collapse onto a unified relation, revealing a sharply increased lifetime exposure to extreme precipitation for 21st-century birth cohorts under most future emission scenarios.",
+  "link": "https://arxiv.org/abs/2604.10890",
+  "authors": "Haotian Xie, Haoxian Liu, Jingfang Fan, Ying Tang",
+  "source": "arXiv",
+  "published": "2026-04-13",
+  "kind": "paper",
+  "boosts": [
+   "cmip6",
+   "precipitation",
+   "extreme"
+  ],
+  "topics": [
+   "Climate Modelling"
+  ],
+  "watch": [],
+  "sim": 0.4105,
+  "why": {
+   "title": "Generative precipitation downscaling over India",
+   "src": "your interests"
+  },
+  "score": 29,
+  "first_seen": "2026-12-30T14:53:27+00:00",
+  "pick": false
+ },
+ "arxiv:2602.06429": {
+  "key": "arxiv:2602.06429",
+  "title": "Reclaiming First Principles: A Differentiable Framework for Conceptual Hydrologic Models",
+  "summary": "Conceptual hydrologic models remain the cornerstone of rainfall-runoff modeling, yet their calibration is often slow and numerically fragile. Most gradient-based parameter estimation methods rely on finite-difference approximations or automatic differentiation frameworks (e.g., JAX, PyTorch and TensorFlow), which are computationally demanding and introduce truncation errors, solver instabilities, and substantial overhead. These limitations are particularly acute for the ODE systems of conceptual watershed models. Here we introduce a fully analytic and computationally efficient framework for differentiable hydrologic modeling based on exact parameter sensitivities. By augmenting the governing ODE system with sensitivity equations, we jointly evolve the model states and the Jacobian matrix with respect to all parameters. This Jacobian then provides fully analytic gradient vectors for any differentiable loss function. These include classical objective functions such as the sum of absolute and squared residuals, widely used hydrologic performance metrics such as the Nash-Sutcliffe and Kling-Gupta efficiencies, robust loss functions that down-weight extreme events, and hydrograph-based functionals such as flow-duration and recession curves. The analytic sensitivities eliminate the step-size dependence and noise inherent to numerical differentiation, while avoiding the instability of adjoint methods and the overhead of modern machine-learning autodiff toolchains. The resulting gradients are deterministic, physically interpretable, and straightforward to embed in gradient-based optimizers. Overall, this work enables rapid, stable, and transparent gradient-based calibration of conceptual hydrologic models, unlocking the full potential of differentiable modeling without reliance on external, opaque, or CPU-intensive automatic-differentiation libraries.",
+  "link": "https://arxiv.org/abs/2602.06429",
+  "authors": "Jasper A. Vrugt, Jonathan M. Frame, Ethan Bollman",
+  "source": "arXiv",
+  "published": "2026-02-06",
+  "kind": "paper",
+  "boosts": [
+   "extreme"
+  ],
+  "topics": [
+   "Deep Learning"
+  ],
+  "watch": [],
+  "sim": 0.4255,
+  "why": {
+   "title": "Probabilistic hydrology with generative models",
+   "src": "your interests"
+  },
+  "score": 29,
+  "first_seen": "2026-12-30T14:53:27+00:00",
+  "pick": false
+ },
+ "arxiv:2612.16631": {
+  "key": "arxiv:2612.16631",
+  "title": "Spatial Bayesian Quantile Regression for Post-Processing Decadal Climate Forecasts of Extremes",
+  "summary": "Decadal climate prediction is a key source of near-term information for climate sensitive sectors such as agriculture and forestry. But numerical climate models drift to their own model climate. This drift introduces biases that need to be corrected with statistical post-processing to provide reliable forecasts products. Decision-makers expressed a particular demand for forecasts of climate variability and extreme events. Since the model drift for extremes may differ from the mean drift, flexible post-processing models for the full distribution of a variable, including tail properties, are necessary. We propose a spatially adaptive Bayesian hierarchical quantile regression model for the calibration of extreme events and non-Gaussian variables. To be able to calibrate extreme quantiles, we pool data in space by modeling the coefficients as 2-dimensional Gaussian random fields. This hierarchical approach enables information sharing across grid cells and makes better use of the information from the prediction system while avoiding overfitting. Compared to independent calibration at each grid cell, the model estimation and spatial consistency are improved. This research is conduct within the German Government (BMFTR) funded project Coming Decade. We train the model on daily maximum temperature hindcasts from the operational decadal prediction system at the German Weather Service (DWD) against ERA5 reanalysis data. The spatial post-processing approach significantly improves the reliability of decadal forecast products, including extremes up to the 99th percentile. This contributes to better decision making for climate-sensitive stakeholders.",
+  "link": "https://arxiv.org/abs/2612.16631",
+  "authors": "Philipp Ertz, Petra Friederichs",
+  "source": "arXiv",
+  "published": "2026-12-10",
+  "kind": "paper",
+  "boosts": [
+   "extreme"
+  ],
+  "topics": [
+   "Climate Modelling",
+   "Weather and S2S Forecasting"
+  ],
+  "watch": [],
+  "sim": 0.3964,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 28,
+  "first_seen": "2026-12-30T14:53:27+00:00",
+  "pick": false
+ },
+ "arxiv:2611.40734": {
+  "key": "arxiv:2611.40734",
+  "title": "Post-processing probabilities of exceeding historical heat records",
+  "summary": "Statistical post-processing can improve the overall temperature distribution while distorting probabilities in its upper tail. We verify 2022 medium-range forecasts of daily maximum temperature over land against local monthly maxima from ERA5 in 1979-2017. At days 1-7, rolling Gaussian ensemble model output statistics (EMOS) reduced the continuous ranked probability score of WeatherNext 2 from 0.964 to 0.687 K, while raising its forecast-to-observed record frequency ratio from 0.370 to 1.970. Applied to Pangu-Weather forecasts, spatially conditioned tail-aware calibration (STAC) gave a ratio of 1.070. Its record Brier score was lower than that of WeatherNext 2 with EMOS by $2.520\\times 10^{-4}$ (95% block-bootstrap interval for the difference, $[-3.140,-1.910]\\times 10^{-4}$). A reduction in loss on non-exceedances outweighed an increase in loss on exceedances. At the 99th percentile, the interval for the total score difference included zero. For the record alone, the block-bootstrap interval for the Brier score difference between a rolling isotonic correction and STAC included zero. At days 8-10, WeatherNext 2 with EMOS retained higher discrimination, with an area under the receiver operating characteristic curve of 0.965 compared with 0.889 for STAC. These results show why the overall temperature score, the probabilities assigned to rare events and the ability to rank those events merit separate assessment.",
+  "link": "https://arxiv.org/abs/2611.40734",
+  "authors": "Yucan Wang, Li Zhang, Yang Hou",
+  "source": "arXiv",
+  "published": "2026-11-30",
+  "kind": "paper",
+  "boosts": [],
+  "topics": [
+   "Weather and S2S Forecasting"
+  ],
+  "watch": [],
+  "sim": 0.4233,
+  "why": {
+   "title": "Resolution effects on climate impact indicators",
+   "src": "your interests"
+  },
+  "score": 28,
+  "first_seen": "2026-12-30T14:53:27+00:00",
+  "pick": false
+ },
+ "arxiv:2611.15421": {
+  "key": "arxiv:2611.15421",
+  "title": "Advancing global water cycle science with the upcoming MAGIC satellite mission through data assimilation",
+  "summary": "The GRACE and GRACE-FO missions provide unique global measurements of terrestrial water storage anomalies (TWSA) from space since 2003. However, in order to spatially downscale the GRACE/-FO resolution of 300 km further, and to vertically disaggregate TWSA into soil moisture, groundwater and other contributions, the TWSA observations were assimilated into hydrological and land surface models in the past while improving the realism of the models. With the upcoming MAGIC (Mass Change and Geosciences International Constellation) constellation consisting of two satellite pairs (NASA/DLR GRACE-C and ESA NGGM), significant advancements are expected for the monitoring of water mass changes, with improved temporal and spatial resolution, reduced latency, and with lower noise levels. In this study, we reviewed the capabilities and limitations of existing GRACE/-FO data assimilation systems. We then investigated the benefit of including data from the upcoming MAGIC constellation into existing assimilation frameworks to improve not only data sets for water and carbon cycle science but also in view of operational applications, within a closed-loop simulation. For example, we extended a global 17 years GRACE/-FO assimilation era to a long time series of 33 years with synthetic MAGIC data assimilated and show reductions in groundwater trends errors and errors in identifying hydrological extreme events. We further showed for Europe that both storage and river runoff simulations benefit from more frequent assimilation, which the integration of MAGIC data will enable due to the foreseen 5-daily (instead of monthly) TWSA product. Finally, we demonstrated for the Iberian Peninsula and for Eastern Europe that MAGIC TWSA data assimilation also improved simulated carbon cycle variables via coupling in the land surface model, especially in water-limited regions.",
+  "link": "https://arxiv.org/abs/2611.15421",
+  "authors": "Helena Gerdener, Yorck Ewerdwalbesloh, Anne Springer, Annika Nitschke, Jürgen Kusche",
+  "source": "arXiv",
+  "published": "2026-11-11",
+  "kind": "paper",
+  "boosts": [
+   "extreme"
+  ],
+  "topics": [
+   "Downscaling"
+  ],
+  "watch": [],
+  "sim": 0.423,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 28,
+  "first_seen": "2026-12-30T14:53:27+00:00",
+  "pick": false
+ },
+ "arxiv:2611.30868": {
+  "key": "arxiv:2611.30868",
+  "title": "MUNDO: a multiresolution generative framework for temporal downscaling",
+  "summary": "Dynamical systems are often observed at coarse temporal resolution through sparse states or temporal aggregates, leaving the underlying fine-scale trajectories unresolved. Recovering these trajectories requires probabilistic models that capture the unresolved variability while remaining consistent with the observations. We present MUNDO (Multiresolution UNified DOwnscaling), a generative framework for temporal downscaling under general linear observation operators. MUNDO introduces a null-space parameterization that enforces exact observation consistency in a single network evaluation, unifying temporal interpolation and disaggregation. To capture complex multiscale dynamics, we leverage reverse Markov learning to factorize the observation operator into a hierarchy of successive coarsenings. Each level models only the degrees of freedom lost between adjacent resolutions. We evaluate MUNDO on two-scale Lorenz-96, four two-dimensional physical systems, and multivariate ERA5 reanalysis over Europe, for both temporal interpolation and disaggregation. Across datasets and tasks, MUNDO generally outperforms flow-based baselines. Single-step MUNDO achieves strong predictive skill, while recursive MUNDO generally improves temporal realism and ensemble calibration, with better spread-skill agreement and predictive coverage.",
+  "link": "https://arxiv.org/abs/2611.30868",
+  "authors": "Aymeric Delefosse, Manon Tavernier, Julie Keisler, Anastase Charantonis, Dominique Béréziat",
+  "source": "arXiv",
+  "published": "2026-11-23",
+  "kind": "paper",
+  "boosts": [],
+  "topics": [
+   "Downscaling",
+   "Climate Modelling"
+  ],
+  "watch": [],
+  "sim": 0.4122,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 27,
+  "first_seen": "2026-12-30T14:53:27+00:00",
+  "pick": false
+ },
+ "arxiv:2612.40933": {
+  "key": "arxiv:2612.40933",
+  "title": "SGDG-MRE: Satellite-Guided Dual-Granularity Mixture of Radar Experts for Multi-Modal Precipitation Nowcasting",
+  "summary": "Multimodal precipitation nowcasting integrates radar and satellite observations to predict precipitation evolution, yet accurate forecasting at longer lead times and during extreme events remains challenging. Recent methods have made progress by fusing spatially and temporally aligned observations from the two modalities. However, temporal alignment of observations does not necessarily imply synchronized predictive information. To figure out this issue, in this paper, we analyze precipitation evolution and identify two key findings: (1) the predictive signals from the two modalities exhibit temporal offsets, as satellite-observed cloud development can precede radar echo intensification; and (2) similar radar histories can lead to different futures, yet satellite histories already show distinct cloud development. These findings suggest that directly fusing radar and satellite features under the assumption of temporal synchrony overlooks their asymmetric predictive roles, whereas satellite-observed cloud development can serve as a predictive prior to guide subsequent radar modeling. To this end, we propose a novel Satellite-Guided Dual-Granularity Mixture of Radar Experts framework for multimodal precipitation nowcasting, called SGDG-MRE. Specifically, we first model cloud development from satellite observations to establish a predictive prior, and then use this prior to guide dual-granularity expert routing for radar dynamics modeling. Frame-wise routing selects radar attention experts for different future frames, while token-wise routing further selects local spatiotemporal experts at individual positions. Extensive experiments on SEVIR and MMGD demonstrate improved forecasting performance, particularly at longer lead times and for strong precipitation.",
+  "link": "https://arxiv.org/abs/2612.40933",
+  "authors": "Qifeng Zhou, Baoquan Zhang, Xiang Fan, Kenghong Lin, Xutao Li, Yunming Ye",
+  "source": "arXiv",
+  "published": "2026-12-24",
+  "kind": "paper",
+  "boosts": [
+   "precipitation",
+   "extreme"
+  ],
+  "topics": [
+   "Weather and S2S Forecasting"
+  ],
+  "watch": [],
+  "sim": 0.3859,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 27,
+  "first_seen": "2026-12-30T14:53:27+00:00",
+  "pick": false
+ },
+ "arxiv:2602.16857": {
+  "key": "arxiv:2602.16857",
+  "title": "Distillation and Interpretability of Ensemble Forecasts of ENSO Phase using Entropic Learning",
+  "summary": "This paper introduces a distillation framework for an ensemble of entropy-optimal Sparse Probabilistic Approximation (eSPA) models, trained exclusively on satellite-era observational and reanalysis data to predict ENSO phase up to 24 months in advance. While eSPA ensembles yield state-of-the-art forecast skill, they are harder to interpret than individual eSPA models. We show how to compress the ensemble into a compact set of \"distilled\" models by aggregating the structure of only those ensemble members that make correct predictions. This process yields a single, diagnostically tractable model for each forecast lead time that preserves forecast performance while also enabling diagnostics that are impractical to implement on the full ensemble. An analysis of the regime persistence of the distilled model \"superclusters\", as well as cross-lead clustering consistency, shows that the discretised system accurately captures the spatiotemporal dynamics of ENSO. By considering the effective dimension of the feature importance vectors, the complexity of the input space required for correct ENSO phase prediction is shown to peak when forecasts must cross the boreal spring predictability barrier. Spatial importance maps derived from the feature importance vectors are introduced to identify where predictive information resides in each field and are shown to include known physical precursors at certain lead times. Case studies of key events are also presented, showing how fields reconstructed from distilled model centroids trace the evolution from extratropical and inter-basin precursors to the mature ENSO state. Overall, the distillation framework enables a rigorous investigation of long-range ENSO predictability that complements real-time data-driven operational forecasts.",
+  "link": "https://arxiv.org/abs/2602.16857",
+  "authors": "Michael Groom, Davide Bassetti, Illia Horenko, Terence J. O'Kane",
+  "source": "arXiv",
+  "published": "2026-02-15",
+  "kind": "paper",
+  "boosts": [],
+  "topics": [
+   "Deep Learning",
+   "Climate Modelling",
+   "Weather and S2S Forecasting"
+  ],
+  "watch": [],
+  "sim": 0.3764,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 27,
+  "first_seen": "2026-12-30T14:53:27+00:00",
+  "pick": false
+ },
  "arxiv:2612.14689": {
   "key": "arxiv:2612.14689",
   "title": "Attention and Saliency in AI Weather Forecasts for Multi-Regional Energy System Modeling",
@@ -71,7 +705,105 @@
   },
   "score": 26,
   "first_seen": "2026-12-30T11:57:53+00:00",
-  "pick": true
+  "pick": false
+ },
+ "arxiv:2612.08729": {
+  "key": "arxiv:2612.08729",
+  "title": "A Machine Learning Approach for GHI Bias Correction: Validation of Random Forest Performance Across Sub-Saharan Africa",
+  "summary": "Sub-Saharan Africa (SSA) offers high potential for solar energy, but the scarcity of ground measurements of Global Horizontal Irradiance (GHI) results in an over-reliance on satellite-based GHI estimates. Such estimates have been shown to contain substantial bias, which significantly compromises PV project bankability. To address this challenge, we introduce a machine learning framework for GHI bias correction. The method uses a Random Forest model trained on ground measurements from 21 African sites. By integrating multi-scale satellite GHI estimates (NASA CERES, CAMS) alongside atmospheric and topographical variables (MERRA-2) as input features, the model directly predicts local GHI, effectively overriding the systematic biases of the raw satellite data. Validated on an independent network of 53 Ugandan stations, the bias-corrected GHI substantially outperforms uncorrected products. The model achieved an RMSE of $0.582\\ \\mathrm{kWh\\,m^{-2}\\,d^{-1}}$, compared with $0.713\\ \\mathrm{kWh\\,m^{-2}\\,d^{-1}}$ (NASA CERES), representing an 18.4\\% error reduction. These results confirm that machine learning correction strengthens the reliability of satellite-based solar resource assessments in data-scarce regions.",
+  "link": "https://arxiv.org/abs/2612.08729",
+  "authors": "Rogers Mukiibi, Jan Mikelson",
+  "source": "arXiv",
+  "published": "2026-12-05",
+  "kind": "paper",
+  "boosts": [],
+  "topics": [
+   "Downscaling",
+   "Deep Learning"
+  ],
+  "watch": [],
+  "sim": 0.3668,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 26,
+  "first_seen": "2026-12-30T14:53:27+00:00",
+  "pick": false
+ },
+ "arxiv:2612.16490": {
+  "key": "arxiv:2612.16490",
+  "title": "Comparing approaches to deep learning in Fortran",
+  "summary": "Fortran is widely used for scientific computation in domains such as computational fluid dynamics, plasma physics, nuclear engineering, and weather and climate forecasting. Due to the recent explosion in both the maturity and accessibility of deep learning techniques, scientific model developers increasingly seek to embed deep learning functionality within their models. Until recently, this has been problematic for Fortran model developers because most deep learning libraries are written in Python, meaning that they must implement language inter-operation to expose this in their codes, implying a significant effort and a maintenance burden. Several solutions to this problem have arisen in the past five years, each taking different approaches, ranging from cross-language interfaces for existing tools, to pure Fortran deep learning implementations. In this paper, we conduct a comparison study between six such packages, highlighting relative strengths and weaknesses in different scenarios and demonstrating how to solve a simple problem in each framework. The aim is for this paper to guide the reader towards the package that is best suited for their particular needs and use case.",
+  "link": "https://arxiv.org/abs/2612.16490",
+  "authors": "Joseph G. Wallwork, Jack W. Atkinson, Milan Curcic, Thorsten Kurth, Helena Reid, Joana Rodrigues, Joshua Romero, Damian Rouson",
+  "source": "arXiv",
+  "published": "2026-12-10",
+  "kind": "paper",
+  "boosts": [],
+  "topics": [
+   "Deep Learning"
+  ],
+  "watch": [],
+  "sim": 0.418,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 26,
+  "first_seen": "2026-12-30T14:53:27+00:00",
+  "pick": false
+ },
+ "arxiv:2611.21015": {
+  "key": "arxiv:2611.21015",
+  "title": "A physics-constrained emulator for time-discretised landslide runout modelling",
+  "summary": "Numerical simulations of landslides are commonly used to forecast impact areas. Full physics-based models provide accurate predictions, but their computational expense can preclude their use for large parameter sweeps. To achieve efficient modelling for such cases, we developed a physics-constrained neural network to emulate full landslide runout in a time-discretised manner. This emulator is trained on over 200,000 samples, each consisting of a pair of landslide thicknesses and velocities on a given DEM with a fixed time interval. To constrain the model's physical consistency, we define physics-based loss functions based on mass conservation and the system's kinetic energy loss. The model demonstrates high fidelity across the test dataset, achieving root mean square errors of approximately 0.06 m for thickness and 0.11 m/s for velocity in single-step predictions. In autoregressive rollout, these errors evolved modestly to about 0.21 m and 0.09 m/s after 110 iterations, while greatly improving computational efficiency by more than 50 times.",
+  "link": "https://arxiv.org/abs/2611.21015",
+  "authors": "Ye Chen, Lorenzo Nava, Maximillian Van Wyk de Vries, Fawu Wang",
+  "source": "arXiv",
+  "published": "2026-11-16",
+  "kind": "paper",
+  "boosts": [
+   "emulator"
+  ],
+  "topics": [
+   "Deep Learning"
+  ],
+  "watch": [],
+  "sim": 0.4004,
+  "why": {
+   "title": "Probabilistic hydrology with generative models",
+   "src": "your interests"
+  },
+  "score": 26,
+  "first_seen": "2026-12-30T14:53:27+00:00",
+  "pick": false
+ },
+ "arxiv:2607.24109": {
+  "key": "arxiv:2607.24109",
+  "title": "Earthquake Aftershock Forecasting using Conditional Generative Models",
+  "summary": "Forecasting how aftershocks evolve in space and time after a large earthquake is a central problem in statistical seismology and underpins operational earthquake forecasting. Existing forecasting methods rest on statistical point-process models such as the epidemic-type aftershock sequence (ETAS) and Reasenberg-Jones models, which prescribe a fixed decay in time and an isotropic kernel in space. They match the average Omori-Utsu and Gutenberg-Richter statistics well but do not capture the fault-controlled spatial patterns of real sequences or the productivity that varies among sequences. Neural point-process models relax these fixed forms but keep the event-by-event view and have not consistently surpassed ETAS on common benchmarks. Rather than modeling individual events as a point process, we recast aftershock forecasting as conditional generation of a spatiotemporal field. We develop QuakeGen, a diffusion model that generates the evolving fields of aftershock rate and maximum magnitude conditioned on recent seismicity and the forecasting horizon. The same conditional generative framework can be trained on rich seismic catalogs to forecast global aftershock sequences and regional daily seismicity, and could further condition on physical fields such as fault geometry or geodetic deformation. On global sequences, the data-driven approach outperforms the operational USGS Reasenberg-Jones forecast, recovering the fault-controlled, anisotropic spatial structure that fixed kernels cannot express. On daily forecasting, QuakeGen also matches the well-tuned ETAS baselines, which neural point-process models have yet to surpass on the regional benchmark. Conditional generative modeling, which has transformed prediction in fields as diverse as weather forecasting and protein structure prediction, holds the potential to forecast more accurately how earthquake sequences unfold in space and time.",
+  "link": "https://arxiv.org/abs/2607.24109",
+  "authors": "Weiqiang Zhu",
+  "source": "arXiv",
+  "published": "2026-07-27",
+  "kind": "paper",
+  "boosts": [
+   "diffusion model"
+  ],
+  "topics": [
+   "Deep Learning",
+   "Weather and S2S Forecasting"
+  ],
+  "watch": [],
+  "sim": 0.3671,
+  "why": {
+   "title": "Probabilistic hydrology with generative models",
+   "src": "your interests"
+  },
+  "score": 26,
+  "first_seen": "2026-12-30T14:53:27+00:00",
+  "pick": false
  },
  "arxiv:2607.09614": {
   "key": "arxiv:2607.09614",
@@ -96,7 +828,7 @@
   },
   "score": 25,
   "first_seen": "2026-12-30T11:57:53+00:00",
-  "pick": true
+  "pick": false
  },
  "arxiv:2604.23127": {
   "key": "arxiv:2604.23127",
@@ -122,7 +854,7 @@
   },
   "score": 25,
   "first_seen": "2026-12-30T11:57:53+00:00",
-  "pick": true
+  "pick": false
  },
  "arxiv:2603.06153": {
   "key": "arxiv:2603.06153",
@@ -148,7 +880,7 @@
   },
   "score": 25,
   "first_seen": "2026-12-30T11:57:53+00:00",
-  "pick": true
+  "pick": false
  },
  "arxiv:2612.03601": {
   "key": "arxiv:2612.03601",
@@ -174,7 +906,7 @@
   },
   "score": 24,
   "first_seen": "2026-12-30T11:57:53+00:00",
-  "pick": true
+  "pick": false
  },
  "arxiv:2612.05828": {
   "key": "arxiv:2612.05828",
@@ -201,7 +933,7 @@
   },
   "score": 24,
   "first_seen": "2026-12-30T11:57:53+00:00",
-  "pick": true
+  "pick": false
  },
  "arxiv:2610.16422": {
   "key": "arxiv:2610.16422",
@@ -227,7 +959,7 @@
   },
   "score": 24,
   "first_seen": "2026-12-30T11:57:53+00:00",
-  "pick": true
+  "pick": false
  },
  "arxiv:2609.23732": {
   "key": "arxiv:2609.23732",
@@ -253,7 +985,7 @@
   },
   "score": 24,
   "first_seen": "2026-12-30T11:57:53+00:00",
-  "pick": true
+  "pick": false
  },
  "arxiv:2612.16966": {
   "key": "arxiv:2612.16966",
@@ -854,7 +1586,7 @@
    "title": "Latent diffusion emulator of kilometre-scale regional climate",
    "src": "your interests"
   },
-  "score": 59,
+  "score": 58,
   "first_seen": "2026-12-29T12:27:39+00:00",
   "pick": true
  },
@@ -1210,31 +1942,6 @@
   "first_seen": "2026-12-29T12:42:35+00:00",
   "pick": false
  },
- "arxiv:2612.04939": {
-  "key": "arxiv:2612.04939",
-  "title": "ICE-T: An Integrated Ice Crystal Embeddings and Thermodynamics Dataset",
-  "summary": "Cloud microphysical processes remain a major source of uncertainty within atmospheric models, particularly for ice-containing clouds. Although in situ microphysical measurements have been collected during numerous airborne field campaigns, datasets from different instruments and campaigns often remain fragmented, limiting systematic multi-campaign analyses. We present a harmonized, multi-campaign dataset that integrates ice crystal imagery from Cloud Particle Imagers (CPI) with co-located thermodynamic measurements. The dataset covers 15 airborne campaigns with thermodynamics measurements, 12 of which include Cloud Particle Imager (CPI) imagery (approximately 3.2 million images). Each image is joined with available co-located environmental and auxiliary measurements. In addition, we provide 384-dimensional and 64-dimensional embeddings of each CPI image learned using self-supervised learning. The final curated dataset contains approximately 1.8 million complete records from 11 CPI campaigns, each paired with five core thermodynamic variables: air temperature, static pressure, water vapor mixing ratio, supersaturation with respect to ice, and supersaturation with respect to liquid water. This synchronized dataset supports holistic investigations of ice microphysical processes across diverse atmospheric conditions and the development of data-driven, microphysical models.",
-  "link": "https://arxiv.org/abs/2612.04939",
-  "authors": "Joseph Ko, Hariprasath Govindarajan, Fredrik Lindsten, Vanessa Przybylo, Kara Sulia, Marcus van Lier-Walqui, Kara Lamb",
-  "source": "arXiv",
-  "published": "2026-12-03",
-  "kind": "paper",
-  "boosts": [
-   "uncertainty"
-  ],
-  "topics": [
-   "Deep Learning"
-  ],
-  "watch": [],
-  "sim": 0.3962,
-  "why": {
-   "title": "Probabilistic hydrology with generative models",
-   "src": "your interests"
-  },
-  "score": 20,
-  "first_seen": "2026-12-29T14:39:32+00:00",
-  "pick": false
- },
  "arxiv:2606.17808": {
   "key": "arxiv:2606.17808",
   "title": "Incorporating wave physical priors into diffusion models: A novel approach to seismic resolution enhancement",
@@ -1258,6 +1965,31 @@
    "src": "your paper"
   },
   "score": 20,
+  "first_seen": "2026-12-29T14:39:32+00:00",
+  "pick": false
+ },
+ "arxiv:2612.04939": {
+  "key": "arxiv:2612.04939",
+  "title": "ICE-T: An Integrated Ice Crystal Embeddings and Thermodynamics Dataset",
+  "summary": "Cloud microphysical processes remain a major source of uncertainty within atmospheric models, particularly for ice-containing clouds. Although in situ microphysical measurements have been collected during numerous airborne field campaigns, datasets from different instruments and campaigns often remain fragmented, limiting systematic multi-campaign analyses. We present a harmonized, multi-campaign dataset that integrates ice crystal imagery from Cloud Particle Imagers (CPI) with co-located thermodynamic measurements. The dataset covers 15 airborne campaigns with thermodynamics measurements, 12 of which include Cloud Particle Imager (CPI) imagery (approximately 3.2 million images). Each image is joined with available co-located environmental and auxiliary measurements. In addition, we provide 384-dimensional and 64-dimensional embeddings of each CPI image learned using self-supervised learning. The final curated dataset contains approximately 1.8 million complete records from 11 CPI campaigns, each paired with five core thermodynamic variables: air temperature, static pressure, water vapor mixing ratio, supersaturation with respect to ice, and supersaturation with respect to liquid water. This synchronized dataset supports holistic investigations of ice microphysical processes across diverse atmospheric conditions and the development of data-driven, microphysical models.",
+  "link": "https://arxiv.org/abs/2612.04939",
+  "authors": "Joseph Ko, Hariprasath Govindarajan, Fredrik Lindsten, Vanessa Przybylo, Kara Sulia, Marcus van Lier-Walqui, Kara Lamb",
+  "source": "arXiv",
+  "published": "2026-12-03",
+  "kind": "paper",
+  "boosts": [
+   "uncertainty"
+  ],
+  "topics": [
+   "Deep Learning"
+  ],
+  "watch": [],
+  "sim": 0.3962,
+  "why": {
+   "title": "Probabilistic hydrology with generative models",
+   "src": "your interests"
+  },
+  "score": 19,
   "first_seen": "2026-12-29T14:39:32+00:00",
   "pick": false
  },
@@ -2615,7 +3347,7 @@
    "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
    "src": "your paper"
   },
-  "score": 10,
+  "score": 9,
   "first_seen": "2026-12-29T12:27:39+00:00",
   "pick": false
  },
@@ -2640,7 +3372,7 @@
    "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
    "src": "your paper"
   },
-  "score": 10,
+  "score": 9,
   "first_seen": "2026-12-29T12:27:39+00:00",
   "pick": false
  },
@@ -4135,7 +4867,7 @@
    "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
    "src": "your paper"
   },
-  "score": 98,
+  "score": 97,
   "first_seen": "2026-12-28T13:17:35+00:00",
   "pick": true
  },
@@ -4220,7 +4952,7 @@
    "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
    "src": "your paper"
   },
-  "score": 89,
+  "score": 88,
   "first_seen": "2026-12-28T13:17:35+00:00",
   "pick": true
  },
@@ -4247,7 +4979,7 @@
    "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
    "src": "your paper"
   },
-  "score": 89,
+  "score": 88,
   "first_seen": "2026-12-28T13:17:35+00:00",
   "pick": true
  },
@@ -5242,7 +5974,7 @@
    "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
    "src": "your paper"
   },
-  "score": 72,
+  "score": 71,
   "first_seen": "2026-12-27T11:13:46+00:00",
   "pick": true
  },
@@ -5457,7 +6189,7 @@
    "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
    "src": "your paper"
   },
-  "score": 59,
+  "score": 58,
   "first_seen": "2026-12-27T11:13:46+00:00",
   "pick": false
  },
@@ -5618,33 +6350,6 @@
   "first_seen": "2026-12-27T11:13:46+00:00",
   "pick": false
  },
- "arxiv:2611.28315": {
-  "key": "arxiv:2611.28315",
-  "title": "Stochastic climate emulation at reduced cost with ACE2.5-ERA5",
-  "summary": "We introduce ACE2.5-ERA5 (Ai2 Climate Emulator of ERA5, version 2.5), a stochastic autoregressive weather-climate AI model that produces calibrated weather ensembles with realistic small-scale structure on timescales from days to centuries. Its deterministic predecessor, ACE2-ERA5, retains 36% of its ERA5 target's precipitation spectral power at total wavenumbers 100--179; ACE2.5-ERA5 retains 86%. In weather forecasts its ensemble spread matches its error to within 4% from day 3. Time-mean climate is on par with or better than ACE2-ERA5, the precipitation response to ENSO is improved, and the model is stable over 1000 years under repeating climatological forcing. Interannual variability of global mean surface temperature is shown not to be calibrated in either ACE2.5-ERA5 or its predecessor. ACE2.5-ERA5 differs from ACE2-ERA5 in three ways. Noise-conditioned layer normalization, trained with a combined CRPS and spectral energy score loss in place of mean squared error, makes it stochastic. Spectral bottlenecking with grouped convolutions cuts the Spherical Fourier Neural Operator's spectral filter parameters by more than two orders of magnitude and leaves a model a tenth the size of ACE2-ERA5. Its time step is daily rather than 6-hourly. ACE2.5-ERA5 has 3.2x the inference throughput of ACE2-ERA5. A 6-hourly version, which we continue to recommend for forecasting applications, has weather prediction skill similar to ACE2-ERA5. A 4-degree version reaches comparable climate skill at an order of magnitude lower training cost, enabling rapid iteration during development. We release 1-degree daily, 1-degree 6-hourly, and 4-degree daily checkpoints.",
-  "link": "https://arxiv.org/abs/2611.28315",
-  "authors": "Jeremy McGibbon, Troy Arcomano, Christopher S. Bretherton, Spencer K. Clark, James P. C. Duncan, Brian Henn, Elynn Wu, Oliver Watt-Meyer",
-  "source": "arXiv",
-  "published": "2026-11-20",
-  "kind": "paper",
-  "boosts": [
-   "precipitation",
-   "emulator"
-  ],
-  "topics": [
-   "Deep Learning",
-   "Weather and S2S Forecasting"
-  ],
-  "watch": [],
-  "sim": 0.4404,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 55,
-  "first_seen": "2026-12-27T11:13:46+00:00",
-  "pick": false
- },
  "doi:10.1175/aies-d-26-0049.1": {
   "key": "doi:10.1175/aies-d-26-0049.1",
   "title": "Effectiveness and Limitations of Machine Learning for Predicting Lower-Atmosphere Temperature Profiles",
@@ -5668,6 +6373,33 @@
    "src": "your paper"
   },
   "score": 55,
+  "first_seen": "2026-12-27T11:13:46+00:00",
+  "pick": false
+ },
+ "arxiv:2611.28315": {
+  "key": "arxiv:2611.28315",
+  "title": "Stochastic climate emulation at reduced cost with ACE2.5-ERA5",
+  "summary": "We introduce ACE2.5-ERA5 (Ai2 Climate Emulator of ERA5, version 2.5), a stochastic autoregressive weather-climate AI model that produces calibrated weather ensembles with realistic small-scale structure on timescales from days to centuries. Its deterministic predecessor, ACE2-ERA5, retains 36% of its ERA5 target's precipitation spectral power at total wavenumbers 100--179; ACE2.5-ERA5 retains 86%. In weather forecasts its ensemble spread matches its error to within 4% from day 3. Time-mean climate is on par with or better than ACE2-ERA5, the precipitation response to ENSO is improved, and the model is stable over 1000 years under repeating climatological forcing. Interannual variability of global mean surface temperature is shown not to be calibrated in either ACE2.5-ERA5 or its predecessor. ACE2.5-ERA5 differs from ACE2-ERA5 in three ways. Noise-conditioned layer normalization, trained with a combined CRPS and spectral energy score loss in place of mean squared error, makes it stochastic. Spectral bottlenecking with grouped convolutions cuts the Spherical Fourier Neural Operator's spectral filter parameters by more than two orders of magnitude and leaves a model a tenth the size of ACE2-ERA5. Its time step is daily rather than 6-hourly. ACE2.5-ERA5 has 3.2x the inference throughput of ACE2-ERA5. A 6-hourly version, which we continue to recommend for forecasting applications, has weather prediction skill similar to ACE2-ERA5. A 4-degree version reaches comparable climate skill at an order of magnitude lower training cost, enabling rapid iteration during development. We release 1-degree daily, 1-degree 6-hourly, and 4-degree daily checkpoints.",
+  "link": "https://arxiv.org/abs/2611.28315",
+  "authors": "Jeremy McGibbon, Troy Arcomano, Christopher S. Bretherton, Spencer K. Clark, James P. C. Duncan, Brian Henn, Elynn Wu, Oliver Watt-Meyer",
+  "source": "arXiv",
+  "published": "2026-11-20",
+  "kind": "paper",
+  "boosts": [
+   "precipitation",
+   "emulator"
+  ],
+  "topics": [
+   "Deep Learning",
+   "Weather and S2S Forecasting"
+  ],
+  "watch": [],
+  "sim": 0.4404,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 54,
   "first_seen": "2026-12-27T11:13:46+00:00",
   "pick": false
  },
@@ -5718,33 +6450,6 @@
   "first_seen": "2026-12-27T11:13:46+00:00",
   "pick": false
  },
- "arxiv:2612.15754": {
-  "key": "arxiv:2612.15754",
-  "title": "Identifying Sources of Predictability for Coastal Sea Surface Height using a High-Resolution Climate Model and Probabilistic Machine Learning",
-  "summary": "Subseasonal-to-seasonal variability of coastal sea level is forced by internal climate variability and sets the stage for extreme sea level events. We use convolutional neural networks and high resolution climate simulations to predict probability distributions and forecasts of opportunity (FOO) for sea level across the California Current System (CCS) at Week 3. In the north, CCS FOO are concentrated in the summer months and are up to 50% more skillful than all predictions; in the south CCS, FOO occur throughout the calendar year and are marginally more skillful. Predictability in the north is enhanced under negative PDO and El Niño respectively, which set background conditions for Week 3 predictions. Phases 8/1 and 4/5 of the Boreal Summer Intraseasonal Oscillation are identified as FOO for the north CCS. Proposed mechanisms for enhanced predictability include thermodynamic expansion of seawater, vertical gradients in ocean buoyancy, and tropical deep convection.",
-  "link": "https://arxiv.org/abs/2612.15754",
-  "authors": "Laura Thapa, Marybeth Arcodia, Mu-Ting Chien, Dillon Amaya, Elizabeth A. Barnes",
-  "source": "arXiv",
-  "published": "2026-12-09",
-  "kind": "paper",
-  "boosts": [
-   "extreme"
-  ],
-  "topics": [
-   "Deep Learning",
-   "Climate Modelling",
-   "Weather and S2S Forecasting"
-  ],
-  "watch": [],
-  "sim": 0.4253,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 53,
-  "first_seen": "2026-12-27T11:13:46+00:00",
-  "pick": false
- },
  "doi:10.1175/aies-d-26-0065.1": {
   "key": "doi:10.1175/aies-d-26-0065.1",
   "title": "Comparison of AIFS with Operational NWP Models over CONUS and Europe",
@@ -5768,6 +6473,33 @@
    "src": "your paper"
   },
   "score": 53,
+  "first_seen": "2026-12-27T11:13:46+00:00",
+  "pick": false
+ },
+ "arxiv:2612.15754": {
+  "key": "arxiv:2612.15754",
+  "title": "Identifying Sources of Predictability for Coastal Sea Surface Height using a High-Resolution Climate Model and Probabilistic Machine Learning",
+  "summary": "Subseasonal-to-seasonal variability of coastal sea level is forced by internal climate variability and sets the stage for extreme sea level events. We use convolutional neural networks and high resolution climate simulations to predict probability distributions and forecasts of opportunity (FOO) for sea level across the California Current System (CCS) at Week 3. In the north, CCS FOO are concentrated in the summer months and are up to 50% more skillful than all predictions; in the south CCS, FOO occur throughout the calendar year and are marginally more skillful. Predictability in the north is enhanced under negative PDO and El Niño respectively, which set background conditions for Week 3 predictions. Phases 8/1 and 4/5 of the Boreal Summer Intraseasonal Oscillation are identified as FOO for the north CCS. Proposed mechanisms for enhanced predictability include thermodynamic expansion of seawater, vertical gradients in ocean buoyancy, and tropical deep convection.",
+  "link": "https://arxiv.org/abs/2612.15754",
+  "authors": "Laura Thapa, Marybeth Arcodia, Mu-Ting Chien, Dillon Amaya, Elizabeth A. Barnes",
+  "source": "arXiv",
+  "published": "2026-12-09",
+  "kind": "paper",
+  "boosts": [
+   "extreme"
+  ],
+  "topics": [
+   "Deep Learning",
+   "Climate Modelling",
+   "Weather and S2S Forecasting"
+  ],
+  "watch": [],
+  "sim": 0.4253,
+  "why": {
+   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
+   "src": "your paper"
+  },
+  "score": 52,
   "first_seen": "2026-12-27T11:13:46+00:00",
   "pick": false
  },
@@ -6331,7 +7063,7 @@
    "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
    "src": "your paper"
   },
-  "score": 48,
+  "score": 47,
   "first_seen": "2026-12-26T11:02:36+00:00",
   "pick": true
  },
@@ -6530,7 +7262,7 @@
    "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
    "src": "your paper"
   },
-  "score": 45,
+  "score": 44,
   "first_seen": "2026-12-26T11:02:36+00:00",
   "pick": false
  },
@@ -6635,7 +7367,7 @@
    "title": "Resolution effects on climate impact indicators",
    "src": "your interests"
   },
-  "score": 43,
+  "score": 42,
   "first_seen": "2026-12-26T11:02:36+00:00",
   "pick": false
  },
@@ -6767,737 +7499,6 @@
   "score": 42,
   "first_seen": "2026-12-26T11:02:36+00:00",
   "pick": false
- },
- "arxiv:2612.23267": {
-  "key": "arxiv:2612.23267",
-  "title": "AlphaCast: A Diffusion-Based Probabilistic Weather Forecasting System",
-  "summary": "We present AlphaCast, a diffusion-based probabilistic weather forecasting system developed from GenCast. AlphaCast-v0 implements the reference forecasting task in PyTorch with block-wise sparse attention, while AlphaCast-v1 increases processor capacity, expands the variable set, jointly predicts 6- and 12-h states, and changes fine-tuning loss weights. We pool complete forecast trajectories from separately trained models, combining stochastic variability within models with differences between their predictive distributions. We also adapt AlphaCast-v1 to operational GDAPS-KIM analyses and introduce a joint global--regional architecture that couples separate grid--mesh transfers through a shared processor, forecasting globally at \\(0.25^\\circ\\) and over East Asia at \\(0.125^\\circ\\). On 24 ERA5 initialization dates from the 2019 validation year, v1 achieves mean relative reductions of 3.0\\% in ensemble-mean root-mean-square error and 3.7\\% in continuous ranked probability score against v0, averaged over 83 shared non-precipitation channels and 30 common 12-h lead times. These gains accompany greater underdispersion at short lead times. Three-model v1 pools reduce underdispersion and improve day-5 scores for four representative variables in both 2019 and 2023 with 50 members in total. KIM adaptation reduces errors associated with dataset mismatch; day-5 scores remain higher than with ERA5 training and evaluation, possibly reflecting the shorter KIM fine-tuning record. The regional branch reduces wind and temperature errors in the tested fine-scale band relative to the same forecasts reconstructed from a \\(0.25^\\circ\\) grid.",
-  "link": "https://arxiv.org/abs/2612.23267",
-  "authors": "Gyeonghoon Ko, Yegon Kim, Jeongjun Lee, Giung Nam, Sunyoung Kim, Jeong Hoon Cho, Hyesook Lee, Juho Lee",
-  "source": "arXiv",
-  "published": "2026-12-14",
-  "kind": "paper",
-  "boosts": [
-   "precipitation"
-  ],
-  "topics": [
-   "Weather and S2S Forecasting"
-  ],
-  "watch": [],
-  "sim": 0.4497,
-  "why": {
-   "title": "Latent diffusion emulator of kilometre-scale regional climate",
-   "src": "your interests"
-  },
-  "score": 41,
-  "first_seen": "2026-12-26T11:02:36+00:00",
-  "pick": false
- },
- "arxiv:2612.17825": {
-  "key": "arxiv:2612.17825",
-  "title": "FourKoopNet: Learning Reusable Representations of Weather Dynamics with Koopman Evolution",
-  "summary": "Deep learning weather models are usually trained to forecast at one fixed lead time, while the real atmosphere changes continuously. The learned weather trend also remains in their weights, with no mechanisms to encode it in latent space, making it hard to reuse both at other lead times and for other weather-related tasks. We present FourKoopNet, a model that can forecast any moment within the next $48\\,\\text{hours}$. We extend an existing model, FourCastNet, with a layer based on Koopman theory, according to which a nonlinear system evolves linearly in a space of suitable features of its state. For each area, the encoder stores the local weather trend in a latent vector, the Koopman evolution layer moves this latent forward in time, and the decoder turns it into forecasts. We train the model on weather data $6\\,\\text{hours}$ apart, and test it at the hours in between. We then retrain only the decoder to forecast up to $44$ days ahead, and separately add knowledge of climate classes to the latent. At the hours in between, FourKoopNet loses less skill than linear interpolation for quickly changing variables, such as geopotential and wind. For unrolling into subseasonal-to-seasonal leads, it has a small advantage over FourCastNet from day $2$--$5$ to day $15$. For the other task, knowledge of climate classes can be transferred to the latent, with a change in anomaly correlation coefficient (ACC) of at most $0.001$. In exchange, at short leads its ACC is $0.3\\%$ to $2.1\\%$ lower than that of FourCastNet. These results suggest that a latent that holds the weather trend can be reused both at other lead times and for other tasks.",
-  "link": "https://arxiv.org/abs/2612.17825",
-  "authors": "Liu Zai, Iraklis Klampanos",
-  "source": "arXiv",
-  "published": "2026-12-11",
-  "kind": "paper",
-  "boosts": [],
-  "topics": [
-   "Deep Learning",
-   "Weather and S2S Forecasting"
-  ],
-  "watch": [],
-  "sim": 0.4492,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 41,
-  "first_seen": "2026-12-26T11:02:36+00:00",
-  "pick": false
- },
- "arxiv:2612.15752": {
-  "key": "arxiv:2612.15752",
-  "title": "Spatial Transport Error Models for Addressing Structural Biases in Aerosol Climate Simulations",
-  "summary": "Atmospheric aerosols are an important driver of global climate through their effects on radiation transfer and cloud formation. One measure of their contribution is Effective Radiative Forcing, a highly uncertain quantity central to climate projections. One approach to reducing this uncertainty is to constrain the physical parameters governing the radiative effect of aerosols by comparing climate simulator outputs to satellite aerosol observations. However, these simulators are systematically misspecified, which must be accounted for when inferring model parameters. Existing approaches use an additive model discrepancy term, but this does not necessarily capture how we expect many simulators to be misspecified. Misspecification in atmospheric dynamics or meteorology could lead to spatial transport errors, where the simulated structure of a feature is correct overall but displaced in space or distorted in shape. We propose a spatiotemporal framework that models these spatial transport errors as random transport maps defined as the gradient of convex Gaussian processes that preserve the total simulated aerosol content. This results in a challenging inference problem with an intractable likelihood. Nevertheless, we can fit the model by sampling transport maps using Exact Hamiltonian Monte Carlo and using Neural Simulation-based Inference with Telescoping Ratio Estimators. We apply our methodology to the atmosphere-only configuration of the UKESM1 climate model and satellite aerosol observations over Central Africa. Our results show the spatial transport error model (STEM) to be a much better fit than additive-only approaches, and we find that the aerosol parameter constraint regions change significantly depending on the model used. This highlights the importance of more principled approaches for modeling systematic misspecifications for reliable parameter inference in climate models.",
-  "link": "https://arxiv.org/abs/2612.15752",
-  "authors": "Erik A. Bensen, Victor Alejandro Sanchez, Hamish Gordon, Mikael Kuusela",
-  "source": "arXiv",
-  "published": "2026-12-09",
-  "kind": "paper",
-  "boosts": [
-   "uncertainty"
-  ],
-  "topics": [
-   "Climate Modelling"
-  ],
-  "watch": [],
-  "sim": 0.4483,
-  "why": {
-   "title": "Latent diffusion emulator of kilometre-scale regional climate",
-   "src": "your interests"
-  },
-  "score": 41,
-  "first_seen": "2026-12-26T11:02:36+00:00",
-  "pick": false
- },
- "arxiv:2612.02711": {
-  "key": "arxiv:2612.02711",
-  "title": "Integrating Surface Observations and Numerical Weather Prediction Guidance for Wind Gust Nowcasting Using a Tabular Foundation Model",
-  "summary": "Nowcasting of extreme convective wind gusts remains challenging because of their rapid evolution and highly localized occurrence. Existing approaches generally rely on two complementary sources of predictability: recent surface observations, which capture local atmospheric boundary layer conditions, and numerical weather prediction (NWP) forecasts, which provide forward-looking guidance on the mesoscale and synoptic-scale evolution of the atmosphere. In this study, we develop a hybrid wind gust nowcasting framework based on the Tabular Prior-data Fitted Network (TabPFN), a pretrained foundation model for tabular prediction. The framework uses near-surface observations from the New York State Mesonet (NYSM) in conjunction with archived forecasts from the High-Resolution Rapid Refresh (HRRR) model. To account for spatial variability, we further augment the predictors with neighborhood-based lagged cross-correlations derived from historical NYSM observations. We evaluate the framework against four baselines: (i) persistence, (ii) raw HRRR gust potential, (iii) TabPFN-based statistical postprocessing of HRRR guidance, and (iv) TabPFN-based prediction using NYSM observations alone. Backtesting results show that the hybrid framework outperforms all four baselines over the entire six-hour forecast horizon and better captures the spatiotemporal evolution of extreme wind gust events. Feature importance analysis reveals a gradual shift in predictor importance with forecast lead time. Recent surface observations dominate the short-lead predictions, whereas HRRR-derived predictors become increasingly important beyond 2-3 hours and eventually dominate. These findings demonstrate the promise of pretrained tabular foundation models as computationally efficient tools for wind gust nowcasting, because they integrate the complementary sources of predictability from recent observations and NWP guidance.",
-  "link": "https://arxiv.org/abs/2612.02711",
-  "authors": "Chau-Lam Yu, Harish Baki, Sukanta Basu",
-  "source": "arXiv",
-  "published": "2026-12-01",
-  "kind": "paper",
-  "boosts": [
-   "extreme"
-  ],
-  "topics": [
-   "Deep Learning",
-   "Weather and S2S Forecasting"
-  ],
-  "watch": [],
-  "sim": 0.3968,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 41,
-  "first_seen": "2026-12-26T11:02:36+00:00",
-  "pick": false
- },
- "arxiv:2612.04563": {
-  "key": "arxiv:2612.04563",
-  "title": "Global Design Flood Curves with Uncertainty from a Density Neural Network Trained on Flood Records",
-  "summary": "Flood design at ungauged rivers is a regional frequency problem: the distribution of annual maxima must be predicted from covariates and short, uneven gauge records. Machine learning usually regresses quantiles fitted at gauges, inheriting their sampling noise, with no guarantee of monotone curves or a predictive distribution for a new river. We train a density neural network on raw records instead. Set-Transformer attention pooling summarizes 85 simulated annual maxima as a set; with 271 catchment descriptors, density heads give the mean, log-scale and skew of a log-Pearson type III distribution and a spread head the between-river spread; a deep ensemble is averaged with boosted trees. Training maximizes a random-effects marginal likelihood that integrates out each river's offset, enabling training on 1.11 million annual maxima at 27,383 gauges. For any learner so trained, the likelihood reduces to generalized least squares in the Gaussian linear case, the offset variance must be estimated out of fold, the normal update is the best linear unbiased predictor, and the lifetime-risk design flood is bounded above by the predictive curve. At 17,242 gauges with 30 or more years, held out by basin, landscape or climate, with a dissimilarity-dependent spread, the predictive 100-year flood was exceeded in 0.54 to 0.82% of years (nominal 1%), and its quantile score on observed floods was 33 to 41% lower than that of regression of at-site quantiles; the flood for a 10% risk in 50 years was exceeded at 6.5 to 10.7% of rivers (8.6 to 9.6% after five local years). Curves cover 6.67 million reaches.",
-  "link": "https://arxiv.org/abs/2612.04563",
-  "authors": "Chiranjib Chaudhuri",
-  "source": "arXiv",
-  "published": "2026-12-02",
-  "kind": "paper",
-  "boosts": [
-   "uncertainty"
-  ],
-  "topics": [
-   "Deep Learning"
-  ],
-  "watch": [],
-  "sim": 0.4456,
-  "why": {
-   "title": "Probabilistic hydrology with generative models",
-   "src": "your interests"
-  },
-  "score": 40,
-  "first_seen": "2026-12-26T11:02:36+00:00",
-  "pick": false
- },
- "arxiv:2612.27511": {
-  "key": "arxiv:2612.27511",
-  "title": "Toward CMIP-ready Global Coupled Climate Model Emulation with SamudrACE2",
-  "summary": "Autoregressive machine learning global climate model emulators can run large ensemble simulations on consumer grade hardware at a small fraction of the time and energy required by traditional models. We present SamudrACE2, a second generation coupled global climate model emulator trained on simulation outputs from NOAA Geophysical Fluid Dynamics Laboratory's CM4.0. SamudrACE2 can produce realistic trajectories under both pre-industrial control and 1%-increasing CO2 forcing scenarios and generalizes to periods of low and high CO2 concentrations that were held-out from its training set. In fully coupled abrupt 4xCO2 simulations we show that SamudrACE2 approximately matches CM4.0's atmosphere and ocean response in 90-day rollouts. This is enabled by three key updates in SamudrACE2: 1) Combined training on pre-industrial control and 1%-increasing CO2 simulation outputs as well as training SamudrACE2's atmosphere component following Clark et al. (2026) to disentangle the effects of sea surface temperature and CO2. 2) Modifying SamudrACE2's ocean component to use residual prediction of the 3D potential temperature, resulting in a more accurate ocean thermodynamic evolution. 3) Enforcing global energy conservation via temperature corrections in both the atmosphere and the ocean, where the correction balances the energy flux at the ocean surface. Together these developments represent a new milestone in coupled global climate model emulation on the path toward CMIP DECK-readiness. However, deviations emerge in a 150-year abrupt 4xCO2 run, particularly in the vertical distribution of ocean heat uptake. During the first 20 years, SamudrACE2 warms the upper 300 m of the ocean too slowly and places excess heat between 300 m and 2000 m, suggesting that additional innovation may be necessary in training data, model architecture, and/or physical constraints for best generalizability.",
-  "link": "https://arxiv.org/abs/2612.27511",
-  "authors": "James P. C. Duncan, Troy Arcomano, Spencer K. Clark, Elynn Wu, Brian Henn, Anna Kwa, Jeremy McGibbon, W. Andre Perkins",
-  "source": "arXiv",
-  "published": "2026-12-16",
-  "kind": "paper",
-  "boosts": [
-   "emulator"
-  ],
-  "topics": [
-   "Deep Learning",
-   "Climate Modelling"
-  ],
-  "watch": [],
-  "sim": 0.3938,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 40,
-  "first_seen": "2026-12-26T11:02:36+00:00",
-  "pick": false
- },
- "arxiv:2605.00652": {
-  "key": "arxiv:2605.00652",
-  "title": "D-SHIFT: Transferring High Spatial Information from GRACE Monthly TWSA Mascon to Daily Products Using Generative Adversarial Networks",
-  "summary": "The Gravity Recovery and Climate Experiment (GRACE) and GRACE Follow-On missions provide monthly terrestrial water storage anomaly (TWSA) estimates for monitoring large-scale water storage change. The monthly temporal resolution of official products limits the analysis of high-frequency hydrological events, while existing daily GRACE products often have reduced spatial resolution due to sparse groundtrack coverage and required smoothing and regularization. This study introduces D-SHIFT (Daily Spatial High-Resolution Inference via Feature Transformation), a deep learning-based framework for generating daily, high-resolution TWSA fields from daily spherical harmonic coefficient (SHC) solutions. The model is trained in the monthly domain by using low-resolution daily solutions and other auxiliary features as inputs, while targeting on monthly mascon products. The model is then applied to daily SHC inputs to generate products with similar spatial resolution of monthly products. Monthly validation against mascon products gives a global mean root mean square error of about 2.3cm, with good correlation and explained variance agreement. Daily analyses show that D-SHIFT produces spatially coherent day-to-day fields and improves basin-scale trend and seasonality estimates compared with low-resolution SHC. The basin-area double-difference analysis indicates that these gains are most relevant for spatially localized signals affected by smoothing and leakage. In Greenland, D-SHIFT better reproduces coastal mass-loss patterns and gives a basin-mean trend of -10.5cm/yr, close to the CSR Monthly value of -12.0cm/yr.",
-  "link": "https://arxiv.org/abs/2605.00652",
-  "authors": "Andreas Dombos, Junyang Gou, Benedikt Soja",
-  "source": "arXiv",
-  "published": "2026-05-01",
-  "kind": "paper",
-  "boosts": [],
-  "topics": [
-   "Deep Learning"
-  ],
-  "watch": [],
-  "sim": 0.4605,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 39,
-  "first_seen": "2026-12-26T11:02:36+00:00",
-  "pick": false
- },
- "arxiv:2610.15540": {
-  "key": "arxiv:2610.15540",
-  "title": "Sensitivity Fidelity Reveals Physical Dependencies Beyond Forecast Accuracy in Deep-Learning Earth-System Models",
-  "summary": "Deep-learning models increasingly rival numerical simulation in Earth-system forecasting, yet forecast error alone cannot determine whether their learned input-output dependencies are physically consistent. Here we introduce sensitivity fidelity as an additional criterion: alongside prediction error, model responses to input perturbations should be examined against a trusted reference or established physical knowledge. In an idealized Rayleigh-Bénard convection benchmark, four surrogate architectures achieved low forecast errors yet encoded markedly different sensitivities. Quantitative comparison with a matched adjoint distinguished the models far more sharply than forecast accuracy and showed that predictive skill and sensitivity fidelity need not coincide, while finite-perturbation experiments further linked these differences to the propagation of initial-condition uncertainty. We then applied this strategy to El Niño-Southern Oscillation prediction, where no adjoint reference exists and learned sensitivities showed event-wise robustness, validity under finite perturbations, and consistency with established precursors. These results identify gradient-based evaluation as a discriminating complement to forecast-error metrics, providing a practical test of whether data-driven Earth-system models learn physically credible dependencies.",
-  "link": "https://arxiv.org/abs/2610.15540",
-  "authors": "Qi Chen, Peng Zhan, Hongxing Cui, Wenqing Cui, Ibrahim Hoteit",
-  "source": "arXiv",
-  "published": "2026-10-11",
-  "kind": "paper",
-  "boosts": [
-   "uncertainty"
-  ],
-  "topics": [
-   "Deep Learning",
-   "Climate Modelling"
-  ],
-  "watch": [],
-  "sim": 0.3917,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 39,
-  "first_seen": "2026-12-26T11:02:36+00:00",
-  "pick": false
- },
- "arxiv:2604.21233": {
-  "key": "arxiv:2604.21233",
-  "title": "Assessing Emulator Design and Training for Modal Aerosol Microphysics Parameterizations in E3SMv2",
-  "summary": "Toward the goal of using Scientific Machine Learning (SciML) emulators to improve the numerical representation of aerosol processes in global atmospheric models, we explore the emulation of aerosol microphysics processes under cloud-free conditions in the 4-mode Modal Aerosol Module (MAM4) within the Energy Exascale Earth System Model version 2 (E3SMv2). To develop an in-depth understanding of the challenges and opportunities in applying SciML to aerosol processes, we begin with a simple feedforward neural network architecture that has been used in earlier studies, but we systematically examine key emulator design choices, including architecture complexity and variable normalization, while closely monitoring training convergence behavior. Our results show that optimization convergence, scaling strategy, and network complexity strongly influence emulation accuracy. When effective scaling is applied and convergence is achieved, the relatively simple architecture, used together with a moderate network size, can reproduce key features of the microphysics-induced aerosol concentration changes with promising accuracy. These findings provide practical clues for the next stages of emulator development; they also provide general insights that are likely applicable to the emulation of other aerosol processes, as well as other atmospheric physics involving multi-scale variability.",
-  "link": "https://arxiv.org/abs/2604.21233",
-  "authors": "Shady E. Ahmed, Hui Wan, Saad Qadeer, Panos Stinis, Kezhen Chong, Mohammad Taufiq Hassan Mozumder, Kai Zhang, Ann S. Almgren",
-  "source": "arXiv",
-  "published": "2026-04-23",
-  "kind": "paper",
-  "boosts": [
-   "emulator"
-  ],
-  "topics": [
-   "Deep Learning",
-   "Climate Modelling"
-  ],
-  "watch": [],
-  "sim": 0.3917,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 39,
-  "first_seen": "2026-12-26T11:02:36+00:00",
-  "pick": false
- },
- "arxiv:2612.19106": {
-  "key": "arxiv:2612.19106",
-  "title": "Latent-Space Data Assimilation and Bias Correction via a Conditional Denoising Diffusion Probabilistic Model",
-  "summary": "Data Assimilation (DA) integrates observations with the state simulated by a numerical model to obtain a more accurate estimate of the system state. Variational and ensemble Kalman methods are the standard in operational oceanography and meteorology, but are computationally expensive and require adjoint models or large ensembles. We propose a Conditional Denoising Diffusion Probabilistic Model (CDDPM), trained once on pairs of free-running ocean simulations and reanalyses and then used, without retraining, either to bias-correct the simulation (reanalysis-oriented generation) or to assimilate sparse satellite observations. Observations are injected in the latent space of the diffusion process: we show that the injection is the forward-noised version of a pointwise best linear unbiased estimate, whose weight $λ$ can be interpreted as a ratio of error variances, and that the reverse diffusion extends it with learned error correlations, over an amplitude set by the injection step $\\bar t$. Land masking restricts noise and loss to ocean points, and an optional tail network (TN) post-processes the analysis towards gridded satellite products. Over the Mediterranean Sea at 1/24$^\\circ$, on two years and against the free model (NEMO), the operational reanalysis, interpolation, learned and diffusion-based baselines, the proposed CDDPM reduces the sea surface temperature (SST) error of NEMO by 25% with the best probabilistic score, and, without salinity observations, reduces the sea surface salinity error by 16% and the error on salinity extremes by 40%, the best among the compared methods. Against these gridded products, the TN reduces the sea level anomaly error by 34-35%.",
-  "link": "https://arxiv.org/abs/2612.19106",
-  "authors": "Emanuele Mele, Italo Epicoco, Massimo Cafaro, Angelo Coluccia, Emanuela Clementi, Alessandro Grandi, Ali Aydogdu, Andrea Cipollone",
-  "source": "arXiv",
-  "published": "2026-11-30",
-  "kind": "paper",
-  "boosts": [
-   "extreme"
-  ],
-  "topics": [
-   "Downscaling",
-   "Climate Modelling"
-  ],
-  "watch": [],
-  "sim": 0.4319,
-  "why": {
-   "title": "Latent diffusion emulator of kilometre-scale regional climate",
-   "src": "your interests"
-  },
-  "score": 39,
-  "first_seen": "2026-12-26T11:02:36+00:00",
-  "pick": false
- },
- "arxiv:2612.18269": {
-  "key": "arxiv:2612.18269",
-  "title": "Automatic adjoints from a differentiable general circulation model enable global 4D-Var assimilation",
-  "summary": "Forecasting and state estimation are two halves of one problem: a model that predicts the future should also be able to infer its state from observations. Four-dimensional variational data assimilation (4D-Var), the backbone of leading operational forecasting systems, embodies this ideal, but depends on a hand-coded adjoint model that must be re-derived whenever the model dynamics and physics representation change. Here we present PlaSTiC, a physics-based general circulation model in PyTorch that is differentiable end to end: a spectral dynamical core coupled to surface-flux, turbulence, radiation, convection, land and ocean components, with its adjoint generated automatically by reverse-mode differentiation rather than derived by hand. In a six-month global observing-system simulation experiment, PlaSTiC 4D-Var outperformed two widely used methods, 4D-LETKF and 3D-FGAT, reducing analysis RMSE by 9.1-15.2% and 2.9-55.1% for key atmospheric variables, respectively. It also reconstructed diverse high-impact weather systems more faithfully than either alternative, and single-observation experiments yielded flow-dependent, dynamically coherent increments. These gains carried directly into forecasts, where PlaSTiC 4D-Var sustained lower biases than both established methods at every lead time. Differentiable programming thus facilitates the automatic generation of adjoint models, making 4D-Var easier to develop and maintain.",
-  "link": "https://arxiv.org/abs/2612.18269",
-  "authors": "Sencan Sun, Hongkai Guo, Wenhao Dong, Yanluan Lin",
-  "source": "arXiv",
-  "published": "2026-12-11",
-  "kind": "paper",
-  "boosts": [],
-  "topics": [
-   "Climate Modelling"
-  ],
-  "watch": [],
-  "sim": 0.4536,
-  "why": {
-   "title": "Probabilistic hydrology with generative models",
-   "src": "your interests"
-  },
-  "score": 37,
-  "first_seen": "2026-12-26T11:02:36+00:00",
-  "pick": false
- },
- "arxiv:2602.22293": {
-  "key": "arxiv:2602.22293",
-  "title": "Learning global river system hydrodynamics with a topology-informed foundation model",
-  "summary": "Accurate river prediction is essential for water, food, and energy security, yet extending it reliably from sparse in-situ gauges to the full river network remains an open challenge. Although machine learning has transformed Earth-system modelling, the same sparse and uneven observations have largely confined its advances for rivers to discrete basins rather than connected river systems. Here we introduce GraphRiverCast (GRC), a topology-informed river foundation model for reach-level prediction across the global river network. Exploiting the connectivity and energetics of rivers, it is trained on sparse gauges and predicts daily multivariate hydrodynamics with no prior river conditions. GRC outperforms strong physics-based and machine-learning models. Attribution experiments show that, compared with standard autoregressive models that rely more on temporal recurrence, GRC reconstructs river states from topology and forcing, learning the dynamics themselves and inheriting the self-correcting character of river systems. Its skill therefore barely decays with lead time, even far beyond its training horizon. It also generalises to ungauged reaches and finer-resolution networks, bringing reliable hydrodynamic prediction to poorly monitored regions. More broadly, harnessing the structure and energetics of a system offers a strategy for machine learning in other observation-limited Earth systems.",
-  "link": "https://arxiv.org/abs/2602.22293",
-  "authors": "Hancheng Ren, Gang Zhao, Shuo Wang, Louise Slater, Dai Yamazaki, Shu Liu, Jingfang Fan, Xueying Li",
-  "source": "arXiv",
-  "published": "2026-02-25",
-  "kind": "paper",
-  "boosts": [],
-  "topics": [
-   "Deep Learning",
-   "Climate Modelling"
-  ],
-  "watch": [],
-  "sim": 0.4185,
-  "why": {
-   "title": "Probabilistic hydrology with generative models",
-   "src": "your interests"
-  },
-  "score": 37,
-  "first_seen": "2026-12-26T11:02:36+00:00",
-  "pick": false
- },
- "arxiv:2612.07537": {
-  "key": "arxiv:2612.07537",
-  "title": "Evaluation of Southern Ocean mesoscale air-sea coupling in two high-resolution models",
-  "summary": "Eddy-resolving Earth system models provide a detailed representation of ocean mesoscale dynamics. However, the ocean-atmosphere coupling still presents a source of uncertainty. This study investigates the causal and spatial structure of Southern Ocean mesoscale air-sea coupling in high-resolution simulations of IFS-FESOM and ICON. Both models exhibit stronger temporal and spatial coupling at the mesoscale than satellite observations, though the observations' effective resolutions may contribute to this discrepancy. Additionally, the models exhibit lower eddy kinetic energy and weaker summer surface heat mixing efficiency alongside inflated sea surface temperature variance, potentially impairing how effectively they redistribute heat. We hypothesize that these differences to observations reflect unresolved sub-grid variability and excessive numerical dissipation. Our results suggest that capturing realistic mesoscale air-sea coupling may require stochastic parameterizations alongside higher-resolution satellite observations to constrain them.",
-  "link": "https://arxiv.org/abs/2612.07537",
-  "authors": "Jan-Hendrik Malles, Katja Weigel, Gian Giacomo Navarra, Veronika Eyring",
-  "source": "arXiv",
-  "published": "2026-12-04",
-  "kind": "paper",
-  "boosts": [
-   "uncertainty"
-  ],
-  "topics": [
-   "Climate Modelling"
-  ],
-  "watch": [
-   "Veronika Eyring"
-  ],
-  "sim": 0.419,
-  "why": {
-   "title": "Latent diffusion emulator of kilometre-scale regional climate",
-   "src": "your interests"
-  },
-  "score": 37,
-  "first_seen": "2026-12-26T11:02:36+00:00",
-  "pick": true
- },
- "arxiv:2612.19817": {
-  "key": "arxiv:2612.19817",
-  "title": "CoastCast: An AI Surrogate for Coastal Storm Surge and Water Level Prediction",
-  "summary": "Storm surge and resulting rise in water level are primary contributors to coastal flooding during hurricanes and other extreme weather events, making accurate multi-day forecasting of both critical for flood warning and emergency management. While coastal numerical models provide physically rigorous predictions, their high computational cost limits real-time forecasting and large-scale scenario analysis. Recent deep learning surrogates offer improved time efficiency but remain constrained by limited training data (storm events are rare) and short forecast horizons. To address these limitations, we present CoastCast, a deep learning surrogate trained on eight NVIDIA B200 GPUs over 40 years of NOAA Coastal Ocean Reanalysis (CORA) data in the northeastern U.S. and Atlantic Ocean. Given the initial ocean state and future atmospheric and astronomical forcings together with coastal boundary conditions, CoastCast forecasts hourly water levels over multi-day horizons. Built upon a spatiotemporal window-attention architecture, the model captures both local coastal variability and long-range dependencies across space and time. Extensive experimental evaluations in a 2-year test period show that CoastCast achieves overall RMSEs of 0.008m for storm surge and 0.019m for water level in hindcast mode. It produces a full 132-hour forecast in 4.5 seconds on a single NVIDIA B200 GPU. We also conduct case studies on eight events, evaluating performance at key NOAA gauge locations in coastal areas vulnerable to storm surge.",
-  "link": "https://arxiv.org/abs/2612.19817",
-  "authors": "Saiful Islam, Zelin Xu, Maitane Olabarrieta, Zhe Jiang, Atieh Alipour, Saeed Moghimi, Soroosh Mani",
-  "source": "arXiv",
-  "published": "2026-12-12",
-  "kind": "paper",
-  "boosts": [
-   "extreme"
-  ],
-  "topics": [
-   "Deep Learning",
-   "Climate Modelling"
-  ],
-  "watch": [],
-  "sim": 0.4168,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 37,
-  "first_seen": "2026-12-26T11:02:36+00:00",
-  "pick": false
- },
- "arxiv:2612.14734": {
-  "key": "arxiv:2612.14734",
-  "title": "TerraMoisture: satellite foundation-model embeddings reveal global root-zone soil moisture dynamics across space and time",
-  "summary": "Root-zone soil moisture regulates the exchange of water, energy and carbon between land and atmosphere. Machine-learning models are increasingly trained on in-situ observations with meteorology, maps of soil, elevation and land cover, and satellite-derived indices to estimate soil moisture. Geospatial foundation-model embeddings, learned representations of multimodal satellite imagery, offer an alternative to those maps and satellite-derived indices, but whether they carry spatial and temporal information on root-zone soil moisture is unknown. We hypothesize that per-acquisition Sentinel-1 and Sentinel-2 embeddings from TerraMind describe spatial and temporal land-surface variation useful for estimating soil moisture. Here, we present TerraMoisture, a transformer trained on 2016-2022 global in-situ observations to estimate daily soil moisture at 300 m resolution at 0-10, 10-30 and 30-100 cm, combining these embeddings with ERA5-Land meteorology and static and vegetation predictors. At new stations, in new years (2023-2025) and in both, the median unbiased root-mean-square error (ubRMSE) was between 0.043 and 0.049 m$^3$ m$^{-3}$ across depths. Bias was smaller than ERA5-Land, and at 0-10 cm ubRMSE was lower than SMAP and GSSM and similar to SoMo.ml. Input-exchange experiments and Shapley values showed that the embeddings had the largest share, 32-34 %, of the contribution of five predictor groups, and carried both spatial information, overlapping with the soil, elevation and land-cover maps, and temporal information, correlated with soil moisture anomalies and registering near-surface wetting after heavy precipitation. Per-acquisition embeddings thus open an avenue for estimating soil moisture across space and time, and could be extended to land-surface fluxes such as evapotranspiration.",
-  "link": "https://arxiv.org/abs/2612.14734",
-  "authors": "Prajwal Khanal, Yijian Zeng, Joost Beckers, Jiangtao Cai, Zhongbo Su",
-  "source": "arXiv",
-  "published": "2026-12-09",
-  "kind": "paper",
-  "boosts": [
-   "precipitation"
-  ],
-  "topics": [
-   "Deep Learning"
-  ],
-  "watch": [],
-  "sim": 0.431,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 36,
-  "first_seen": "2026-12-26T11:02:36+00:00",
-  "pick": false
- },
- "doi:10.1175/waf-d-25-0156.1": {
-  "key": "doi:10.1175/waf-d-25-0156.1",
-  "title": "A Bias Correction Approach for Extreme Heat Event Forecasts over Complex Terrain",
-  "summary": "With the intensification of global warming, the Sichuan–Chongqing region (SCR) of China has experienced a growing incidence of heat waves and associated disasters. However, due to complex topographic conditions, model-based early warning capabilities remain inadequate, particularly on the subseasonal to seasonal (S2S) scale. In this study, we analyze the prediction skills of five S2S models (CMA, ECCC, ECMWF, NCEP, and UKMO). Additionally, focusing on models that demonstrate superior skills in forecasting summer daily maximum air temperature (Tmax), we develop a set of bias correction approaches and conduct a comprehensive evaluation on them. Results indicate that the CMA performs best overall, particularly in predicting heat events, while the ECMWF shows better capability to capture the temporal variability of daily Tmax among the five models. Forecast errors of both models exhibit notable sensitivity to terrain features and are correlated with El Niño–Southern Oscillation (ENSO) variations. The quantile mapping bias correction method that integrates complex topography, ENSO phases, and model forecast attributes reliably improves the forecast skill of both CMA and ECMWF in the SCR, whether in hindcast or independent validation. It can help ECMWF to successfully capture heat events that were widely missed in the original forecasts. Furthermore, it delivers effective improvement in forecast accuracy of the two models for extreme heat waves in August 2006 and 2022. Significance Statement Due to the complex topographic conditions, model-based early warning capabilities, particularly on the S2S scale, remain inadequate in the Sichuan–Chongqing region (SCR) of China, where heat disasters are severe and frequent. We identified an effective correction approach for the daily Tmax of S2S models in this region. Based on the quantile mapping bias correction, the bias correction method proposed is constrained by the complex terrain features (station elevations), key SST background (ENSO phases), and model forecast attributes. Whether in the hindcast or forecast validations, this approach can remarkably improve the prediction skills of Tmax in the China Meteorological Administration (CMA) and European Centre for Medium-Range Weather Forecasts (ECMWF). This correction approach would be an important reference for improving prediction skills in complex terrain areas.",
-  "link": "https://doi.org/10.1175/waf-d-25-0156.1",
-  "authors": "Yumeng Zhou, Yishu Pang, Jie Wu, Changyan Zhou, Yue Wu, Yu Luo",
-  "source": "Weather and Forecasting",
-  "published": "2026-12",
-  "kind": "paper",
-  "boosts": [
-   "extreme"
-  ],
-  "topics": [
-   "Downscaling",
-   "Weather and S2S Forecasting"
-  ],
-  "watch": [],
-  "sim": 0.422,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 36,
-  "first_seen": "2026-12-26T11:02:36+00:00",
-  "pick": false
- },
- "arxiv:2612.22169": {
-  "key": "arxiv:2612.22169",
-  "title": "Nowsemble: Multimodal precipitation ensemble nowcasting with autocorrelated noise",
-  "summary": "We present Nowsemble, a multimodal graph neural network that generates distinct precipitation scenarios every five minutes for two hours over the Nordic radar domain. The model uses raw radar and station observations as separate inputs and a station-adjusted radar archive as its precip- itation target. Nowsemble blends these observations with recent lightning strike counts and the latest analysis from the MetCoOp Ensemble Prediction System (MEPS). This paper extends our earlier multimodal nowcasting study by carrying stochastic state through successive forecast calls. Each member retains a spatially shared processor perturbation, while a correlated decoder state and absolute lead information allow its precipitation field to evolve. A temporal loss matches observed changes across forecast blocks. The resulting members retain organised rain areas while develop- ing different extents and intensities through the two-hour forecast. Local cases show Nowsemble capturing wet and dry areas missed by operational radar advection. Across 91 test initialisations, individual members generally improve the spatial skill of light-to-moderate precipitation relative to advection. Ensemble spread increases with lead time, although the forecasts remain slightly underdispersed.",
-  "link": "https://arxiv.org/abs/2612.22169",
-  "authors": "Ophélia Miralles, Håvard Homleid Haugen, Máté Mile, Christoffer Artturi Elo, Ivar Seierstad, Thomas Nipen",
-  "source": "arXiv",
-  "published": "2026-12-14",
-  "kind": "paper",
-  "boosts": [
-   "precipitation"
-  ],
-  "topics": [
-   "Deep Learning",
-   "Weather and S2S Forecasting"
-  ],
-  "watch": [],
-  "sim": 0.3953,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 35,
-  "first_seen": "2026-12-26T11:02:36+00:00",
-  "pick": false
- },
- "arxiv:2611.30198": {
-  "key": "arxiv:2611.30198",
-  "title": "Geospatial foundation models and deep learning for climate resilience: a review of transfer, uncertainty and decision readiness",
-  "summary": "Geospatial foundation models can reuse information learned from large Earth-observation archives, but their value for climate resilience depends on whether that information transfers to unfamiliar events, regions and observing conditions. This review connects advances in deep learning with the evidence needed for hazard monitoring and early warning. A descriptive audit of 137 full-text hazard-application studies is interpreted alongside a separate corpus of 37 model and benchmark records. Ninety-eight application studies reported an out-of-distribution experiment, whereas headline evaluations included held-out events in 31 studies, regions in 25 and sensors in only two. None of the ten studies coded for geospatial foundation-model fine-tuning used sensor holdout as a headline test. Uncertainty-related methods were recorded in 16 studies, including two with explicitly calibrated probabilistic output. These overlapping counts describe evaluation practice within the coded corpus, not a ranking of model families. We distinguish Earth-observation representation learning from atmospheric forecasting and examine how labels, observability, forecast lead time and decision requirements constrain their contribution across flood, wildfire, drought, heat, cryosphere and cascading-hazard applications. We then develop a decision-backward evaluation framework: define the action and information available when it must be taken, reproduce the relevant shift, retain a matched task-specific baseline, and report misses, false alarms, reliability and end-to-end latency. The framework turns transferability from a broad model claim into a testable requirement for climate adaptation and risk management.",
-  "link": "https://arxiv.org/abs/2611.30198",
-  "authors": "Parastoo Farajpoor, Mohammadreza Narimani",
-  "source": "arXiv",
-  "published": "2026-11-23",
-  "kind": "paper",
-  "boosts": [
-   "uncertainty"
-  ],
-  "topics": [
-   "Deep Learning"
-  ],
-  "watch": [],
-  "sim": 0.429,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 35,
-  "first_seen": "2026-12-26T11:02:36+00:00",
-  "pick": false
- },
- "arxiv:2612.19099": {
-  "key": "arxiv:2612.19099",
-  "title": "HydroGCN: A Graph Neural Network surrogate of a shallow-water model for floodplain water-depth prediction -- application to the Lower Severn floodplain, UK",
-  "summary": "Physics-based hydraulic models provide spatially distributed flood simula- tions but remain computationally expensive, while distributed observations are often too sparse to train data-driven models directly. HydroGCN is a compact graph-based surrogate of the SW2D-DDP shallow-water model that reproduces floodplain water-depth dynamics on the irregular Lower Severn mesh (UK). Trained on 2019--2021 simulations, with 2022 used for model selection and 2023 as an evaluation period, HydroGCN achieved an NSE of 1.000, RMSE of 0.010 m, MAE of 0.002 m, and CSI of 0.995 against SW2D-DDP. Comparisons with recurrent T-GCN across four temporal train- ing configurations showed no statistically significant performance differences. Against Mythe Bridge observations, HydroGCN and SW2D-DDP both achieved an NSE of 0.755 and RMSE of 0.723m. HydroGCN reproduced the 2019--2023 simulation period in 3 min 26 s versus approximately 4 h for SW2D-DDP, providing an indicative 70-fold speed-up.",
-  "link": "https://arxiv.org/abs/2612.19099",
-  "authors": "Fadil Boodoo, Carole Delenne, Franco Alberto Cardillo, Joris Gu{é}rin, Renaud Hostache",
-  "source": "arXiv",
-  "published": "2026-11-25",
-  "kind": "paper",
-  "boosts": [],
-  "topics": [
-   "Deep Learning"
-  ],
-  "watch": [],
-  "sim": 0.445,
-  "why": {
-   "title": "Probabilistic hydrology with generative models",
-   "src": "your interests"
-  },
-  "score": 35,
-  "first_seen": "2026-12-26T11:02:36+00:00",
-  "pick": false
- },
- "arxiv:2612.09865": {
-  "key": "arxiv:2612.09865",
-  "title": "High ENSO Self-Predictability in CM4-Trained SamudrACE Does Not Translate into Better Forecast Skill",
-  "summary": "Coupled climate emulators permit long integrations and large ensembles at low computational cost, but their apparent predictability depends on the variability they reproduce. We assess El Niño-Southern Oscillation (ENSO) predictability in the CM4-trained SamudrACE, an atmosphere-ocean emulator trained on preindustrial GFDL CM4 output. Model-analog forecasts are evaluated against CERA-20C, across models, and within each model's dynamics. Against CERA-20C, SamudrACE- and CM4-based forecasts have similar anomaly correlations through about seven months, lower for SamudrACE at 8-12 months and beyond about 28 months. With CM4 as the target, SamudrACE analog forecasts fall below climatology beyond about nine months. Perfect-model SamudrACE forecasts have higher skill and a weaker spring predictability barrier than perfect-model CM4. This contrast is associated with weaker high-frequency Niño-3.4 variability, a narrower ENSO spectral peak, and more regular ENSO evolution. High perfect-model skill in a coupled emulator can thus accompany altered variability without improving forecasts of a shared target.",
-  "link": "https://arxiv.org/abs/2612.09865",
-  "authors": "Jia-Rui Shi, Laure Zanna, Alistair Adcroft",
-  "source": "arXiv",
-  "published": "2026-12-06",
-  "kind": "paper",
-  "boosts": [
-   "emulator"
-  ],
-  "topics": [
-   "Deep Learning",
-   "Weather and S2S Forecasting"
-  ],
-  "watch": [
-   "Laure Zanna"
-  ],
-  "sim": 0.3548,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 34,
-  "first_seen": "2026-12-26T11:02:36+00:00",
-  "pick": true
- },
- "doi:10.1029/2025ea004918": {
-  "key": "doi:10.1029/2025ea004918",
-  "title": "A Regression Framework for Spatial Downscaling of NASA GEOS‐CF PM 2.5 Predictions in Africa Fusing Satellite Observations, Spatial Covariates, and Ground‐Based Measurements",
-  "summary": "High‐resolution estimates of fine particulate matter (PM 2.5 ) are crucial for exposure assessment. Yet, monitoring is sparse across much of the Global South, and existing 1 km global products have limited calibration in Africa. We downscale satellite‐adjusted PM 2.5 concentrations from NASA's GEOS Composition Forecast (GEOS‐CF, 0.25°) to about 1 km (0.01°) resolution across Africa using satellite observations and spatial covariates, calibrated against U.S. Embassy ground monitors. We use random forest (RF) and ordinary least squares (OLS) regressions. The final model is a continental RF model, with OLS and regional RF models for comparison. RF reproduces the satellite‐adjusted GEOS‐CF concentrations with high fidelity (random 10‐fold R 2 ≈ 0.97), whereas OLS does not. Reaggregating RF predictions to 0.25° shows strong mass‐balance agreement with the satellite‐adjusted GEOS‐CF concentrations ( R 2 ≈ 0.95 vs. ≈ 0.50 for OLS). Within the monitored domain, the calibrated estimates track observations (in‐sample Pearson r ≈ 0.97, random 10‐fold r ≈ 0.68). Including ground measurements reduces the final RF model's mean absolute error against observations from 16.93 to 4.76 μg/m 3 . Temporal transfer to withheld years is moderate ( r ≈ 0.64, R 2 ≈ 0.38), and spatial generalization to withheld cities is weaker ( r ≈ 0.55, R 2 ≈ 0.25). Per‐site monthly correlation under city withholding is stronger in Western (median r ≈ 0.74) and Central (median r ≈ 0.84) Africa than in Eastern (median r ≈ 0.49) and Northern (median r ≈ 0.34) Africa. Overall, this framework provides 1 km monthly and annual PM 2.5 estimates for 2019–2024, informed by GEOS‐CF, satellite observations, and ground measurements, and is suitable for long‐term exposure assessment. It also underscores the need to expand ground‐based monitoring across Africa to improve PM 2.5 estimates.",
-  "link": "https://doi.org/10.1029/2025ea004918",
-  "authors": "Paa O. Sey, Paulina Jaramillo, Albert A. Presto",
-  "source": "Earth and Space Science",
-  "published": "2026-12-26",
-  "kind": "paper",
-  "boosts": [],
-  "topics": [
-   "Downscaling"
-  ],
-  "watch": [],
-  "sim": 0.4325,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 31,
-  "first_seen": "2026-12-26T11:02:36+00:00",
-  "pick": false
- },
- "doi:10.5194/wcd-7-2553-2026": {
-  "key": "doi:10.5194/wcd-7-2553-2026",
-  "title": "Influence of synoptic patterns (NAO vs. WeMO) on rainfall isotopic composition in SE Iberia: A machine learning approach",
-  "summary": "Atmospheric circulation controls moisture transport across the western Mediterranean, but its seasonally resolved imprint on precipitation isotopes in many areas remains poorly understood, limiting the integration of circulation diagnostics with modern isotope monitoring. Southeastern Iberia constitutes an outstanding natural laboratory to identify and quantify the roles and isotopic footprint of the main modes of atmospheric variability in the region; i.e., the Western Mediterranean Oscillation (WeMO) and the North Atlantic Oscillation (NAO); and other local factors, such as altitude and precipitation amount. Here, we combine a multi-altitude (560–1800 m a.s.l.) precipitation-isotope network in Sierra de Segura, a mountain range located in SE Spain with explainable machine-learning methods to quantify how large-scale circulation and precipitation regime control rainfall isotopic composition. After extending the WeMO index forward from 2020, when instrumental measurements end, to 2025 with a physically constrained XGBoost reconstruction based on regional sea-level pressure predictors ( R 2 = 0.85 ± 0.05 in cross-validation over 2010–2020), we analyze 448 rainwater samples collected between 2017 and 2023, of which 406 yielded valid isotopic measurements, aggregated into 205 precipitation-weighted monthly observations (153 wet-season and 52 dry-season) of δ 18 O, δ 2 H and δ 17 O, together with d-excess and 17 O-excess (in 133 observations). As expected, bulk isotope ratios co-vary strongly ( ρ > 0.95), so δ 18 O is used to represent the dominant network-scale signal, while d-excess and 17 O-excess are analysed as second-order parameters. Random Forest models interpreted using SHapley Additive exPlanations (SHAP) reveal a clear seasonal reorganization of controls. During the wet season (October–March), δ 18 O variability is primarily circulation-driven, with the North Atlantic Oscillation acting as the dominant control and the WeMO providing a weaker secondary modulation. In contrast, during the dry season (April–September), δ 18 O is governed by precipitation regime, with precipitation amount overwhelmingly predominating over circulation indices and exhibiting a strongly non-linear, amount-effect response. Back-trajectory clustering of regionally coherent isotope-sampling events supports these contrasting seasonal influences, indicating a small number of recurrent synoptic transport regimes in winter and weaker synoptic organization in summer. Overall, these results provide a transferable, seasonally resolved calibration that links synoptic circulation and precipitation regime to rainfall δ 18 O (and excess parameters) in southeastern Iberia. This innovative framework enables robust interpretation of Mediterranean isotope-based paleoclimate archives by distinguishing circulation-driven wet-season signals from precipitation-regime-driven dry-season variability. It is readily applicable to other climatically complex areas influenced by multiple modes of atmospheric variability and pronounced seasonal contrasts. Furthermore, our results provide a basis for assessing the sensitivity of cave and lake systems to future changes in circulation persistence and rainfall intermittency under ongoing climate change.",
-  "link": "https://doi.org/10.5194/wcd-7-2553-2026",
-  "authors": "Artur Stachnik, Fernando Gázquez, Antonio Lope Morales-González, Mario Morellón, Antonio González-Ramón, Francisco Moral-Martos, Rosario Jiménez-Espinosa, Javier Martín-Chivelet",
-  "source": "Weather and Climate Dynamics",
-  "published": "2026-12-18",
-  "kind": "paper",
-  "boosts": [
-   "precipitation"
-  ],
-  "topics": [
-   "Deep Learning"
-  ],
-  "watch": [],
-  "sim": 0.3964,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 25,
-  "first_seen": "2026-12-26T11:02:36+00:00",
-  "pick": false
- },
- "doi:10.1002/qj.70379": {
-  "key": "doi:10.1002/qj.70379",
-  "title": "Synchronous coupling of artificial intelligence and dynamical models for regional typhoon forecasting",
-  "summary": "A persistent challenge in high‐resolution regional weather prediction is the accumulation of errors during extended integration, which can lead to drift in the large‐scale circulation. To address this, we develop Tropical Regional Atmosphere Model for the South China Sea Artificial Intelligence Coupled (TRAMS‐AIC) model, a synchronous hybrid modeling framework that integrates artificial intelligence weather prediction with a regional model to evaluate the impacts of interior coupling on tropical cyclone evolution. Instantaneous differences between Pangu‐Weather fields and the dynamical core of the China Meteorological Administration (CMA) TRAMS are converted into coupling tendencies. These terms are embedded directly into the semi‐implicit semi‐Lagrangian Helmholtz solver. We find that synchronous coupling reduces long‐lead track errors for moderate and strong typhoons, with less consistent benefits for weak typhoons. Though the hybrid framework reduces the variance of intensity errors across the evaluated forecast samples relative to CMA‐TRAMS, it can further weaken simulated intensity in extreme cases such as Super Typhoon Ragasa (2025). Diagnostics of this case show weaker inner‐core circulation and ascent, a less pronounced warm core and lower resolved mesoscale kinetic energy in the configuration without explicit scale separation than in CMA‐TRAMS. Coupling kinetic energy tendency cospectra indicates negative direct contributions from momentum coupling over parts of the 100–400 km wavelength range. These contributions are weaker when interior coupling is restricted to large scales. These findings suggest a potential trade‐off between large‐scale environmental correction and inner‐core intensity in the full‐variable configuration, motivating further assessment of scale‐selective and spatially weighted coupling.",
-  "link": "https://doi.org/10.1002/qj.70379",
-  "authors": "Liwen Wang, Zhaoli Yang, Wenjian Deng, Mingyu Li, Yang Shi, Qun Tian, Mengjie Li, Guangfeng Dai",
-  "source": "Quarterly Journal of the Royal Meteorological Society",
-  "published": "2026-12-26",
-  "kind": "paper",
-  "boosts": [
-   "extreme"
-  ],
-  "topics": [
-   "Deep Learning",
-   "Weather and S2S Forecasting"
-  ],
-  "watch": [],
-  "sim": 0.3573,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 24,
-  "first_seen": "2026-12-26T11:02:36+00:00",
-  "pick": false
- },
- "doi:10.1029/2025ms005632": {
-  "key": "doi:10.1029/2025ms005632",
-  "title": "Global Ocean and Sea Ice Variability Simulated in Eddy‐Permitting Coupled Models: SINTEX‐F3 and CMIP6 HighResMIP",
-  "summary": "Most climate models cannot fully resolve ocean mesoscale eddies with a horizontal scale of approximately 100 km due to computational resource constraints. To mitigate this limitation, an eddy‐permitting climate model with an ocean resolution on the order of 25 km, SINTEX‐F3, was developed. Compared to other eddy‐permitting climate models from CMIP6 HighResMIP, SINTEX‐F3 demonstrates a cold bias in the mid‐high latitudes and a weaker El Niño‐Southern Oscillation (ENSO). Despite this, SINTEX‐F3 realistically reproduces other tropical climate phenomena such as the Atlantic Niño/Niña, indicating less dependence of the phenomena on ENSO in the model. SINTEX‐F3 captures the mesoscale sea surface temperature and surface heat flux variability in some western boundary current regions. SINTEX‐F3 also simulates the mean state and variability of sea ice in the Antarctic more accurately than those in the Arctic. Despite remaining challenges including the cold temperature bias and the underrepresentation of ENSO variability, the model shows strong potential as a tool for simulating and predicting global ocean and sea ice variability on an eddy‐permitting scale.",
-  "link": "https://doi.org/10.1029/2025ms005632",
-  "authors": "Yushi Morioka, Eric Maisonnave, Sébastien Masson, Clement Rousset, Luis Kornblueh, Marco Giorgetta, Masami Nonaka, Swadhin K. Behera",
-  "source": "Journal of Advances in Modeling Earth Systems",
-  "published": "2026-12",
-  "kind": "paper",
-  "boosts": [
-   "cmip6"
-  ],
-  "topics": [
-   "Climate Modelling"
-  ],
-  "watch": [],
-  "sim": 0.328,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 13,
-  "first_seen": "2026-12-26T11:02:36+00:00",
-  "pick": false
- },
- "doi:10.1002/qj.70366": {
-  "key": "doi:10.1002/qj.70366",
-  "title": "Extreme‐wind bow echoes and their differentiated pre‐convective environments over North China",
-  "summary": "Bow echoes (BEs) frequently produce damaging surface winds, yet predicting extreme wind gusts associated with BEs remains a major challenge. Based on in‐situ observations and European Centre for Medium‐Range Weather Forecasts Reanalysis v5 data, this study conducted comparative statistical analysis of extreme‐wind‐gust‐producing BEs (EWBEs, 26 cases) and non‐EWBEs (NEWBEs, 18 cases) over North China in the warm season (April–September) during 2020–2025. Results showed that, despite comparable spatial scales, EWBEs exhibit substantially stronger wind gusts, more intense cold pools, and more extensive cold‐pool and damaging‐wind extents than NEWBEs do. The marked differences in synoptic patterns and environmental parameters between the two BE types suggest potential for predicting extreme wind gusts from environmental conditions. Generally, EWBEs are characterized by stronger dynamical forcing, notable baroclinicity, a drier and colder mid‐level environment, and lower moisture. Key environmental factors distinguishing EWBEs from NEWBEs include total precipitable water, temperature difference between 850 and 500 hPa, downdraft convective available potential energy, and 0–6 km bulk shear. However, some predictors, such as the most unstable convective available potential energy and the 850–500 hPa pseudo‐equivalent potential temperature difference, show limited skill in distinguishing extreme wind events over North China, even though their effectiveness in North America is well established. Therefore, a new composite index was proposed to identify EWBEs in North China. Additionally, distinct environmental patterns account for differences in monthly and diurnal variation, storm moving speed, and areas of propagation between EWBEs and NEWBEs. These findings advance the understanding of BEs and their associated extreme wind gusts, and support improved operational forecasting.",
-  "link": "https://doi.org/10.1002/qj.70366",
-  "authors": "Yancha Cao, Xiuming Wang, Jie Sheng, Xiaolin Shen, Yani Zhang, Yongguang Zheng, Shan Hua",
-  "source": "Quarterly Journal of the Royal Meteorological Society",
-  "published": "2026-12-26",
-  "kind": "paper",
-  "boosts": [
-   "extreme"
-  ],
-  "topics": [
-   "Climate Modelling",
-   "Weather and S2S Forecasting"
-  ],
-  "watch": [],
-  "sim": 0.362,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 12,
-  "first_seen": "2026-12-26T11:02:36+00:00",
-  "pick": false
- },
- "arxiv:2612.40160": {
-  "key": "arxiv:2612.40160",
-  "title": "Product Error Networks: A Deep Learning Framework for Probabilistic Bias Correction of Radar Rainfall Errors across CONUS",
-  "summary": "Ground radar networks supply near-real-time precipitation observations over large areas, providing essential decision support to transportation managers, aviators, hydrologists, and meteorologists across the contiguous United States (CONUS). For practical reasons, raw radar observations are processed into gridded datasets that enable additional applications to hydrologic modeling, water balance studies, and forecast validation. However, these products are known to degrade substantially in regions with coverage gaps and complex mountainous terrain, including large swaths of California and the Pacific Northwest. While machine learning methods have been proposed for deterministic bias correction, prior studies have been limited to regional or local scales and focus on daily rather than hourly precipitation. In practice, stakeholders need hourly estimates of both product bias and uncertainty across the U.S. to make informed decisions and support probabilistic modeling applications. To address this gap, we propose a deep learning framework that generates probabilistic bias corrections of the Multi-Radar Multi-Sensor (MRMS) radar QPE across CONUS at hourly-to-daily timescales. Our proposed product error networks learn to correct diverse and event-specific error sources (overshooting, beam blockage, radar outages) by mapping from auxiliary variables to surface observations. Evaluated during 2025 (a full year of test data), our method enhances both deterministic and probabilistic MRMS skill in the West---reducing hourly mean absolute error by 23.2% while improving probability score by 21.4% compared to established probabilistic models. Our results demonstrate that product error networks enhance the real-world utility of gridded radar rainfall products by correcting systematic biases and generating high-resolution uncertainty estimates, information which is currently unavailable in operations.",
-  "link": "https://arxiv.org/abs/2612.40160",
-  "authors": "Levi Harris, Danish Mansoor, Auroop Ganguly",
-  "source": "arXiv",
-  "published": "2026-12-24",
-  "kind": "paper",
-  "boosts": [
-   "precipitation",
-   "uncertainty"
-  ],
-  "topics": [
-   "Downscaling",
-   "Deep Learning"
-  ],
-  "watch": [],
-  "sim": 0.4512,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 63,
-  "first_seen": "2026-12-25T11:37:49+00:00",
-  "pick": true
- },
- "doi:10.1029/2026ef008783": {
-  "key": "doi:10.1029/2026ef008783",
-  "title": "Projected Changes in Peak Discharge Globally Across Different Scenarios",
-  "summary": "Projecting future changes in global flooding is difficult because flood‐generating mechanisms vary by region and season. Here we assess future changes in peak discharge at the global scale by applying a climate‐informed statistical attribution‐and‐projection framework to thousands of streamgauges worldwide. For each streamgauge, we first establish a robust statistical relationship between fundamental climate drivers (i.e., basin‐averaged precipitation and temperature) and peak discharge at the seasonal level, with seasons serving as proxies for different flood‐generating mechanisms and processes. Out of the initial 9,023 streamgauges, 5,720 showing good model performance are selected for future projections of flood extremes, with 77% located in North America and Europe. By forcing the developed statistical models with seasonal climate drivers derived from global climate models of the Coupled Model Intercomparison Project Phase 6, we evaluate how peak discharge is projected to change during the 21st century under different scenarios, stratifying the results by climate type and hemisphere. Our results show that temperate and cold regions are projected to experience the most widespread increases in flood magnitude, followed by tropical regions, primarily driven by increases in precipitation during dominant flood seasons. In contrast, arid and polar regions exhibit more mixed flood magnitude changes, consistent with competing effects of precipitation changes and reduced antecedent water storage (e.g., soil moisture, snowpack). Across all climate regions, changes in flood magnitude are more prevalent under higher‐emission scenarios. These results provide physically interpretable, seasonal, and scenario‐specific peak‐flow projections to support flood‐risk management and adaptation planning.",
-  "link": "https://doi.org/10.1029/2026ef008783",
-  "authors": "Hanbeen Kim, Gabriele Villarini, Jeffrey McCollum, Sarah Maebius",
-  "source": "Earth's Future",
-  "published": "2026-12",
-  "kind": "paper",
-  "boosts": [
-   "precipitation",
-   "extreme"
-  ],
-  "topics": [
-   "Climate Modelling"
-  ],
-  "watch": [],
-  "sim": 0.4531,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 42,
-  "first_seen": "2026-12-25T11:37:49+00:00",
-  "pick": true
- },
- "arxiv:2612.24248": {
-  "key": "arxiv:2612.24248",
-  "title": "De-noising and Signal Separation in GRACE-type Temporal Gravity Data Using Deep Learning",
-  "summary": "Time-variable gravity data from the Gravity Recovery and Climate Experiment (GRACE) and its successor GRACE Follow-On (GRACE-FO) contain many superimposed mass change signals and strong correlated noise. Conventional processing suppresses the noise by smoothing filters and removes non-targeted signals using physical background models. Since filtering leaves residual noise and attenuates small-scale signals, and background model errors propagate to the extracted target signal, we explore an alternative strategy based on deep learning (DL) that jointly de-noises the data and separates the individual signals. The multi-channel U-Net algorithm co-estimates the noise together with terrestrial water storage (TWS), ice mass and barystatic sea level signals from unfiltered GRACE-type Level 2B data in one step, relying on pattern recognition in the space domain. The characteristic spatial patterns of each component are learned through supervised training on signals from the ESA Earth System Model and a numerically simulated noise component including the main error sources of monthly GRACE solutions. Tested on unfiltered GRACE-FO Level 2B data from 2020, the trained algorithm reduces open-ocean noise amplitudes by 63-96 % compared to VDK-filtered solutions. The predicted signal components are consistent with established Level 3 products at large spatial scales and in the time domain, while preserving more signal energy for TWS features of 440 km half-wavelength and smaller and better localizing intra-annual ice mass changes in Greenland than corresponding GravIS Level 3 products. Trained on suitable simulated noise patterns, the algorithm could also be applied to data of future satellite gravity missions.",
-  "link": "https://arxiv.org/abs/2612.24248",
-  "authors": "Betty Heller-Kaikov, Marius Schlaak, Roland Pail, Benedikt Soja",
-  "source": "arXiv",
-  "published": "2026-12-15",
-  "kind": "paper",
-  "boosts": [],
-  "topics": [
-   "Deep Learning",
-   "Climate Modelling"
-  ],
-  "watch": [],
-  "sim": 0.4086,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 34,
-  "first_seen": "2026-12-25T11:37:49+00:00",
-  "pick": true
- },
- "arxiv:2612.40380": {
-  "key": "arxiv:2612.40380",
-  "title": "Do Embeddings Know the Physical States? A Benchmark for Representations of Environmental Ecosystems",
-  "summary": "Deep learning-based approaches in scientific modeling, including end-to-end models, self-supervised encoders, and time-series foundation models, use embeddings as compact representations intended to capture the underlying state of a physical system. Yet, whether these embeddings actually preserve the information needed to characterize that state remains largely untested. We present a benchmark for frozen embeddings across three environmental systems, including 509 U.S. river basins from CAMELSH (daily, 1985-2024), the ocean from a 3,000-year iCESM climate-model simulation, and soil methane uptake measured at 793 chamber sites worldwide, with most variability occurring across sites. Each embedding is tested on (a) predicting the current and future target, (b) the physics of its decoded state and the predictability of its latent dynamics, (c) corruption of the embedding or the inputs, and (d) training constraints on the decoded physics or the latent dynamics. We compare 13 methods, including reconstruction, contrastive (TS2Vec, CEBRA, CoST), and joint-embedding (JEPA) models and frozen foundation models (Time-MoE, Chronos-2). Our results reveal substantial differences in how well different methods capture the physical states of environmental systems. Our findings highlight the importance of evaluating scientific embeddings not only by their predictive performance, but also by the physical information they preserve, their robustness, and the consistency of their decoded states.",
-  "link": "https://arxiv.org/abs/2612.40380",
-  "authors": "Yingda Fan, Chonghao Qiu, Rongchao Dong, Yuan Zhang, Dajun Zhang, Runlong Yu, Yiqun Xie, Xiaowei Jia",
-  "source": "arXiv",
-  "published": "2026-12-24",
-  "kind": "paper",
-  "boosts": [],
-  "topics": [
-   "Deep Learning",
-   "Climate Modelling"
-  ],
-  "watch": [],
-  "sim": 0.4247,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 34,
-  "first_seen": "2026-12-25T11:37:49+00:00",
-  "pick": true
  },
  "doi:10.21203/rs.3.rs-7092806/v1": {
   "key": "doi:10.21203/rs.3.rs-7092806/v1",
@@ -10030,7 +10031,7 @@
    "Climate Modelling"
   ],
   "watch": [],
-  "sim": 0.6129,
+  "sim": 0.613,
   "why": {
    "title": "Generative precipitation downscaling over India",
    "src": "your interests"
@@ -11197,7 +11198,7 @@
    "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
    "src": "your paper"
   },
-  "score": 60,
+  "score": 59,
   "first_seen": "2026-11-30T15:37:59+00:00"
  },
  "doi:10.1109/iceca70594.2026.11790225": {
@@ -11327,302 +11328,6 @@
   "topics": [],
   "watch": [],
   "first_seen": "2026-11-30T15:37:59+00:00"
- },
- "doi:10.5281/zenodo.19614573": {
-  "key": "doi:10.5281/zenodo.19614573",
-  "title": "AI-Based Climate Change Forecasting Models",
-  "summary": "Climate change forecasting demands models that capture complex nonlinear interactions across atmospheric, oceanic,and terrestrial systems at spatial and temporal scales ranging from regional weather patterns to century-scale globaltrends. Physics-based general circulation models (GCMs) remain the gold standard for climate projection but arecomputationally expensive and struggle with sub-grid-scale processes that must be parameterised rather than resolved.This study evaluates six AI-based approaches -- convolutional LSTMs, graph neural networks on climate grids, Fourierneural operators (FNO), vision transformers applied to reanalysis fields, hybrid physics-ML models (ML-correctedGCMs), and ensemble gradient-boosted models for regional downscaling -- across four climate forecasting tasks: globaltemperature anomaly prediction (ERA5, 1979-2021, 1-12 month horizons), regional precipitation forecasting (E-OBSEuropean gridded data, seasonal), extreme event detection (tropical cyclone genesis from ERA5 fields), and statisticaldownscaling (CMIP6 coarse-resolution to 0.1-degree regional fields). A total of 2,160 experiments were conducted usingstandardised train-validation-test splits respecting temporal ordering. The hybrid physics-ML model achieved the lowesttemperature RMSE at 6-month horizon (0.24 +- 0.03 K vs. 0.38 +- 0.04 K for the persistence baseline and 0.32 +- 0.04 Kfor the pure ML ConvLSTM), confirming that physics-informed architectures outperform pure data-driven approaches onclimate time scales. The FNO achieved the best spatial pattern reconstruction (SSIM = 0.92 +- 0.02 for globaltemperature fields) at 1,000x lower computational cost than equivalent GCM resolution. For extreme events, the visiontransformer achieved the highest tropical cyclone genesis detection AUC (0.924 +- 0.008) by capturing large-scaleatmospheric patterns across hemispheric fields. Gradient-boosted downscaling achieved the smallest regionalprecipitation bias (2.4 +- 0.8 mm/month) at 50x lower cost than dynamical downscaling. A practical model selectionframework mapping forecast horizon, spatial resolution requirements, and computational budget to recommended AIapproaches is proposed.",
-  "link": "https://doi.org/10.5281/zenodo.19614573",
-  "authors": "Noah Ivanov, D. Dubois, Erik Ivanov",
-  "source": "Bio-QI Journal",
-  "published": "2022",
-  "kind": "rec",
-  "boosts": [
-   "cmip6",
-   "precipitation",
-   "extreme"
-  ],
-  "topics": [
-   "Downscaling",
-   "Deep Learning",
-   "Climate Modelling"
-  ],
-  "watch": [],
-  "sim": 0.5591,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 87,
-  "first_seen": "2026-11-29T13:29:51+00:00"
- },
- "doi:10.21203/rs.3.rs-9234437/v1": {
-  "key": "doi:10.21203/rs.3.rs-9234437/v1",
-  "title": "Spatiotemporal Neural Networks for Forecasting Climate-Related Disasters in Sub-Saharan Africa",
-  "summary": "Climate-related disasters such as floods, droughts, and heatwaves are significant threats to livelihoods and development in Sub-Saharan Africa. Accurate prediction of these hazards is difficult due to inadequate meteorological data and spatial inconsistencies, as well as the intricate interaction of various climatic parameters. In this paper, spatiotemporal neural networks (STNNs) are explored as a tool in disaster prediction, and their various architectures, namely Convolutional LSTMs (ConvLSTMs), Graph Neural Networks (GNNs), and Transformers, are compared, and a novel hybrid fusion framework is proposed. Datasets from satellite imagery (MODIS and Sentinel), reanalysis (ERA5 and CHIRPS), and ground-based weather stations are preprocessed to create multivariate input datasets consisting of rainfall, temperature, soil moisture, and vegetation indices. Composite loss functions are utilized in training all models, and a series of metrics are utilized to evaluate performance, namely RMSE, precision, recall, F1-score, and lead-time accuracy. k-fold cross-validation is utilized in validating results in regional case studies in Nigeria, Ethiopia, and South Africa. It is established that ConvLSTMs are optimal in flood prediction, GNNs in drought monitoring, and Transformers in heatwave prediction. Nevertheless, it is also established that a hybrid fusion model is superior to all individual models in all metrics, achieving a minimum RMSE of 0.31, a maximum F1-score of 0.89, and a maximum lead-time accuracy of 8.1 days. Regional evaluations also demonstrate that hybrid STNNs are adaptable to various regional hazards, and variable-based evaluations indicate that rainfall and soil moisture are key predictors of disaster occurrences.",
-  "link": "https://doi.org/10.21203/rs.3.rs-9234437/v1",
-  "authors": "T. P. Ogundunmade, C. Udomboso, Aderonke Ajefolakemi",
-  "source": "Research Square",
-  "published": "2026",
-  "kind": "rec",
-  "boosts": [],
-  "topics": [
-   "Deep Learning",
-   "Climate Modelling"
-  ],
-  "watch": [],
-  "sim": 0.4394,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 44,
-  "first_seen": "2026-11-29T13:29:51+00:00"
- },
- "doi:10.1109/jstars.2026.3744755": {
-  "key": "doi:10.1109/jstars.2026.3744755",
-  "title": "Ocean Front Prediction With a Spatiotemporal Hybrid Deep Network",
-  "summary": "Accurate prediction of ocean front evolution is critical for climate research, marine ecosystem management, and underwater acoustic applications, yet remains exceptionally challenging due to the multiscale, nonlinear, and strongly coupled spatiotemporal dynamics inherent in mesoscale processes. This article investigates a domain-specific formulation for ocean front forecasting, namely structure-aware residual prediction of the SST-gradient field (Ocean Front Prediction Network, OFPNet). The formulation is implemented using established spatial, temporal, feature-fusion, and structural-loss components, whose roles are coordinated to test this hypothesis. A gated convolutional long short-term memory with dual memory states is designed to enhance the model‘s capacity for capturing information across multiple temporal scales, and a cross-attention-based fusion mechanism that adaptively integrates spatial and temporal representations. To overcome the limitations of conventional pixelwise loss functions in frontal zone characterization, a multicomponent loss strategy is introduced, combining gradient loss, frontal structure similarity loss, and total variation regularization to jointly optimize numerical accuracy, morphological fidelity, and edge sharpness. Extensive experiments conducted on Moving MNIST and two satellite-derived sea surface temperature datasets (OISST and JCOPE2M) demonstrate that OFPNet achieves highly competitive performance against competitive performance against the evaluated spatiotemporal baselines spatiotemporal prediction models. Specifically, OFPNet demonstrates clear advantages in numerical accuracy (RMSE, MAE) and global morphological fidelity (Hu Similarity), underscoring its superior capability to preserve the complex geometry. Notably, OFPNet achieves substantial improvements in structural similarity and Hu moment invariance metrics, underscoring its superior capability to preserve the complex geometry and continuity of thermal fronts over forecasting horizons up to seven days. While true ocean front dynamics are governed by multiphysics processes, and the current results do not yet demonstrate a physically consistent ocean front forecasting system, the proposed framework offers a robust, structurally-aware, data-driven approach for forecasting the kinematic evolution of sea surface temperature fronts. It is important to clarify that OFPNet directly predicts the continuous SST gradient magnitude field (a gridded scalar field representing frontal intensity at each pixel) from which discrete frontal structures are subsequently extracted via a postprocessing pipeline. Our framework is, therefore, best characterized as gradient-field prediction with structure-aware optimization, rather than an explicit front-dynamics simulator that predicts the trajectories, births, and deaths of individual fronts. This distinction shapes both our methodological design and evaluation strategy.",
-  "link": "https://doi.org/10.1109/jstars.2026.3744755",
-  "authors": "Xiang Wan, Lei Zhang, Mao-Lin Li, Xiao-Dong Ma, Weishuai Xu",
-  "source": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
-  "published": "2026",
-  "kind": "rec",
-  "boosts": [],
-  "topics": [
-   "Deep Learning",
-   "Weather and S2S Forecasting"
-  ],
-  "watch": [],
-  "sim": 0.4119,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 30,
-  "first_seen": "2026-11-29T13:29:51+00:00"
- },
- "doi:10.1007/s13762-026-07373-0": {
-  "key": "doi:10.1007/s13762-026-07373-0",
-  "title": "Transformer-driven spatiotemporal deep learning for environmental wildfire risk assessment: spatiotemporal wildfire risk modeling",
-  "summary": "",
-  "link": "https://doi.org/10.1007/s13762-026-07373-0",
-  "authors": "M. K. Saeed, S. Ghorashi, M. Alahmadi, F. M. Nafie, A. Yahya, E. Muniyandy",
-  "source": "International Journal of Environmental Science and Technology",
-  "published": "2026-10-05",
-  "kind": "rec",
-  "boosts": [],
-  "topics": [
-   "Deep Learning"
-  ],
-  "watch": [],
-  "sim": 0.4209,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 27,
-  "first_seen": "2026-11-29T13:29:51+00:00"
- },
- "doi:10.20944/preprints202510.1530.v1": {
-  "key": "doi:10.20944/preprints202510.1530.v1",
-  "title": "Explainable Hybrid CNN-LSTM Framework with IG-Based Attribution Analysis for Robust Multi-Layer Soil Moisture Prediction in Tropical Cocoa Plantations",
-  "summary": "Accurate root-zone soil moisture prediction is critical for precision irrigation and sustainable crop management, yet it remains challenging due to the complex spatiotemporal interactions between soil and climate. This study presents an optimized hybrid deep learning framework that combines Convolutional Neural Networks (CNN) for feature extraction with Long Short-Term Memory (LSTM) networks for temporal sequence modelling to predict soil moisture across five subsurface layers M1-M5 (5-105 cm) in Malaysian cocoa plantations. A systematic lag optimization revealed that a 7-day lag provides the best balance between complexity and predictive accuracy, enhancing temporal feature learning. To improve transparency, Integrated Gradients (IGs) based attribution analysis was applied to identify the most influential climatic and temporal drivers at varying depths. Robustness was further validated by injecting Gaussian noise (5-20%) into meteorological inputs, showing minimal accuracy degradation. Across all layers and zones, the optimized framework consistently achieved strong predictive performance (R² > 0.94) with low error values (average RMSE ≈ 0.72, MAE ≈ 0.41, MAPE < 3%). These findings demonstrate that hyper-tuned hybrid CNN-LSTM models, when combined with explainable AI and robustness analysis, can deliver reliable and interpretable soil moisture forecasts. The framework provides a practical foundation for data-driven irrigation scheduling and adaptive water management in tropical agro-ecosystems and can be extended to broader agricultural applications.",
-  "link": "https://doi.org/10.20944/preprints202510.1530.v1",
-  "authors": "S. M. Shawon, M. Zaman, Shamala Maniam, Y. Tee, H. Wong",
-  "source": "Preprints.org",
-  "published": "2025",
-  "kind": "rec",
-  "boosts": [],
-  "topics": [
-   "Deep Learning"
-  ],
-  "watch": [],
-  "sim": 0.4371,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 27,
-  "first_seen": "2026-11-29T13:29:51+00:00"
- },
- "doi:10.3390/s26206588": {
-  "key": "doi:10.3390/s26206588",
-  "title": "Regional Multi-Well Groundwater Level Forecasting in Sensor-Based Monitoring Networks Using a GCN-LSTM Framework",
-  "summary": "Highlights What are the main findings? The proposed GCN-LSTM framework effectively forecasts groundwater levels across 56 monitoring wells by jointly modeling spatial relationships and temporal dependencies. Incorporating rainfall and water temperature as additional inputs improves forecasting performance and enhances the capability to capture groundwater level fluctuations. What are the implications of the main findings? Graph-based deep learning provides a promising approach for exploiting spatial information in regional groundwater monitoring networks. The proposed framework supports intelligent groundwater monitoring and forecasting under different levels of sensor data availability. Abstract Groundwater level forecasting is essential for groundwater monitoring and sustainable water resource management in urban regions. This study proposes a graph-based spatiotemporal forecasting framework for regional multi-well groundwater prediction using a Graph Convolutional Network Long Short-Term Memory (GCN-LSTM) model. Daily sensor-derived observations from 56 monitoring wells in Chengdu, China, collected from 2019 to 2023, are used to construct a graph representing inter-well spatial relationships. The GCN component captures spatial dependencies among wells, while the LSTM component models temporal variations in groundwater levels. Two data-availability scenarios are evaluated: a reduced-input setting and a multi-factor setting incorporating rainfall and water temperature. Results demonstrate that the proposed framework provides reliable groundwater level forecasts across multiple wells under both scenarios, and the inclusion of additional temporal variables improves the prediction of groundwater fluctuations. A network-wide controlled comparison under the S+W setting further shows that GCN-LSTM outperforms the conventional LSTM baseline across the 56-well monitoring network, supporting the contribution of inter-well spatial modeling to regional groundwater level forecasting. The findings highlight the potential of graph-based deep learning for regional groundwater forecasting and intelligent sensor-based monitoring networks.",
-  "link": "https://doi.org/10.3390/s26206588",
-  "authors": "Ke-Fan Chen, S. Dian, Xiao-Ying Li, Hong-Wei Fang",
-  "source": "Italian National Conference on Sensors",
-  "published": "2026-10-01",
-  "kind": "rec",
-  "boosts": [],
-  "topics": [
-   "Deep Learning"
-  ],
-  "watch": [],
-  "sim": 0.4335,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 26,
-  "first_seen": "2026-11-29T13:29:51+00:00"
- },
- "doi:10.1126/sciadv.aeh5673": {
-  "key": "doi:10.1126/sciadv.aeh5673",
-  "title": "Physics-informed and data-efficient machine learning for storm surge forecasting during typhoons",
-  "summary": "This study addresses the challenge of accurately forecasting storm surges during tropical cyclones, which is crucial in reducing coastal damages. We develop a physics-informed and data-efficient model, a storm surge neural network (SSNN), that embeds shallow water equations into a machine learning (ML) framework with a specifically designed piecewise loss function to effectively incorporate physical constraints. The SSNN is iteratively trained to make rolling forecast and can produce more accurate forecasts than a standard data-driven model even with a smaller size of training data. The improvement in the performance by the SSNN model is evident, particularly in coastal areas with varying strong winds. This is especially true for forecasts beyond 16 hours, where the data-driven model struggles to provide accurate predictions. Combining physics with ML could offer a promising way to improve storm surge forecasting and support coastal hazard preparedness.",
-  "link": "https://doi.org/10.1126/sciadv.aeh5673",
-  "authors": "Hua-Rong Xie, Chang-Ming Dong, Yu-Li Liu, Xing-Ru Feng, Zhi-Feng Wang",
-  "source": "Science Advances",
-  "published": "2026-11-13",
-  "kind": "rec",
-  "boosts": [],
-  "topics": [
-   "Deep Learning"
-  ],
-  "watch": [],
-  "sim": 0.4047,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 22,
-  "first_seen": "2026-11-29T13:29:51+00:00"
- },
- "doi:10.1109/metrosea71084.2026.11802333": {
-  "key": "doi:10.1109/metrosea71084.2026.11802333",
-  "title": "Statistical Downscaling of Sea Surface Temperature Projections over the Adriatic Sea",
-  "summary": "",
-  "link": "https://doi.org/10.1109/metrosea71084.2026.11802333",
-  "authors": "Leonardo Saccotelli, A. De Lorenzis, G. Verri, R. Maglietta",
-  "source": "2026 International Workshop on Metrology for the Sea; Learning to Measure Sea Health Parameters (MetroSea)",
-  "published": "2026-10-05",
-  "kind": "rec",
-  "boosts": [],
-  "topics": [
-   "Downscaling"
-  ],
-  "watch": [],
-  "sim": 0.4046,
-  "why": {
-   "title": "Resolution effects on climate impact indicators",
-   "src": "your interests"
-  },
-  "score": 22,
-  "first_seen": "2026-11-29T13:29:51+00:00"
- },
- "doi:10.1088/3049-4753/aeb0ab": {
-  "key": "doi:10.1088/3049-4753/aeb0ab",
-  "title": "Improving U-Nets for spatiotemporal deep learning of ensemble-based atmospheric composition forecasts",
-  "summary": "Artificial intelligence models for atmospheric chemistry provide a computationally efficient alternative for ensemble forecasting of atmospheric composition. We present a controlled study of U-Net architectural enhancements for emulating ensemble forecasts from NASA’s Goddard Earth Observing System Composition Forecasting (GEOS-CF) model, building on the Air Quality conditional Generative Adversarial Network (AQcGAN). Using a 32-member GEOS-CF ensemble for 2021, partitioned across ensemble members, we compare two- and three-dimensional U-Nets, wide-residual blocks, Fourier and spherical Fourier neural operator (SFNO) layers, and Tucker-factorized Fourier weights. Forecasts are evaluated using ensemble-mean and ensemble-variance root mean square error (RMSE), spherical leave-one-out fair continuous ranked probability score (CRPS), and a spherical leave-one-out spread-skill ratio. Increasing Fourier neural operator (FNO) presence across spatial resolutions improves ensemble-mean RMSE and fair CRPS but can increase under-dispersion, with pollutant-dependent exceptions. SFNO layers and Fourier-weight compression retain much of the mean and marginal-distribution skill with fewer parameters and occupy distinct skill-calibration-complexity regimes. Metric-specific parameter-scaling analysis of the controlled compression family further shows that parameter count alone does not explain the behavior of the related architectures. Frequency-resolved analysis indicates that FNO layers reduce ensemble-mean spectral error across spatial scales without qualitatively altering the underlying spectral bias. A spherical 99th-percentile diagnostic shows that upper-tail area is reproduced much more closely for the ensemble mean than for the ensemble variance. Integrating FNO and SFNO configurations into newly-trained AQcGANs improves ensemble-mean RMSE, ensemble-variance RMSE, and fair CRPS relative to the original AQcGAN, while calibration changes are pollutant dependent. These results demonstrate that operator-augmented residual U-Nets can improve low-resource ensemble emulation, while also showing that forecast skill and dispersion calibration must be assessed separately. All models remain feasible for training and inference on a single GPU. Appendices include initial experimentation on ERA5 data and exploration of U-Nets with spherically-equivariant convolutional blocks on spherical shallow water equations.",
-  "link": "https://doi.org/10.1088/3049-4753/aeb0ab",
-  "authors": "Collin Kofroth, Jennifer Sleeman, C. Ribaudo, Adeline Hillier, Caroline Tang, Alexander Chen, P. Castellanos, Viral Shah",
-  "source": "Machine Learning: Earth",
-  "published": "2026-10-06",
-  "kind": "rec",
-  "boosts": [],
-  "topics": [
-   "Deep Learning",
-   "Weather and S2S Forecasting"
-  ],
-  "watch": [],
-  "sim": 0.4206,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 21,
-  "first_seen": "2026-11-29T13:29:51+00:00"
- },
- "doi:10.3390/electronics15204596": {
-  "key": "doi:10.3390/electronics15204596",
-  "title": "Spatial-Gating Dual-Branch Feature-Learning Network for Marine Environmental-Parameter Downscaling",
-  "summary": "High-resolution marine environmental fields are essential for ocean monitoring, forecasting, and coastal applications, but the spatial resolution of reanalysis products may be insufficient for representing localized gradients and fine-scale structures. This study proposes a spatial-gating dual-branch feature downscaling network (SG-DFDS) for fixed-scale marine environmental-parameter downscaling. Parallel large- and small-kernel pathways are designed to capture spatial information at different receptive-field scales, while a spatial gating unit adaptively modulates feature responses in the large-kernel branch. Experiments were conducted using hourly ERA5 fields from January 2020 to December 2021 over the seas surrounding China for wind speed (WS), mean wave direction (MWD), mean wave period (MWP), and significant wave height (SWH) at 2× and 4× scale factors. SG-DFDS achieved the best overall PSNR, SSIM, and MAE among the evaluated interpolation- and learning-based methods. At 4×, its PSNR improvements over the strongest comparison models ranged from approximately 0.20 to 1.09 dB across the four parameter tasks. Ablation experiments further verified the contributions of both the dual-branch feature structure and the spatial gating unit.",
-  "link": "https://doi.org/10.3390/electronics15204596",
-  "authors": "Li-Wen Ma, Ling-Ling Chen, Ruo-Chu Cui, Ling-Lei He",
-  "source": "Electronics",
-  "published": "2026-10-09",
-  "kind": "rec",
-  "boosts": [],
-  "topics": [
-   "Downscaling",
-   "Climate Modelling"
-  ],
-  "watch": [],
-  "sim": 0.4454,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 21,
-  "first_seen": "2026-11-29T13:29:51+00:00"
- },
- "doi:10.1109/smc63593.2026.11788124": {
-  "key": "doi:10.1109/smc63593.2026.11788124",
-  "title": "Towards Accurate Precipitation Forecasting: A Multi-Scale Attention-Based Temporal-Spatial Fusion Approach",
-  "summary": "",
-  "link": "https://doi.org/10.1109/smc63593.2026.11788124",
-  "authors": "Shuang-Lin Liu, Guo-Jing Zhang, Xiao-Ying Wang, Li Wu, Qin Guan",
-  "source": "IEEE International Conference on Systems, Man and Cybernetics",
-  "published": "2026-10-04",
-  "kind": "rec",
-  "boosts": [
-   "precipitation"
-  ],
-  "topics": [],
-  "watch": [],
-  "sim": 0.4029,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 19,
-  "first_seen": "2026-11-29T13:29:51+00:00"
- },
- "doi:10.1007/s12206-026-1021-3": {
-  "key": "doi:10.1007/s12206-026-1021-3",
-  "title": "A deep neural network model for forecasting spatio-temporal fields of particulate matter concentrations",
-  "summary": "",
-  "link": "https://doi.org/10.1007/s12206-026-1021-3",
-  "authors": "Jonghyun Chae, Donghyun You",
-  "source": "Journal of Mechanical Science and Technology",
-  "published": "2026-11-01",
-  "kind": "rec",
-  "boosts": [],
-  "topics": [
-   "Deep Learning"
-  ],
-  "watch": [],
-  "sim": 0.3911,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 18,
-  "first_seen": "2026-11-29T13:29:51+00:00"
- },
- "doi:10.1186/s43020-026-00219-7": {
-  "key": "doi:10.1186/s43020-026-00219-7",
-  "title": "A physics-guided noise-enhanced adaptive fusion dual-stream network for water level estimation using CYGNSS and Sentinel-1 observations",
-  "summary": "Accurate river water level estimation is crucial for flood prevention, disaster mitigation, water resource management, and river-network regulation. However, water level variations in complex river-network regions are characterized by strong non-stationarity and nonlinearity, posing significant challenges to accurate estimation. To address this issue, this study proposes a Physics-Guided Noise-Enhanced Adaptive Fusion Dual-Stream Network (PGNAF-DSNet) for water level estimation using the Cyclone Global Navigation Satellite System (CYGNSS) and Synthetic Aperture Radar (SAR) observations from Sentinel‑1 over the complex river network of the Jiangsu plain. The proposed model incorporates physics-guided fusion feature, selective Gaussian noise enhancement, dual-stream temporal encoding, and an adaptive feature fusion mechanism. A strict chronological splitting strategy is adopted. The experimental results show that PGNAF-DSNet outperforms machine learning models, including CNN, Transformer, LSTM, and Transformer-LSTM, achieving Root Mean Square Error (SRMSE) of 0.238 8 m, Mean Absolute Error (SMAE) of 0.162 4 m, and a Correlation Coefficient (R) of 0.988 9 on the test set. Notably, in regions significantly affected by human activities, the prediction error was reduced by approximately 50%, demonstrating strong generalization and anti-interference capabilities. Furthermore, the model maintained high stability in long-term T+6 prediction, with the R consistently exceeding 0.95. These results demonstrate the effectiveness of PGNAF-DSNet for water level prediction in complex river-network regions and provide a reliable technical foundation for dynamic water level monitoring and refined water management in plain river networks.",
-  "link": "https://doi.org/10.1186/s43020-026-00219-7",
-  "authors": "Yan Jia, Ze-Yu Li, Shuang-Gen Jin, Heng Yu, Chun-Qiao Song, Kai Liu, Yang Le",
-  "source": "Satellite Navigation",
-  "published": "2026-10-12",
-  "kind": "rec",
-  "boosts": [],
-  "topics": [
-   "Deep Learning"
-  ],
-  "watch": [],
-  "sim": 0.3921,
-  "why": {
-   "title": "Deep learning super-resolution for temperature data downscaling: a comprehensive study using residual networks",
-   "src": "your paper"
-  },
-  "score": 13,
-  "first_seen": "2026-11-29T13:29:51+00:00"
  },
  "doi:10.1029/2025wr041874": {
   "key": "doi:10.1029/2025wr041874",
